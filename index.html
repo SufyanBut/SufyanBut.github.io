@@ -288,7 +288,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
 
 </head>
 <body>
-<div class="offer-strip" aria-label="Offer"><span class="track">💼 Ghar baithe online kaam karein! &nbsp;•&nbsp; Joining fees sirf Rs 500 — pehle 20 members ke liye joining bilkul FREE! &nbsp;•&nbsp; Rs 300 wale package par Rs 50 commission &nbsp;•&nbsp; Rs 500 wale package par Rs 100 commission &nbsp;•&nbsp; Joining par Rs 50 cashback &nbsp;•&nbsp;</span></div>
+<div class="offer-strip" aria-label="Offer"><span class="track">💼 Ghar baithe online kaam karein! &nbsp;•&nbsp; Joining fees sirf Rs 100 — pehle 20 members ke liye joining bilkul FREE! &nbsp;•&nbsp; Rs 300 wale package par Rs 50 commission &nbsp;•&nbsp; Rs 500 wale package par Rs 100 commission  &nbsp;•&nbsp;</span></div>
 
 <!-- SITE HEADER (design v3) -->
 <header class="site-header"><div class="sh-inner">
@@ -478,9 +478,9 @@ html,body{overflow-x:hidden;overflow-x:clip}
     <div class="grid c2">
       <div class="card">
         <h3>Membership Joining</h3>
-        <p class="price-big" style="margin-top:10px">Rs 500</p>
+        <p class="price-big" style="margin-top:10px">Rs 100</p>
         <p style="margin-top:8px">Ek martaba ki membership fees — join karte hi aap hamare official member ban jate hain, aur customers lane par aapko commission milna shuru ho jata hai.</p>
-        <div class="rate-note"><strong>Khushkhabri:</strong> Joining par aapko <strong>Rs 50 cashback</strong> bhi milega — aur <strong>pehle 20 members ke liye FREE</strong> offer!</div>
+        <div class="rate-note"><strong>Khushkhabri:</strong> <strong>Pehle 20 members ke liye joining bilkul FREE</strong> hai — aur us ke baad bhi fees sirf <strong>Rs 100</strong>!</div>
         <a class="btn btn-wa" style="margin-top:14px" href="#signup">Signup Form Bharein</a>
       </div>
       <div class="card">
@@ -498,7 +498,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
     </div>
     <div class="grid c3" style="margin-top:22px">
       <div class="card"><div class="step-num">1</div><h3 style="margin:8px 0 6px">Signup Form Bharein</h3><p>Neeche wala form bhar kar WhatsApp par bhej dein — naam, WhatsApp number, Gmail aur Easypaisa number lazmi hai.</p></div>
-      <div class="card"><div class="step-num">2</div><h3 style="margin:8px 0 6px">Fees Bhejein</h3><p>WhatsApp par aapko Rs 500 fees bhejne ki tafseel milegi. Payment confirm hote hi aap official member ban jayenge.</p></div>
+      <div class="card"><div class="step-num">2</div><h3 style="margin:8px 0 6px">Fees Bhejein</h3><p>WhatsApp par aapko Rs 100 fees bhejne ki tafseel milegi. Payment confirm hote hi aap official member ban jayenge.</p></div>
       <div class="card"><div class="step-num">3</div><h3 style="margin:8px 0 6px">Code + Apni Member Page</h3><p>Signup karte hi aapko apna khaas <strong>member code</strong> foran mil jayega aur aapki <strong>apni member page</strong> ban jayegi jisme sirf packages honge. Fees confirm hote hi account Active ho jayega — usi page se order karwayein, har order par commission ginna jayega.</p></div>
     </div>
     <div class="form-card" id="signup" style="margin-top:22px">
@@ -533,13 +533,13 @@ html,body{overflow-x:hidden;overflow-x:clip}
         <div class="form-actions">
           <button type="submit" class="btn btn-wa" id="memberSubmitBtn">Signup Karein — Apna Code Payein</button>
         </div>
-        <p class="hint">Note: Signup karte hi aapka member code foran ban jayega. Membership fees Rs 500 hai — pehle 20 members ke liye FREE offer aur joining par Rs 50 cashback ke saath. Fees Easypaisa se bhejne ke baad WhatsApp (0347 2462342) par bata dein — payment confirm hote hi aapka account Active ho jayega.</p>
+        <p class="hint">Note: Signup karte hi aapka member code foran ban jayega. Membership fees sirf Rs 100 hai — pehle 20 members ke liye FREE offer ke saath. Fees Easypaisa se bhejne ke baad WhatsApp (0347 2462342) par bata dein — payment confirm hote hi aapka account Active ho jayega.</p>
       </form>
       <div id="memberSuccess" style="display:none;margin-top:18px;background:#0f3520;border:1px solid #1faa55;border-radius:14px;padding:18px;color:#eafff2">
         <h3 style="margin:0 0 8px">Mubarak ho! Aapka signup ho gaya 🎉</h3>
         <p style="margin:0 0 6px">Aapka Member Code: <strong id="msCode" style="font-size:24px;letter-spacing:1px;color:#7be495"></strong></p>
         <p style="margin:0 0 10px">Aapki Member Page: <a id="msLink" href="#" target="_blank" rel="noopener" style="color:#7be495;font-weight:800"></a> — ye page chand seconds mein <strong>khud-ba-khud khul jayegi</strong>. Is link ko save kar lein, aapke saare orders isi page se honge.</p>
-        <p style="margin:0 0 12px">Ab Rs 500 fees Easypaisa se bhejein aur neeche wale button se WhatsApp par bata dein. Payment confirm hote hi aapka account <strong>Active</strong> ho jayega.</p>
+        <p style="margin:0 0 12px">Ab Rs 100 fees Easypaisa se bhejein aur neeche wale button se WhatsApp par bata dein. Payment confirm hote hi aapka account <strong>Active</strong> ho jayega.</p>
         <a class="btn btn-wa" id="msWaBtn" href="#" target="_blank" rel="noopener">WhatsApp Par Fees Ki Detail Bhejein</a>
       </div>
     </div>
@@ -1007,7 +1007,7 @@ function buildMemberText(){
   lines.push("Easypaisa Account: " + $("mEasy").value.trim());
   var city = $("mCity").value.trim(); if(city) lines.push("Sheher: " + city);
   lines.push("");
-  lines.push("Main Rs 500 wali membership join karna chahta hoon. Fees bhejne ki tafseel bhej dein — payment confirm ho jaye to mera member code bana dein.");
+  lines.push("Main Rs 100 wali membership join karna chahta hoon. Fees bhejne ki tafseel bhej dein — payment confirm ho jaye to mera member code bana dein.");
   return lines.join("\n");
 }
 $("memberForm").addEventListener("submit", function(e){
@@ -1049,7 +1049,7 @@ $("memberForm").addEventListener("submit", function(e){
     var pageUrl = "member.html?code=" + encodeURIComponent(code);
     $("msCode").textContent = code;
     var link = $("msLink"); link.textContent = pageUrl; link.href = pageUrl;
-    var waMsg = "Assalam-o-Alaikum! Maine SUFYAN AI KING membership ke liye signup kar liya hai.\nNaam: " + payload.p_name + "\nMember Code: " + code + "\nMain Rs 500 fees Easypaisa se bhej raha hoon — confirm karke mera account Active kar dein.";
+    var waMsg = "Assalam-o-Alaikum! Maine SUFYAN AI KING membership ke liye signup kar liya hai.\nNaam: " + payload.p_name + "\nMember Code: " + code + "\nMain Rs 100 fees Easypaisa se bhej raha hoon — confirm karke mera account Active kar dein.";
     $("msWaBtn").href = waLink(waMsg);
     $("memberForm").style.display = "none";
     var box = $("memberSuccess"); box.style.display = "block";
