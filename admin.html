@@ -118,6 +118,8 @@
         var mres = await sb.from("members").select("*").order("member_seq", { ascending: true });
         var ores = await sb.from("orders").select("*").order("created_at", { ascending: false }).limit(100);
         var members = mres.data || [], orders = ores.data || [];
+        var nameByCode = {}, sponsorByCode = {};
+        members.forEach(function(x){ nameByCode[x.code] = x.name; if (x.referred_by) sponsorByCode[x.code] = x.referred_by; });
         document.getElementById("stMembers").textContent = members.length;
         document.getElementById("stPending").textContent = members.filter(function(m){ return m.status === "pending"; }).length;
         document.getElementById("stCommission").textContent = orders.filter(function(o){ return o.status === "paid"; }).reduce(function(s,o){ return s + (o.commission || 0); }, 0);
@@ -132,7 +134,7 @@
           actions += '<button class="btn ghost small" data-copy="' + esc(link) + '">🔗 Link Copy</button>';
           var wn = waNumber(m.whatsapp);
           if (wn.length >= 10) actions += '<a class="btn small" style="background:var(--wa);color:#fff;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/' + wn + '?text=' + encodeURIComponent(waMsg(m)) + '">WhatsApp par Link bhejein</a>';
-          return "<tr><td><strong>" + esc(m.code) + "</strong></td><td>" + esc(m.name) + '<div class="hint" style="white-space:normal;word-break:break-all;max-width:230px">' + esc(link) + "</div></td><td>" + esc(m.whatsapp) + "</td><td>" + esc(m.gmail) + "</td><td>" + esc(m.easypaisa) + "</td><td>" + esc(m.city || "") + "</td><td>" + chip(m.status) + '</td><td><div class="row-actions" style="flex-wrap:wrap">' + actions + "</div></td></tr>";
+          return "<tr><td><strong>" + esc(m.code) + "</strong></td><td>" + esc(m.name) + '<div class="hint" style="white-space:normal;word-break:break-all;max-width:230px">' + esc(link) + "</div>" + (m.referred_by ? '<div class="hint" style="white-space:normal">Sponsor: ' + esc(m.referred_by) + (nameByCode[m.referred_by] ? " (" + esc(nameByCode[m.referred_by]) + ")" : "") + "</div>" : "") + "</td><td>" + esc(m.whatsapp) + "</td><td>" + esc(m.gmail) + "</td><td>" + esc(m.easypaisa) + "</td><td>" + esc(m.city || "") + "</td><td>" + chip(m.status) + '</td><td><div class="row-actions" style="flex-wrap:wrap">' + actions + "</div></td></tr>";
         }).join("") || '<tr><td colspan="8">Abhi koi member nahi.</td></tr>';
 
         mb.querySelectorAll("button[data-act]").forEach(function(btn){
@@ -156,7 +158,7 @@
         ob.innerHTML = orders.map(function(o){
           var d = o.created_at ? new Date(o.created_at).toLocaleDateString("en-GB") : "";
           var paidBtn = o.status === "new" ? ' <button class="btn approve small" data-paid="' + esc(o.id) + '">Paid ✓</button>' : "";
-          return "<tr><td>" + d + "</td><td>" + esc(o.member_code || "") + "</td><td>" + esc(o.customer_name || "") + "</td><td>" + esc(o.package_price) + "</td><td>" + esc(o.commission) + "</td><td>" + chip(o.status) + paidBtn + "</td></tr>";
+          return "<tr><td>" + d + "</td><td>" + esc(o.member_code || "") + "</td><td>" + esc(o.customer_name || "") + "</td><td>" + esc(o.package_price) + "</td><td>" + esc(o.commission) + (sponsorByCode[o.member_code] ? '<div class="hint" style="white-space:normal">+ Team Rs 10 \u2192 ' + esc(sponsorByCode[o.member_code]) + (nameByCode[sponsorByCode[o.member_code]] ? " (" + esc(nameByCode[sponsorByCode[o.member_code]]) + ")" : "") + "</div>" : "") + "</td><td>" + chip(o.status) + paidBtn + "</td></tr>";
         }).join("") || '<tr><td colspan="6">Abhi koi order record nahi.</td></tr>';
 
         ob.querySelectorAll("button[data-paid]").forEach(function(btn){

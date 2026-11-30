@@ -524,6 +524,10 @@ html,body{overflow-x:hidden;overflow-x:clip}
             <label class="fl" for="mCity">Sheher / Ilaqa</label>
             <input type="text" id="mCity" placeholder="Masalan: Lahore">
           </div>
+          <div class="full">
+            <label class="fl" for="mSponsor">Sponsor ka Member Code (agar kisi member ne aap ko join karwaya)</label>
+            <input type="text" id="mSponsor" placeholder="Masalan: SAK-004 — sponsor ko commission milega. Agar koi nahi to khali chhor dein">
+          </div>
         </div>
         <div class="err" id="memberErr" role="alert"></div>
         <div class="form-actions">
@@ -1025,7 +1029,8 @@ $("memberForm").addEventListener("submit", function(e){
     p_whatsapp: $("mPhone").value.trim(),
     p_gmail: $("mGmail").value.trim(),
     p_easypaisa: $("mEasy").value.trim(),
-    p_city: $("mCity").value.trim() || null
+    p_city: $("mCity").value.trim() || null,
+    p_referred_by: $("mSponsor").value.trim() || null
   };
   fetch("https://glfwxieuzosvmkzxuayb.supabase.co/rest/v1/rpc/signup_member", {
     method: "POST",
