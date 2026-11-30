@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ur">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="icon" href="data:," />
+    <title>Admin · SUFYAN AI KING</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root { --bg:#faf7f1; --surface:#fff; --surface-2:#f3ecdd; --ink:#1d1a14; --ink-soft:#5c5546; --gold:#b8860b; --gold-bright:#d4a017; --line:#e4dcc8; --wa:#1faa55; --red:#c0392b; --shadow:0 10px 30px rgba(90,70,10,.10); color-scheme: light; }
+      @media (prefers-color-scheme: dark) { :root { --bg:#141109; --surface:#1f1a10; --surface-2:#2a2213; --ink:#f4ecd8; --ink-soft:#c9bc9c; --gold:#d4a017; --gold-bright:#eec44f; --line:#3a3120; --shadow:0 10px 30px rgba(0,0,0,.45); color-scheme: dark; } }
+      * { box-sizing: border-box; }
+      body { margin:0; background:var(--bg); color:var(--ink); font-family:"Manrope",system-ui,sans-serif; line-height:1.55; }
+      .wrap { max-width: 960px; margin:0 auto; padding:20px 16px 56px; }
+      h1 { font-family:"Playfair Display",Georgia,serif; font-size:clamp(24px,5vw,34px); margin:10px 0 2px; text-align:center; }
+      h1 .gold { color:var(--gold); }
+      .sub { text-align:center; color:var(--ink-soft); font-weight:600; margin:0 0 20px; }
+      h2 { font-family:"Playfair Display",Georgia,serif; margin:30px 0 10px; }
+      .card { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:18px; box-shadow:var(--shadow); }
+      label { display:block; font-weight:700; font-size:14px; margin:12px 0 6px; }
+      input { width:100%; padding:12px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); font-size:16px; }
+      .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:10px 18px; border:none; border-radius:12px; font-weight:800; font-size:15px; cursor:pointer; background:var(--gold-bright); color:#241a02; }
+      .btn:active { filter:brightness(.92); }
+      .btn.small { min-height:36px; padding:6px 12px; font-size:13px; border-radius:9px; }
+      .btn.approve { background:var(--wa); color:#fff; }
+      .btn.block { background:var(--red); color:#fff; }
+      .btn.ghost { background:var(--surface-2); color:var(--ink); }
+      .err { display:none; margin-top:12px; background:#fdecea; color:#8f1d12; border:1px solid #f0b7ae; border-radius:10px; padding:10px 12px; font-size:14px; }
+      .err.show { display:block; }
+      .tablewrap { overflow-x:auto; }
+      table { width:100%; border-collapse:collapse; font-size:14px; }
+      th, td { text-align:left; padding:9px 8px; border-bottom:1px solid var(--line); white-space:nowrap; }
+      th { font-size:12px; text-transform:uppercase; letter-spacing:1px; color:var(--ink-soft); }
+      .chip { display:inline-block; font-weight:800; font-size:12px; border-radius:999px; padding:2px 10px; }
+      .chip.active { background:#e2f7e9; color:#0d6b34; }
+      .chip.pending { background:#fdf3d7; color:#8a6508; }
+      .chip.blocked { background:#fdecea; color:#8f1d12; }
+      .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+      @media (max-width:620px){ .stats{ grid-template-columns:1fr; } }
+      .stat { background:var(--surface-2); border:1px dashed var(--gold); border-radius:14px; padding:14px 16px; }
+      .stat .n { font-size:28px; font-weight:800; color:var(--gold); }
+      .stat .l { font-size:13px; color:var(--ink-soft); font-weight:700; }
+      .row-actions { display:flex; gap:6px; }
+      .topbar { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+      .hint { color:var(--ink-soft); font-size:13px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="text-align:center;font-size:30px">👑</div>
+      <h1>SUFYAN <span class="gold">AI KING</span> — Admin</h1>
+      <p class="sub">Members approve karein, orders aur commission dekhein</p>
+
+      <!-- LOGIN -->
+      <div class="card" id="loginCard">
+        <h2 style="margin-top:0">Admin Login</h2>
+        <p class="hint">Ye page sirf owner ke liye hai. Apni Supabase wali email aur password se login karein.</p>
+        <form id="loginForm">
+          <label for="email">Email</label>
+          <input type="email" id="email" value="Sitarabutt775@gmail.com" autocomplete="username" />
+          <label for="password">Password</label>
+          <input type="password" id="password" autocomplete="current-password" />
+          <div class="err" id="loginErr"></div>
+          <div style="margin-top:16px"><button class="btn" type="submit" id="loginBtn">Login Karein</button></div>
+        </form>
+      </div>
+
+      <!-- DASHBOARD -->
+      <div id="dash" style="display:none">
+        <div class="topbar">
+          <h2 style="margin:0">Dashboard</h2>
+          <div style="display:flex;gap:8px">
+            <button class="btn ghost small" id="refreshBtn">↻ Refresh</button>
+            <button class="btn ghost small" id="logoutBtn">Logout</button>
+          </div>
+        </div>
+
+        <div class="stats" style="margin-top:16px">
+          <div class="stat"><div class="n" id="stMembers">–</div><div class="l">Total Members</div></div>
+          <div class="stat"><div class="n" id="stPending">–</div><div class="l">Pending Approval</div></div>
+          <div class="stat"><div class="n" id="stCommission">–</div><div class="l">Commission Due (Rs) — paid orders</div></div>
+        </div>
+
+        <h2>Members</h2>
+        <div class="card tablewrap">
+          <table>
+            <thead><tr><th>Code</th><th>Naam</th><th>WhatsApp</th><th>Gmail</th><th>Easypaisa</th><th>Sheher</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="membersBody"><tr><td colspan="8">Loading...</td></tr></tbody>
+          </table>
+        </div>
+
+        <h2>Orders (Commission Record)</h2>
+        <div class="card tablewrap">
+          <table>
+            <thead><tr><th>Tareekh</th><th>Member</th><th>Customer</th><th>Package (Rs)</th><th>Commission (Rs)</th><th>Status</th></tr></thead>
+            <tbody id="ordersBody"><tr><td colspan="6">Loading...</td></tr></tbody>
+          </table>
+          <p class="hint">Note: Orders website se khud record ho jate hain — koi member ke page se ya main order form se order kare to wo yahan aa jata hai. Customer ki payment mil jaye to order ke saath wala "Paid ✓" button daba dein — member ki earning pakki ho jayegi.</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+      var SB_URL = "https://glfwxieuzosvmkzxuayb.supabase.co";
+      var SB_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdsZnd4aWV1em9zdm1renh1YXliIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MTMwMjQsImV4cCI6MjExMTQ4OTAyNH0.XTh-ZvcF1pmr2keV64V48CZ3pH3erTwF2XPmk3IiTMc";
+      var sb = window.supabase.createClient(SB_URL, SB_ANON);
+
+      function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+      function chip(st){ return '<span class="chip ' + esc(st) + '">' + esc(st) + "</span>"; }
+      function memberLink(code){ return location.origin + "/member.html?code=" + code; }
+      function waNumber(raw){ var w = String(raw || "").replace(/\D/g, ""); if (w.charAt(0) === "0") w = "92" + w.slice(1); return w; }
+      function waMsg(m){ var link = memberLink(m.code); return "Assalam o Alaikum " + m.name + "! Aap SUFYAN AI KING ke member ban gaye hain. Aap ka code: " + m.code + "\nAap ka apna link: " + link + "\nIs link ko save kar lein. Isi page par aap ke packages hain — customer order kare to isi page se karwayein, aap ka commission record ho jayega (Rs 300 wale package par Rs 50, Rs 500 wale par Rs 100). Apni earning dekhne ke liye page ke neeche 'Mera Dashboard' mein apna code aur apni Gmail likhein."; }
+
+      async function loadDash(){
+        var mres = await sb.from("members").select("*").order("member_seq", { ascending: true });
+        var ores = await sb.from("orders").select("*").order("created_at", { ascending: false }).limit(100);
+        var members = mres.data || [], orders = ores.data || [];
+        document.getElementById("stMembers").textContent = members.length;
+        document.getElementById("stPending").textContent = members.filter(function(m){ return m.status === "pending"; }).length;
+        document.getElementById("stCommission").textContent = orders.filter(function(o){ return o.status === "paid"; }).reduce(function(s,o){ return s + (o.commission || 0); }, 0);
+
+        var mb = document.getElementById("membersBody");
+        mb.innerHTML = members.map(function(m){
+          var link = memberLink(m.code);
+          var actions = "";
+          if (m.status !== "active") actions += '<button class="btn approve small" data-act="active" data-code="' + esc(m.code) + '">Approve ✓</button>';
+          if (m.status !== "blocked") actions += '<button class="btn block small" data-act="blocked" data-code="' + esc(m.code) + '">Block</button>';
+          if (m.status !== "pending") actions += '<button class="btn ghost small" data-act="pending" data-code="' + esc(m.code) + '">Pending</button>';
+          actions += '<button class="btn ghost small" data-copy="' + esc(link) + '">🔗 Link Copy</button>';
+          var wn = waNumber(m.whatsapp);
+          if (wn.length >= 10) actions += '<a class="btn small" style="background:var(--wa);color:#fff;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/' + wn + '?text=' + encodeURIComponent(waMsg(m)) + '">WhatsApp par Link bhejein</a>';
+          return "<tr><td><strong>" + esc(m.code) + "</strong></td><td>" + esc(m.name) + '<div class="hint" style="white-space:normal;word-break:break-all;max-width:230px">' + esc(link) + "</div></td><td>" + esc(m.whatsapp) + "</td><td>" + esc(m.gmail) + "</td><td>" + esc(m.easypaisa) + "</td><td>" + esc(m.city || "") + "</td><td>" + chip(m.status) + '</td><td><div class="row-actions" style="flex-wrap:wrap">' + actions + "</div></td></tr>";
+        }).join("") || '<tr><td colspan="8">Abhi koi member nahi.</td></tr>';
+
+        mb.querySelectorAll("button[data-act]").forEach(function(btn){
+          btn.addEventListener("click", async function(){
+            btn.disabled = true; btn.textContent = "...";
+            await sb.from("members").update({ status: btn.getAttribute("data-act") }).eq("code", btn.getAttribute("data-code"));
+            loadDash();
+          });
+        });
+
+        mb.querySelectorAll("button[data-copy]").forEach(function(btn){
+          btn.addEventListener("click", async function(){
+            var t = btn.getAttribute("data-copy");
+            try { await navigator.clipboard.writeText(t); }
+            catch(e){ var ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch(_){} ta.remove(); }
+            btn.textContent = "Copy ho gaya ✓"; setTimeout(function(){ btn.textContent = "🔗 Link Copy"; }, 1600);
+          });
+        });
+
+        var ob = document.getElementById("ordersBody");
+        ob.innerHTML = orders.map(function(o){
+          var d = o.created_at ? new Date(o.created_at).toLocaleDateString("en-GB") : "";
+          var paidBtn = o.status === "new" ? ' <button class="btn approve small" data-paid="' + esc(o.id) + '">Paid ✓</button>' : "";
+          return "<tr><td>" + d + "</td><td>" + esc(o.member_code || "") + "</td><td>" + esc(o.customer_name || "") + "</td><td>" + esc(o.package_price) + "</td><td>" + esc(o.commission) + "</td><td>" + chip(o.status) + paidBtn + "</td></tr>";
+        }).join("") || '<tr><td colspan="6">Abhi koi order record nahi.</td></tr>';
+
+        ob.querySelectorAll("button[data-paid]").forEach(function(btn){
+          btn.addEventListener("click", async function(){
+            btn.disabled = true; btn.textContent = "...";
+            await sb.from("orders").update({ status: "paid" }).eq("id", btn.getAttribute("data-paid"));
+            loadDash();
+          });
+        });
+      }
+
+      function showDash(){ document.getElementById("loginCard").style.display = "none"; document.getElementById("dash").style.display = "block"; loadDash(); }
+
+      document.getElementById("loginForm").addEventListener("submit", async function(e){
+        e.preventDefault();
+        var err = document.getElementById("loginErr"); err.className = "err";
+        var btn = document.getElementById("loginBtn"); btn.disabled = true; btn.textContent = "Login ho raha hai...";
+        var res = await sb.auth.signInWithPassword({
+          email: document.getElementById("email").value.trim(),
+          password: document.getElementById("password").value
+        });
+        btn.disabled = false; btn.textContent = "Login Karein";
+        if (res.error) { err.textContent = "Login nahi ho saka — email ya password ghalat hai."; err.className = "err show"; return; }
+        showDash();
+      });
+      document.getElementById("logoutBtn").addEventListener("click", async function(){ await sb.auth.signOut(); location.reload(); });
+      document.getElementById("refreshBtn").addEventListener("click", loadDash);
+
+      sb.auth.getSession().then(function(r){ if (r.data && r.data.session) showDash(); });
+    </script>
+  </body>
+</html>

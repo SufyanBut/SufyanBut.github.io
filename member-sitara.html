@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ur">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Member File — Sitara (SAK-001) · SUFYAN AI KING</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #faf7f1;
+        --surface: #ffffff;
+        --surface-2: #f3ecdd;
+        --ink: #1d1a14;
+        --ink-soft: #5c5546;
+        --gold: #b8860b;
+        --gold-bright: #d4a017;
+        --gold-deep: #8a6508;
+        --line: #e4dcc8;
+        --wa: #1faa55;
+        --wa-deep: #128c46;
+        --shadow: 0 10px 30px rgba(90, 70, 10, 0.10);
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #141109;
+          --surface: #1f1a10;
+          --surface-2: #2a2213;
+          --ink: #f4ecd8;
+          --ink-soft: #c9bc9c;
+          --gold: #d4a017;
+          --gold-bright: #eec44f;
+          --gold-deep: #b8860b;
+          --line: #3a3120;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+          color-scheme: dark;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+        line-height: 1.55;
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 20px 16px 56px; }
+
+      /* ---------- Brand line ---------- */
+      .brand {
+        text-align: center;
+        padding: 18px 8px 4px;
+      }
+      .brand .crown { font-size: 30px; line-height: 1; }
+      .brand h1 {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: clamp(26px, 6vw, 38px);
+        margin: 8px 0 2px;
+        letter-spacing: 0.5px;
+      }
+      .brand h1 .gold { color: var(--gold); }
+      .brand p { margin: 0; color: var(--ink-soft); font-weight: 600; font-size: 15px; }
+
+      /* ---------- Member card ---------- */
+      .member-card {
+        margin-top: 22px;
+        background: linear-gradient(135deg, #2a2110 0%, #171208 100%);
+        color: #f7efdb;
+        border: 1px solid #57471d;
+        border-radius: 18px;
+        padding: 22px 20px;
+        box-shadow: var(--shadow);
+        position: relative;
+        overflow: hidden;
+      }
+      .member-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(420px 200px at 85% -10%, rgba(238, 196, 79, 0.22), transparent 60%);
+        pointer-events: none;
+      }
+      .member-card .label {
+        font-size: 12px; font-weight: 800; letter-spacing: 2.5px;
+        text-transform: uppercase; color: #eec44f;
+      }
+      .member-card .name {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: clamp(30px, 7vw, 42px);
+        margin: 6px 0 14px; line-height: 1.1;
+      }
+      .member-grid {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+        position: relative; z-index: 1;
+      }
+      @media (max-width: 480px) { .member-grid { grid-template-columns: 1fr; } }
+      .member-field {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(238, 196, 79, 0.35);
+        border-radius: 12px; padding: 12px 14px;
+      }
+      .member-field .k { font-size: 11px; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; color: #cdb872; }
+      .member-field .v { font-size: 22px; font-weight: 800; margin-top: 2px; }
+      .member-field .v.code { color: #eec44f; letter-spacing: 1px; }
+      .member-note { margin: 14px 0 0; font-size: 14px; color: #ddd2b2; position: relative; z-index: 1; }
+
+      /* ---------- Sections ---------- */
+      h2.sec {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: clamp(22px, 5vw, 28px);
+        margin: 36px 0 6px;
+      }
+      .sec-sub { margin: 0 0 16px; color: var(--ink-soft); font-size: 15px; }
+
+      /* ---------- Packages ---------- */
+      .pkgs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      @media (max-width: 620px) { .pkgs { grid-template-columns: 1fr; } }
+      .pkg {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 18px;
+        box-shadow: var(--shadow);
+        display: flex; flex-direction: column;
+      }
+      .pkg.popular { border: 2px solid var(--gold-bright); }
+      .pkg .tag {
+        align-self: flex-start;
+        font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
+        background: var(--surface-2); color: var(--gold-deep);
+        border-radius: 999px; padding: 4px 10px; margin-bottom: 10px;
+      }
+      .pkg.popular .tag { background: var(--gold-bright); color: #241a02; }
+      .pkg h3 { margin: 0 0 4px; font-size: 19px; font-weight: 800; }
+      .pkg .desc { margin: 0 0 14px; color: var(--ink-soft); font-size: 14px; flex: 1; }
+      .pkg .price { font-size: 30px; font-weight: 800; color: var(--gold-deep); margin-bottom: 12px; }
+      @media (prefers-color-scheme: dark) { .pkg .price { color: var(--gold-bright); } }
+      .pkg .price small { font-size: 14px; font-weight: 700; color: var(--ink-soft); }
+      .order-btn {
+        display: flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 48px; padding: 12px 16px;
+        background: var(--wa); color: #fff;
+        font-weight: 800; font-size: 16px; text-decoration: none;
+        border-radius: 12px;
+      }
+      .order-btn:active { background: var(--wa-deep); }
+      .order-btn svg { flex: none; }
+
+      /* ---------- Steps ---------- */
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      @media (max-width: 620px) { .steps { grid-template-columns: 1fr; } }
+      .step {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 14px; padding: 16px; box-shadow: var(--shadow);
+      }
+      .step .num {
+        width: 34px; height: 34px; border-radius: 50%;
+        background: var(--gold-bright); color: #241a02;
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 800; font-size: 16px; margin-bottom: 10px;
+      }
+      .step h3 { margin: 0 0 4px; font-size: 16px; }
+      .step p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+
+      /* ---------- Commission strip ---------- */
+      .commission {
+        margin-top: 28px;
+        background: var(--surface-2);
+        border: 1px dashed var(--gold);
+        border-radius: 14px; padding: 16px 18px;
+        font-size: 15px;
+      }
+      .commission strong { color: var(--gold-deep); }
+      @media (prefers-color-scheme: dark) { .commission strong { color: var(--gold-bright); } }
+
+      footer {
+        margin-top: 36px; text-align: center;
+        color: var(--ink-soft); font-size: 13px;
+      }
+      footer .code-chip {
+        display: inline-block; font-weight: 800; letter-spacing: 1px;
+        border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px;
+        background: var(--surface); color: var(--ink);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header class="brand">
+        <div class="crown" aria-hidden="true">👑</div>
+        <h1>SUFYAN <span class="gold">AI KING</span></h1>
+        <p>AI Video &amp; Poster Services — Business Promotion</p>
+      </header>
+
+      <!-- Member card -->
+      <section class="member-card" aria-label="Member card">
+        <div class="label">Official Member File</div>
+        <div class="name">Sitara</div>
+        <div class="member-grid">
+          <div class="member-field">
+            <div class="k">Member Code</div>
+            <div class="v code">SAK-001</div>
+          </div>
+          <div class="member-field">
+            <div class="k">Status</div>
+            <div class="v">Active ✅</div>
+          </div>
+        </div>
+        <p class="member-note">
+          Ye file sirf member <strong>Sitara (SAK-001)</strong> ke liye hai. Is file se jo bhi order
+          WhatsApp par jayega, us mein member code khud shamil hoga — taake commission ka hisaab saaf rahe.
+        </p>
+      </section>
+
+      <!-- Packages -->
+      <h2 class="sec">Hamare Packages</h2>
+      <p class="sec-sub">Jo package pasand aaye, us ke neeche wale button se seedha WhatsApp par order karein. Member code <strong>SAK-001</strong> message mein khud likha jayega.</p>
+
+      <div class="pkgs">
+        <article class="pkg">
+          <span class="tag">Poster</span>
+          <h3>Business Poster</h3>
+          <p class="desc">Aapki shop ya business ke liye professional poster / ad design — social media par lagane ke liye tayyar.</p>
+          <div class="price">Rs 100</div>
+          <a class="order-btn" data-pkg="Poster (Rs 100)" href="#" target="_blank" rel="noopener">WhatsApp Par Order Karein</a>
+        </article>
+
+        <article class="pkg">
+          <span class="tag">Short Video</span>
+          <h3>Video — 10 to 20 Seconds</h3>
+          <p class="desc">Chhoti si tez promotional video — TikTok aur status ke liye best.</p>
+          <div class="price">Rs 200</div>
+          <a class="order-btn" data-pkg="Video 20 seconds (Rs 200)" href="#" target="_blank" rel="noopener">WhatsApp Par Order Karein</a>
+        </article>
+
+        <article class="pkg popular">
+          <span class="tag">Sab Se Zyada Bikne Wala</span>
+          <h3>Video — 30 to 45 Seconds</h3>
+          <p class="desc">Poori tafseel wali promotional video — products aur offers samjhane ke liye perfect.</p>
+          <div class="price">Rs 300</div>
+          <a class="order-btn" data-pkg="Video 30 seconds (Rs 300)" href="#" target="_blank" rel="noopener">WhatsApp Par Order Karein</a>
+        </article>
+
+        <article class="pkg">
+          <span class="tag">Video</span>
+          <h3>Video — 45 Second</h3>
+          <p class="desc">Aik minute ki mukammal ad video — business ki poori kahani aik video mein.</p>
+          <div class="price">Rs 400</div>
+          <a class="order-btn" data-pkg="Video 45 seconds (Rs 400)" href="#" target="_blank" rel="noopener">WhatsApp Par Order Karein</a>
+        </article>
+
+        <article class="pkg">
+          <span class="tag">Premium Video</span>
+          <h3>Video — 1 to 2 Minutes</h3>
+          <p class="desc">Sab se lambi aur tafseeli promotional video — bare business aur zyada products ke liye.</p>
+          <div class="price">Rs 500</div>
+          <a class="order-btn" data-pkg="Video 1 minute se zyada (Rs 500)" href="#" target="_blank" rel="noopener">WhatsApp Par Order Karein</a>
+        </article>
+      </div>
+
+      <!-- How it works -->
+      <h2 class="sec">Order Kaise Hota Hai?</h2>
+      <p class="sec-sub">Sirf 3 asan steps:</p>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <h3>Package Chunein</h3>
+          <p>Upar se apni pasand ka package dekhein aur us ka rate note karein.</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <h3>WhatsApp Par Order Karein</h3>
+          <p>Order button dabayein — message tayyar milega, member code SAK-001 khud shamil hoga. Bas send kar dein.</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <h3>Video / Poster Payein</h3>
+          <p>Order confirm hone ke baad aapki video ya poster bana kar bhej di jayegi.</p>
+        </div>
+      </div>
+
+      <div class="commission">
+        💰 <strong>Member Commission:</strong> Is file (code SAK-001) se aane wale orders par member ko
+        Rs 300 wale package par <strong>Rs 50</strong> aur Rs 500 wale package par <strong>Rs 100</strong>
+        commission milega — customer ki payment confirm hone ke baad.
+      </div>
+
+      <footer>
+        <p>SUFYAN AI KING — AI Video &amp; Poster Services</p>
+        <p>Member: <strong>Sitara</strong> · <span class="code-chip">SAK-001</span></p>
+      </footer>
+
+    </div>
+
+    <script>
+      // Har order button ka WhatsApp link tayyar karein — member code lazmi shamil hai.
+      (function () {
+        var WA_NUMBER = "923472462342"; // SUFYAN AI KING business WhatsApp
+        var MEMBER_NAME = "Sitara";
+        var MEMBER_CODE = "SAK-001";
+        var buttons = document.querySelectorAll(".order-btn[data-pkg]");
+        buttons.forEach(function (btn) {
+          var pkg = btn.getAttribute("data-pkg");
+          var msg =
+            "Assalam-o-Alaikum! Main SUFYAN AI KING se order karna chahta hoon.\n" +
+            "Package: " + pkg + "\n" +
+            "Member Code: " + MEMBER_CODE + " (Member: " + MEMBER_NAME + ")";
+          btn.setAttribute("href", "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg));
+          btn.insertAdjacentHTML("afterbegin",
+            '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.03a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.12.82.83-3.04-.2-.31a8.08 8.08 0 0 1-1.24-4.28c0-4.47 3.64-8.11 8.16-8.11 4.47 0 8.11 3.64 8.11 8.11 0 4.48-3.64 8.12-8.11 8.12zm4.45-6.08c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.25-.63.79-.77.97-.14.18-.29.2-.53.08-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.69-.14-.24-.02-.38.11-.5.11-.11.24-.29.37-.43.12-.14.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.55-1.32-.75-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.22.25-.86.84-.86 2.05 0 1.21.88 2.37 1 2.53.12.16 1.73 2.64 4.19 3.7.58.25 1.04.4 1.4.52.59.19 1.12.16 1.54.1.47-.07 1.44-.59 1.76-1.15.32-.57.32-1.05.22-1.15-.1-.1-.22-.16-.47-.28z"/></svg>');
+        });
+      })();
+    </script>
+  </body>
+</html>

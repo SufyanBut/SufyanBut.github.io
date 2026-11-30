@@ -1,0 +1,1113 @@
+<!doctype html>
+<html lang="ur">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>SUFYAN AI KING Order App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Fonts load in the background so the page itself always opens instantly, even on slow connections -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+<style>
+:root{
+  --bg:#faf9f6; --bg2:#f3f0e7; --card:#ffffff; --ink:#17130a; --muted:#6b6350;
+  --line:#e8e1cf; --gold:#b8860b; --gold2:#d4a017; --gold-soft:#faf0d0;
+  --dark:#17130a; --dark-ink:#f7f1de; --green:#1faa55; --green-dark:#128c46;
+  --red:#c0392b; --radius:22px; --shadow:0 14px 34px rgba(23,19,10,.08);
+  --hero1:#f8f2dd; --hero2:#eee0b8; --hero-muted:#5d553f;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#131109; --bg2:#1a1712; --card:#1f1a12; --ink:#f3eddc; --muted:#b3a98f;
+    --line:#38311f; --gold-soft:#2b2410; --shadow:0 14px 34px rgba(0,0,0,.4);
+    --hero1:#261d0d; --hero2:#171207; --hero-muted:#c9bc9c; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+button,input,select,textarea{font:inherit}
+button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:44px}
+h1,h2,h3{line-height:1.12;margin:0}
+.display{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;letter-spacing:-.015em}
+
+/* ---------- SITE HEADER (v3) ---------- */
+.site-header{position:sticky;top:0;z-index:60;background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.sh-inner{max-width:1080px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:12px}
+.sh-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--gold);flex:none}
+.sh-logo .sh-txt{color:var(--ink);font-weight:900;font-size:1.22rem;letter-spacing:-.01em;line-height:1.02;display:flex;flex-direction:column}
+.sh-logo .sh-txt b{color:var(--gold)}
+.sh-logo .sh-txt small{font-size:.58rem;font-weight:700;letter-spacing:.26em;color:var(--muted);margin-top:3px}
+.sh-actions{margin-left:auto;display:flex;gap:9px;align-items:center}
+.sh-ic{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:inline-flex;align-items:center;justify-content:center;color:var(--ink);text-decoration:none;flex:none}
+.sh-ic.wa{color:#128c46}
+.sh-order{background:var(--ink);color:var(--bg);font-weight:800;padding:11px 18px;border-radius:999px;text-decoration:none;font-size:.95rem;white-space:nowrap}
+@media(max-width:430px){.sh-logo .sh-txt{font-size:1.05rem}.sh-order{padding:10px 13px;font-size:.88rem}}
+
+/* ---------- HERO (v3 card) ---------- */
+.hero{background:transparent;padding:20px 0 4px}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:26px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--hero1),var(--hero2));border:1px solid var(--line);border-radius:30px;padding:34px 26px;box-shadow:var(--shadow)}
+.hero-grid::after{content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;border:2px solid rgba(212,160,23,.28);border-radius:50%}
+.hero-grid::before{content:"";position:absolute;right:-20px;top:-20px;width:160px;height:160px;border:2px solid rgba(212,160,23,.2);border-radius:50%}
+.hero-grid>*{position:relative;z-index:1}
+@media(min-width:820px){.hero-grid{grid-template-columns:1.25fr .75fr;align-items:center;padding:44px 40px}}
+.crown{width:34px;height:34px;color:var(--gold)}
+.brand{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.74rem;font-weight:800;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;margin:12px 0 14px}
+.hero h1{font-size:clamp(2.15rem,6.2vw,3.55rem);font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p.lead{color:var(--hero-muted);font-size:1.05rem;max-width:34rem;margin:14px 0 0}
+.hero p[style]{color:var(--hero-muted)!important}
+.hero p[style] a{color:var(--gold)!important}
+.hero p[style] strong{color:var(--gold)!important}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;padding:12px 22px;font-weight:800;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:1rem;min-height:48px;transition:transform .15s ease,box-shadow .15s ease}
+.btn:active{transform:scale(.98)}
+.btn-wa{background:var(--green);color:#fff}
+.btn-wa:active{background:var(--green-dark)}
+.btn-gold{background:var(--gold2);color:#1c1808}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-dark{background:var(--ink);color:var(--bg)}
+.btn-outline{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-tiktok{background:#000;color:#fff;border-color:#2a2a2a}
+.btn-tiktok:hover{background:#1a1a1a}
+.btn-share-hero{background:#fff;color:#171512;border-color:#fff}
+.tiktok-ic,.share-ic{width:20px;height:20px;flex:none}
+.footer-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:18px 0 6px}
+.footer-actions .btn{font-size:.95rem;padding:11px 18px}
+.owner-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:14px;text-align:center;box-shadow:var(--shadow)}
+.owner-card img{width:100%;height:320px;object-fit:cover;object-position:top center;border-radius:17px}
+.owner-card .nm{font-weight:800;font-size:1.35rem;margin-top:12px;color:var(--ink)}
+.owner-card .rl{color:var(--gold);font-weight:700;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase}
+.owner-card .ph{color:var(--muted);margin-top:4px;font-weight:600}
+.hero-points{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.hero-points span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:.86rem;font-weight:600;color:var(--ink)}
+
+/* ---------- FEATURES (v3) ---------- */
+.features{display:grid;gap:14px;grid-template-columns:1fr;padding:20px 0 0}
+@media(min-width:760px){.features{grid-template-columns:repeat(3,1fr)}}
+.feat{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.feat .fic{width:48px;height:48px;border-radius:14px;background:var(--gold-soft);color:var(--gold);display:flex;align-items:center;justify-content:center;flex:none}
+.feat .fic svg{width:25px;height:25px}
+.feat h3{font-size:1.02rem;margin:2px 0 4px}
+.feat p{margin:0;color:var(--muted);font-size:.92rem}
+
+/* ---------- SECTIONS ---------- */
+section{padding:40px 0}
+section.alt{background:var(--bg2)}
+.sec-head{max-width:40rem;margin-bottom:24px}
+.sec-head .k{color:var(--gold);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.78rem}
+.sec-head h2{font-weight:800;letter-spacing:-.015em;font-size:clamp(1.7rem,4.4vw,2.35rem);margin-top:6px}
+.sec-head p{color:var(--muted);margin:8px 0 0}
+.grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:700px){.grid.c3{grid-template-columns:repeat(3,1fr)}.grid.c2{grid-template-columns:repeat(2,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);transition:transform .15s ease}
+.card .ic{width:50px;height:50px;border-radius:14px;background:var(--gold-soft);display:flex;align-items:center;justify-content:center;color:var(--gold);margin-bottom:14px}
+.card .ic svg{width:26px;height:26px}
+.card h3{font-size:1.12rem;margin-bottom:6px}
+.card p{color:var(--muted);margin:0;font-size:.95rem}
+.card ul{margin:12px 0 0;padding:0;list-style:none}
+.card ul li{padding:5px 0 5px 26px;position:relative;font-size:.93rem}
+.card ul li::before{content:"";position:absolute;left:2px;top:11px;width:12px;height:7px;border-left:3px solid var(--gold);border-bottom:3px solid var(--gold);transform:rotate(-45deg)}
+
+/* packages */
+.pkg{cursor:pointer;text-align:left;width:100%;position:relative}
+.pkg[aria-pressed="true"]{border-color:var(--gold2);outline:2px solid var(--gold2)}
+.pkg .tag{position:absolute;top:16px;right:16px;background:var(--gold2);color:#1c1808;font-size:.72rem;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.06em}
+.pkg .price-note{color:var(--gold);font-weight:800;margin-top:10px;font-size:.92rem}
+
+/* ---------- PRODUCTS ---------- */
+.prod-grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:560px){.prod-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.prod-grid{grid-template-columns:repeat(3,1fr)}}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.prod .ph-wrap{aspect-ratio:4/3;background:var(--gold-soft);display:flex;align-items:center;justify-content:center;color:var(--gold)}
+.prod .ph-wrap img{width:100%;height:100%;object-fit:cover}
+.prod .ph-wrap svg{width:52px;height:52px;opacity:.6}
+.prod .body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.prod h3{font-size:1.05rem}
+.prod .pr{color:var(--gold);font-weight:800;font-size:1.1rem}
+.prod p{color:var(--muted);font-size:.92rem;margin:0;flex:1}
+.prod .row{display:flex;gap:8px;margin-top:10px}
+.prod .buy{flex:1}
+.icon-btn{width:44px;min-width:44px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.icon-btn svg{width:18px;height:18px}
+.empty{border:2px dashed var(--line);border-radius:var(--radius);padding:30px 20px;text-align:center;color:var(--muted)}
+.empty strong{color:var(--ink);display:block;font-size:1.05rem;margin-bottom:4px}
+
+/* forms */
+.form-card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:22px}
+@media(min-width:700px){.form-card{padding:30px}}
+.f-grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:700px){.f-grid{grid-template-columns:1fr 1fr}.f-grid .full{grid-column:1/-1}}
+label.fl{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px}
+label.fl .req{color:var(--red)}
+input[type="text"],input[type="tel"],input[type="number"],select,textarea{
+  width:100%;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);
+  padding:11px 13px;min-height:48px}
+textarea{min-height:96px;resize:vertical}
+input[type="file"]{width:100%;border:1.5px dashed var(--line);border-radius:14px;padding:12px;background:var(--bg);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold2);outline-offset:1px;border-color:var(--gold2)}
+.hint{font-size:.83rem;color:var(--muted);margin-top:5px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;min-height:44px}
+.chip[aria-pressed="true"]{background:var(--dark);color:var(--gold2);border-color:var(--dark)}
+@media (prefers-color-scheme: dark){.chip[aria-pressed="true"]{background:var(--gold2);color:#1c1808;border-color:var(--gold2)}}
+.summary{background:var(--gold-soft);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:.93rem;white-space:pre-wrap;word-break:break-word;min-height:80px}
+.form-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.form-actions .btn{flex:1;min-width:200px}
+.err{display:none;background:#fdecea;color:#8f2318;border:1px solid #f3c1bb;border-radius:12px;padding:11px 14px;font-weight:600;font-size:.92rem;margin-top:14px}
+.err.show{display:block}
+@media (prefers-color-scheme: dark){.err{background:#3a1712;color:#ffb4a8;border-color:#6e2a20}}
+.ok{display:none;background:#e7f7ee;color:#0d6b34;border:1px solid #a9dfc0;border-radius:12px;padding:11px 14px;font-weight:600;font-size:.92rem;margin-top:14px}
+.ok.show{display:block}
+@media (prefers-color-scheme: dark){.ok{background:#123324;color:#8fe6b2;border-color:#1f5c3a}}
+.photo-preview{display:none;margin-top:10px}
+.photo-preview img{width:130px;height:130px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.photo-preview.show{display:block}
+
+/* steps */
+.step-num{font-weight:800;font-size:2rem;color:var(--gold2);line-height:1}
+.biz-tags{display:flex;flex-wrap:wrap;gap:9px}
+.biz-tags span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:600;font-size:.92rem}
+
+/* faq */
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;padding:4px 18px}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px;display:flex;align-items:center}
+details p{color:var(--muted);margin:0 0 14px}
+
+/* footer + sticky */
+footer{background:var(--dark);color:var(--dark-ink);padding:38px 0 110px;text-align:center}
+footer .nm{font-weight:800;font-size:1.5rem}
+footer p{color:#c9c0a4;margin:6px 0}
+footer a{color:var(--gold2);font-weight:800;text-decoration:none}
+footer .btn-ghost{color:var(--dark-ink);border-color:#4a4331}
+.sticky-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--card);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+.sticky-bar .btn{flex:1}
+@media(min-width:820px){.sticky-bar{justify-content:center}.sticky-bar .btn{flex:0 1 320px}footer{padding-bottom:100px}}
+.wa-ic{width:20px;height:20px;flex:none}
+.price-big{font-weight:800;font-size:2rem;color:var(--gold);line-height:1.1}
+.price-big small{font-size:.95rem;font-weight:700}
+.rate-list{margin-top:14px;border-top:1px solid var(--line)}
+.rate-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line);font-size:.95rem}
+.rate-row:last-child{border-bottom:none}
+.rate-row strong{color:var(--gold);white-space:nowrap;font-size:1rem}
+.rate-note{background:var(--gold-soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.92rem;margin-top:16px}
+.chip small{font-weight:600;opacity:.85}
+
+/* ---------- SAMPLE VIDEOS ---------- */
+.work-grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:420px){.work-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.work-grid{grid-template-columns:repeat(3,1fr)}}
+.work{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.work video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000;display:block}
+.work .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:5px;flex:1}
+.work h3{font-size:1rem}
+.work .dur{align-self:flex-start;background:var(--gold-soft);color:var(--gold);font-weight:800;font-size:.76rem;padding:3px 10px;border-radius:999px;letter-spacing:.04em}
+.work p{color:var(--muted);font-size:.9rem;margin:0}
+.work-cta{text-align:center;margin-top:26px}
+
+/* ---------- POSTERS ---------- */
+.poster-grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:560px){.poster-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.poster-grid{grid-template-columns:repeat(3,1fr)}}
+.poster{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.poster .img-wrap{background:var(--bg2)}
+.poster .img-wrap img{width:100%;height:auto}
+.poster .body{padding:16px;display:flex;flex-direction:column;gap:7px;flex:1}
+.poster h3{font-size:1.05rem}
+.poster .price{align-self:flex-start;background:var(--gold-soft);color:var(--gold);font-weight:800;font-size:.85rem;padding:4px 12px;border-radius:999px}
+.poster p{color:var(--muted);font-size:.92rem;margin:0;flex:1}
+.poster .order-btn{margin-top:10px;width:100%}
+
+/* ---------- 3-LINE MENU (v3b) ---------- */
+details.sh-menu{background:transparent;border:none;padding:0;margin:0;border-radius:50%}
+.sh-menu{position:relative}
+.sh-menu summary{list-style:none;width:42px;height:42px;min-height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);padding:0}
+.sh-menu summary::-webkit-details-marker{display:none}
+.sh-menu .sh-panel{position:absolute;right:0;top:calc(100% + 10px);background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:8px;min-width:230px;display:flex;flex-direction:column;z-index:70}
+.sh-menu .sh-panel a{padding:11px 13px;border-radius:10px;text-decoration:none;font-weight:700;color:var(--ink);font-size:.97rem}
+.sh-menu .sh-panel a:hover,.sh-menu .sh-panel a:active{background:var(--gold-soft)}
+.sh-menu .sh-panel a.join{color:var(--gold);font-weight:800}
+
+/* ---------- VIEWS (v4) ---------- */
+html,body{overflow-x:hidden;overflow-x:clip}
+[data-view]:not(.view-active){display:none!important}
+
+/* ---------- MENU BUTTON FIX (v4.2) ---------- */
+.sh-menu summary{width:auto;height:42px;padding:0 15px;border-radius:999px;border:1px solid var(--gold);background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:#1c1808;font-weight:800;font-size:.95rem;gap:7px}
+@media(max-width:560px){.sh-order{display:none}.sh-logo .sh-txt small{display:none}}
+@media(max-width:400px){.sh-ic.tk{display:none}.sh-inner{gap:8px;padding:10px 12px}.sh-actions{gap:7px}}
+</style>
+<script>
+/* ---------- VIEW SWITCHER (v4.1) ---------- */
+(function(){
+  var ROUTES = { top:"home", membership:"home", services:"home", packages:"home",
+                 work:"home", posters:"posters", products:"products", order:"order" };
+  function showView(name, scrollId){
+    document.querySelectorAll("[data-view]").forEach(function(el){
+      var on = el.getAttribute("data-view") === name;
+      el.classList.toggle("view-active", on);
+      el.style.display = on ? "" : "none";
+    });
+    if(scrollId && scrollId !== "top"){
+      var t = document.getElementById(scrollId);
+      if(t && t.scrollIntoView){ t.scrollIntoView(); return; }
+    }
+    window.scrollTo(0,0);
+  }
+  window.__showView = showView;
+  function applyHash(){
+    var h = (location.hash || "").slice(1);
+    if(h && ROUTES.hasOwnProperty(h)){ showView(ROUTES[h], h); }
+    else if(!h){ showView("home"); }
+  }
+  document.addEventListener("click", function(e){
+    if(!e.target.closest) return;
+    var a = e.target.closest('a[href^="#"]');
+    if(a){
+      var id = a.getAttribute("href").slice(1) || "top";
+      if(ROUTES.hasOwnProperty(id)){
+        e.preventDefault();
+        showView(ROUTES[id], id);
+        try{ history.replaceState(null, "", "#" + id); }catch(_){}
+      }
+      return;
+    }
+    var pkg = e.target.closest("#pkgGrid .pkg");
+    if(pkg){ showView("order"); }
+  }, true);
+  window.addEventListener("hashchange", applyHash);
+  window.addEventListener("load", applyHash);
+  document.addEventListener("DOMContentLoaded", applyHash);
+})();
+</script>
+
+</head>
+<body>
+<div class="offer-strip" aria-label="Offer"><span class="track">💼 Ghar baithe online kaam karein! &nbsp;•&nbsp; Joining fees sirf Rs 500 — pehla month bilkul FREE offer! &nbsp;•&nbsp; Rs 300 wale package par Rs 50 commission &nbsp;•&nbsp; Rs 500 wale package par Rs 100 commission &nbsp;•&nbsp; Joining par Rs 50 cashback &nbsp;•&nbsp;</span></div>
+
+<!-- SITE HEADER (design v3) -->
+<header class="site-header"><div class="sh-inner">
+  <a class="sh-logo" href="#" aria-label="SUFYAN AI KING — home"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.5 18h19l-1.6-9.2-4.9 3.7L12 5.6l-3 6.9-4.9-3.7L2.5 18zm-.4 2.2h19.8v1.6H2.1v-1.6z"/></svg><span class="sh-txt">SUFYAN <b>AI KING</b><small>AI VIDEO &amp; POSTER SERVICES</small></span></a>
+  <div class="sh-actions">
+    <details class="sh-menu"><summary aria-label="Menu kholein"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></summary><nav class="sh-panel"><a href="#top" onclick="this.closest('details').removeAttribute('open')">Home</a><a href="#membership" class="join" onclick="this.closest('details').removeAttribute('open')">👑 Member Banein — Joining</a><a href="#packages" onclick="this.closest('details').removeAttribute('open')">Packages aur Rates</a><a href="#work" onclick="this.closest('details').removeAttribute('open')">Sample Videos</a><a href="#posters" onclick="this.closest('details').removeAttribute('open')">Posters</a><a href="#products" onclick="this.closest('details').removeAttribute('open')">Products</a><a href="#order" onclick="this.closest('details').removeAttribute('open')">Order Karein</a></nav></details>
+    <a class="sh-ic wa" href="https://wa.me/923472462342" target="_blank" rel="noopener" aria-label="WhatsApp par rabta karein"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.03a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.12.82.83-3.04-.2-.31a8.08 8.08 0 0 1-1.24-4.28c0-4.47 3.64-8.11 8.16-8.11 4.47 0 8.11 3.64 8.11 8.11 0 4.48-3.64 8.12-8.11 8.12zm4.45-6.08c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.25-.63.79-.77.97-.14.18-.29.2-.53.08-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.69-.14-.24-.02-.38.11-.5.11-.11.24-.29.37-.43.12-.14.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.55-1.32-.75-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.22.25-.86.84-.86 2.05 0 1.21.88 2.37 1 2.53.12.16 1.73 2.64 4.19 3.7.58.25 1.04.4 1.4.52.59.19 1.12.16 1.54.1.47-.07 1.44-.59 1.76-1.15.32-.57.32-1.05.22-1.15-.1-.1-.22-.16-.47-.28z"/></svg></a>
+    <a class="sh-ic tk" href="https://www.tiktok.com/@sufyan.ai62" target="_blank" rel="noopener" aria-label="TikTok — @sufyan.ai62"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></a>
+    <a class="sh-order" href="#order">Order Karein</a>
+  </div>
+</div></header>
+
+  <div class="wrap" style="padding-top:12px"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><a class="btn btn-gold" href="#work" style="width:100%;font-size:1rem;padding:14px 8px">🎬 Videos Dekhein</a><a class="btn btn-gold" href="#packages" style="width:100%;font-size:1rem;padding:14px 8px">💰 Rates Dekhein</a></div></div> <div class="feat"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5c.5 2 3 4.5 5 5l1-1.5 2.5 1v2c-4 .5-9.5-4.5-10-9.5h2z" fill="currentColor" stroke="none" opacity=".9"/></svg></div><div><h3>Seedha WhatsApp Order</h3><p>Form bharein — order foran hamare WhatsApp par</p></div></div>
+  <div class="feat"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.8v5.4c0 4.6-3 7.9-7 9.8-4-1.9-7-5.2-7-9.8V5.8z"/><path d="M9 11.6l2.1 2.1 3.9-4"/></svg></div><div><h3>Saaf Rates — Koi Chhupa Charge Nahi</h3><p>Poster Rs 100, video Rs 200 se Rs 500 tak — sab pehle se tay</p></div></div>
+</div></div>
+
+
+
+<!-- HERO -->
+<header class="hero view-active" data-view="home">
+  <div class="wrap hero-grid">
+    <div>
+      <svg class="crown" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.5 18h19l-1.6-9.2-4.9 3.7L12 5.6l-3 6.9-4.9-3.7L2.5 18zm-.4 2.2h19.8v1.6H2.1v-1.6z"/></svg>
+      <p class="brand">Sufyan AI King</p>
+      <h1 class="display">Apne Business Ki <em>Video &amp; Poster</em> — Order Karein, Customer Badhayein</h1>
+      <p class="lead">Dukaan, hotel, salon ya koi bhi business — professional AI promo video aur poster banwayein aur seedha WhatsApp par order dein. Bas ek chhota sa order form bharein — baaki kaam hamara.</p>
+      <div class="hero-cta">
+        <a class="btn btn-wa" href="#order">
+          <svg class="wa-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.1.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.3.3.1.5.1.6-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+          Abhi Order Karein
+        </a>
+        <a class="btn btn-ghost" href="#products">Products Dekhein</a> <a class="btn btn-gold" href="#work">🎬 Sample Videos Dekhein</a> <a class="btn btn-gold" href="#packages">💰 Rates Dekhein</a>
+        <a class="btn btn-tiktok" href="https://www.tiktok.com/@sufyan.ai62" target="_blank" rel="noopener" aria-label="TikTok par follow karein — @sufyan.ai62, Sufyan AI King">
+          <svg class="tiktok-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+          @sufyan.ai62 — Sufyan AI King
+        </a>
+        <button type="button" class="btn btn-share-hero js-share-btn">
+          <svg class="share-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+          App Share Karein
+        </button>
+      </div>
+      <p style="color:#d9d0b8;font-size:.9rem;margin:12px 0 0">TikTok par hamari nayi videos dekhein aur follow karein: <a href="https://www.tiktok.com/@sufyan.ai62" target="_blank" rel="noopener" style="color:var(--gold2);font-weight:800;text-decoration:none">@sufyan.ai62 — Sufyan AI King</a> · Dostoon ko app bhejne ke liye <strong style="color:#fff">App Share Karein</strong> dabayein.</p>
+    </div>
+    <div class="owner-card">
+      <img src="img-979c2cb7.jpg" alt="Sufyan Butt — SUFYAN AI KING ke owner" />
+      <div class="nm">Sufyan Butt</div>
+      <div class="rl">Owner · SUFYAN AI KING</div>
+      <p class="ph">WhatsApp: 0347 2462342</p>
+    </div>
+  </div>
+</header>
+<section id="work" data-view="home">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="k">Hamara Kaam</p>
+      <h2>Sample Videos — Pehle Kaam Dekhein, Phir Order Karein</h2>
+      <p>Ye hamari banayi hui professional ad videos hain. Play karke dekhein — aapke business ke liye bhi bilkul aisi hi video ban sakti hai.</p>
+    </div>
+    <div class="work-grid">
+      <article class="work">
+        <video controls preload="none" playsinline poster="img-9e7e2ab2.jpg" aria-label="SUFYAN AI KING Promo Ad video">
+          <source src="video-promo.mp4" type="video/mp4">
+        </video>
+        <div class="body">
+          <h3>SUFYAN AI KING Promo Ad</h3>
+          <span class="dur">37 Second</span>
+          <p>Hamari apni service ki promo video — bazaar mein presenter ke saath, Urdu voice-over aur text ke saath.</p>
+        </div>
+      </article>
+      <article class="work">
+        <video controls preload="none" playsinline poster="poster-promo.jpg" aria-label="PUBG UC Gaming Ad video">
+          <source src="video-pubg-uc.mp4" type="video/mp4">
+        </video>
+        <div class="body">
+          <h3>PUBG UC Gaming Ad</h3>
+          <span class="dur">52 Second</span>
+          <p>Gaming aur PUBG UC ke liye presenter ad — game screen ke saath full professional style.</p>
+        </div>
+      </article>
+      
+      <article class="work">
+        <video controls preload="none" playsinline poster="poster-pubg-uc.jpg" aria-label="Beauty Cream Ad video">
+          <source src="video-beauty-cream.mp4" type="video/mp4">
+        </video>
+        <div class="body">
+          <h3>Beauty Cream Ad</h3>
+          <span class="dur">45 Second</span>
+          <p>Oriflame Novage+ eye cream ki product ad — close-up shots ke saath saaf aur attractive presentation.</p>
+        </div>
+      </article>
+      <article class="work">
+        <video controls preload="none" playsinline poster="poster-beauty-cream.jpg" aria-label="Aqib Bhai Bike Mechanic Cartoon Ad video">
+          <source src="video-bike-mechanic.mp4" type="video/mp4">
+        </video>
+        <div class="body">
+          <h3>Aqib Bhai Bike Mechanic Cartoon Ad</h3>
+          <span class="dur">28 Second</span>
+          <p>Bike mechanic business ke liye 3D cartoon style ad — mazaydaar cartoon character aur bike ke saath workshop ki professional promotion.</p>
+        </div>
+      </article>
+    </div>
+    <div class="work-cta">
+      <a class="btn btn-gold" href="#order">Aisi Video Banwani Hai? Order Karein</a>
+      <p style="color:var(--muted);font-size:.92rem;margin:12px 0 0">Rates: 20 Second <strong>Rs 200</strong> · 30 Second <strong>Rs 300</strong> · 45 Second <strong>Rs 400</strong> · 1 Minute se Zyada <strong>Rs 500</strong></p>
+    </div>
+  </div>
+</section>
+<section id="services" data-view="home">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="k">Services</p>
+      <h2>Kya-kya ban sakta hai?</h2>
+      <p>Jo service chahiye, neeche se chun kar order form mein select kar lein — ya Products mein se seedha buy kar lein.</p>
+    </div>
+    <div class="grid c3">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg></div>
+        <h3>Promo Video</h3>
+        <p>Aapke business ki professional video — offers, dukaan aur products ke saath. Rate lambai ke hisaab se hai — <strong>kisi rate par click karein, isi rate ke saath order form khul jayega:</strong></p>
+        <div class="rate-list">
+          <div class="rate-row" data-rlength="20 Second" style="cursor:pointer"><span>20 Second</span><strong>Rs 200 ›</strong></div>
+          <div class="rate-row" data-rlength="30 Second" style="cursor:pointer"><span>30 Second</span><strong>Rs 300 ›</strong></div>
+          <div class="rate-row" data-rlength="45 Second" style="cursor:pointer"><span>45 Second</span><strong>Rs 400 ›</strong></div>
+          <div class="rate-row" data-rlength="1 Minute se Zyada" style="cursor:pointer"><span>1 Minute se Zyada</span><strong>Rs 500 ›</strong></div>
+        </div>
+        <ul><li>TikTok / Reels ke liye ready</li><li>Urdu voice-over aur text</li></ul>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9.5" cy="9" r="1.6"/><path d="M4 17l5-4 3.5 3L16 13l4 4"/></svg></div>
+        <h3>Poster / Ad Design</h3>
+        <p class="price-big">Rs 100 <small>/ poster</small></p>
+        <p style="margin-top:8px">Sale, offer ya naye business ke liye attractive poster jo dekhte hi samajh aaye — sirf <strong>Rs 100</strong> mein.</p>
+        <ul><li>WhatsApp status size bhi</li><li>Business naam aur number ke saath</li><li>Print aur online — dono ke liye</li></ul>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.5 18h19l-1.6-9.2-4.9 3.7L12 5.6l-3 6.9-4.9-3.7L2.5 18zm-.4 2.2h19.8v1.6H2.1v-1.6z"/></svg></div>
+        <h3>Full Package</h3>
+        <p>Video + poster + TikTok caption — poora promotion pack ek hi order mein.</p>
+        <div class="rate-list">
+          <div class="rate-row" data-rservice="Poster / Ad" style="cursor:pointer"><span>Poster</span><strong>Rs 100 ›</strong></div>
+          <div class="rate-row"><span>Video (lambai ke hisaab se)</span><strong>Rs 200 – 500</strong></div>
+        </div>
+        <ul><li>Promo video</li><li>Cover poster (9:16)</li><li>Ready caption aur hashtags</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="alt" id="packages" data-view="home">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="k">Packages</p>
+      <h2>Package chun kar order shuru karein</h2>
+      <p>Package par tap karein — woh order form mein khud select ho jayega. Rates fixed hain: Poster <strong>Rs 100</strong>, Video <strong>Rs 200 – Rs 500</strong> lambai ke hisaab se.</p>
+    </div>
+    <div class="grid c3" id="pkgGrid">
+      <button type="button" class="card pkg" data-pkg="Basic — Sirf Poster (Rs 100)" aria-pressed="false">
+        <h3>Basic — Rs 100</h3><p>Sirf poster / ad design</p>
+        <ul><li>1 professional poster</li><li>Business naam + number</li><li>WhatsApp status size</li></ul>
+        <p class="price-note">Rate: Rs 100 (Poster)</p>
+      </button>
+      <button type="button" class="card pkg" data-pkg="Standard — Promo Video (Rs 200–500)" aria-pressed="false">
+        <span class="tag">POPULAR</span>
+        <h3>Standard — Rs 200 se</h3><p>Sirf promo video</p>
+        <ul><li>20 Second — Rs 200</li><li>30 Second — Rs 300</li><li>45 Second — Rs 400 · 1 Minute se Zyada — Rs 500</li><li>Urdu voice-over + text · TikTok / Reels ready</li></ul>
+        <p class="price-note">Rate: Rs 200 – Rs 500 (lambai ke hisaab se)</p>
+      </button>
+      <button type="button" class="card pkg" data-pkg="Premium — Video + Poster + Caption" aria-pressed="false">
+        <h3>Premium</h3><p>Poora promotion pack</p>
+        <ul><li>Promo video (Rs 200 – Rs 500)</li><li>Cover poster — Rs 100</li><li>Ready caption + hashtags</li><li>Sab kuch ek order mein</li></ul>
+        <p class="price-note">Rate: Poster Rs 100 + Video Rs 200 – Rs 500</p>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES (design v3) -->
+<div class="wrap"><div class="features view-active" data-view="home">
+  <div class="feat"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h3.5L21 13.5V16h-7z"/><circle cx="7" cy="18" r="1.7"/><circle cx="17" cy="18" r="1.7"/><path d="M8.7 18h6.6"/></svg></div><div><h3>Tez Delivery</h3><p>Order confirm hote hi video aur poster waqt par tayyar</p></div></div>
+<!-- MEMBERSHIP / JOINING -->
+<section id="membership" class="view-active" data-view="home">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="k">Membership</p>
+      <h2>Hamare saath kaam karein — member banein, commission kamayein</h2>
+      <p>Aap bhi SUFYAN AI KING ki team ka hissa ban sakte hain. Member banein, customers layein aur har order par commission payein.</p>
+    </div>
+    <div class="grid c2">
+      <div class="card">
+        <h3>Membership Joining</h3>
+        <p class="price-big" style="margin-top:10px">Rs 500</p>
+        <p style="margin-top:8px">Ek martaba ki membership fees — join karte hi aap hamare official member ban jate hain, aur customers lane par aapko commission milna shuru ho jata hai.</p>
+        <div class="rate-note"><strong>Khushkhabri:</strong> Joining par aapko <strong>Rs 50 cashback</strong> bhi milega — aur <strong>pehla month bilkul FREE</strong> offer!</div>
+        <a class="btn btn-wa" style="margin-top:14px" href="#signup">Signup Form Bharein</a>
+      </div>
+      <div class="card">
+        <h3>Commission — har order par kamai</h3>
+        <div class="rate-list">
+          <div class="rate-row"><span>Rs 300 wala package sale karein</span><strong>Rs 50 commission</strong></div>
+          <div class="rate-row"><span>Rs 500 wala package sale karein</span><strong>Rs 100 commission</strong></div>
+        </div>
+        <p style="margin-top:10px">Bas customer ko hamare paas bhejein ya us se order karwayein — video aur poster ham banayenge, commission aapka hoga. Jitne zyada customers, utni zyada kamai!</p>
+        <div class="rate-note">Commission ki tafseel aur payment ka tareeqa WhatsApp par bata diya jayega.</div>
+      </div>
+    </div>
+    <div class="grid c3" style="margin-top:22px">
+      <div class="card"><div class="step-num">1</div><h3 style="margin:8px 0 6px">Signup Form Bharein</h3><p>Neeche wala form bhar kar WhatsApp par bhej dein — naam, WhatsApp number, Gmail aur Easypaisa number lazmi hai.</p></div>
+      <div class="card"><div class="step-num">2</div><h3 style="margin:8px 0 6px">Fees Bhejein</h3><p>WhatsApp par aapko Rs 500 fees bhejne ki tafseel milegi. Payment confirm hote hi aap official member ban jayenge.</p></div>
+      <div class="card"><div class="step-num">3</div><h3 style="margin:8px 0 6px">Code + Apni Member Page</h3><p>Signup karte hi aapko apna khaas <strong>member code</strong> foran mil jayega aur aapki <strong>apni member page</strong> ban jayegi jisme sirf packages honge. Fees confirm hote hi account Active ho jayega — usi page se order karwayein, har order par commission ginna jayega.</p></div>
+    </div>
+    <div class="form-card" id="signup" style="margin-top:22px">
+      <form id="memberForm" novalidate>
+        <div class="f-grid">
+          <div>
+            <label class="fl" for="mName">Aapka Naam <span class="req">*</span></label>
+            <input type="text" id="mName" placeholder="Apna naam likhein" autocomplete="name">
+          </div>
+          <div>
+            <label class="fl" for="mPhone">Aapka WhatsApp Number <span class="req">*</span></label>
+            <input type="tel" id="mPhone" placeholder="03xx xxxxxxx" autocomplete="tel" inputmode="tel">
+          </div>
+          <div>
+            <label class="fl" for="mGmail">Gmail Address <span class="req">*</span></label>
+            <input type="email" id="mGmail" placeholder="Masalan: naam@gmail.com" autocomplete="email" inputmode="email">
+          </div>
+          <div>
+            <label class="fl" for="mEasy">Easypaisa Account Number <span class="req">*</span></label>
+            <input type="tel" id="mEasy" placeholder="03xx xxxxxxx (commission isi par aayega)" inputmode="tel">
+          </div>
+          <div class="full">
+            <label class="fl" for="mCity">Sheher / Ilaqa</label>
+            <input type="text" id="mCity" placeholder="Masalan: Lahore">
+          </div>
+        </div>
+        <div class="err" id="memberErr" role="alert"></div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-wa" id="memberSubmitBtn">Signup Karein — Apna Code Payein</button>
+        </div>
+        <p class="hint">Note: Signup karte hi aapka member code foran ban jayega. Membership fees Rs 500 hai — pehla month FREE offer aur joining par Rs 50 cashback ke saath. Fees Easypaisa se bhejne ke baad WhatsApp (0347 2462342) par bata dein — payment confirm hote hi aapka account Active ho jayega.</p>
+      </form>
+      <div id="memberSuccess" style="display:none;margin-top:18px;background:#0f3520;border:1px solid #1faa55;border-radius:14px;padding:18px;color:#eafff2">
+        <h3 style="margin:0 0 8px">Mubarak ho! Aapka signup ho gaya 🎉</h3>
+        <p style="margin:0 0 6px">Aapka Member Code: <strong id="msCode" style="font-size:24px;letter-spacing:1px;color:#7be495"></strong></p>
+        <p style="margin:0 0 10px">Aapki Member Page: <a id="msLink" href="#" target="_blank" rel="noopener" style="color:#7be495;font-weight:800"></a> — ye page chand seconds mein <strong>khud-ba-khud khul jayegi</strong>. Is link ko save kar lein, aapke saare orders isi page se honge.</p>
+        <p style="margin:0 0 12px">Ab Rs 500 fees Easypaisa se bhejein aur neeche wale button se WhatsApp par bata dein. Payment confirm hote hi aapka account <strong>Active</strong> ho jayega.</p>
+        <a class="btn btn-wa" id="msWaBtn" href="#" target="_blank" rel="noopener">WhatsApp Par Fees Ki Detail Bhejein</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+
+
+<!-- RATES -->
+<!-- PACKAGES -->
+
+
+<!-- OFFER STRIP -->
+<style>
+.offer-strip{background:linear-gradient(90deg,#b8860b,#FFD700,#b8860b);color:#1a1a1a;overflow:hidden;white-space:nowrap;padding:11px 0;font-weight:800;font-size:15px}
+.offer-strip .track{display:inline-block;padding-left:100%;animation:stripmove 18s linear infinite}
+@keyframes stripmove{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+</style>
+
+
+<!-- SAMPLE VIDEOS / HAMARA KAAM -->
+
+
+<!-- POSTERS -->
+<section class="alt" id="posters" data-view="posters">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="k">Posters</p>
+      <h2>Hamare Banaye Hue Posters — Har Poster Sirf Rs 100</h2>
+      <p>Ye hamare design kiye hue asal posters hain. Jo poster pasand aaye, usi style mein aapke naam, photo aur business ke saath bilkul aisa hi poster ban jayega — sirf <strong>Rs 100</strong> mein.</p>
+    </div>
+    <div class="poster-grid">
+      <article class="poster">
+        <div class="img-wrap">
+          <img loading="lazy" src="img-43182d9b.jpg" alt="Business Poster — Butt Car Motors rent-a-car advertising poster" loading="lazy">
+        </div>
+        <div class="body">
+          <h3>Business Poster</h3>
+          <span class="price">Poster — Rs 100</span>
+          <p>Butt Car Motors ke liye banaya gaya rent-a-car advertising poster — gaariyon ki photos, services aur booking numbers ke saath full professional design. Aapke business ke liye bhi aisa hi poster ban sakta hai.</p>
+          <a class="btn btn-wa order-btn js-poster-order" href="#" target="_blank" rel="noopener" data-poster="Business Poster">
+            <svg class="wa-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.1.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.3.3.1.5.1.6-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+            Aisa Poster Banwana Hai — Rs 100 Mein Order Karein
+          </a>
+        </div>
+      </article>
+      <article class="poster">
+        <div class="img-wrap">
+          <img loading="lazy" src="img-d4650c3c.jpg" alt="Kids Name Poster — Shafaq Sufyan Papa ki Ladli sweet girl poster Urdu shayari ke saath" loading="lazy">
+        </div>
+        <div class="body">
+          <h3>Kids Name Poster</h3>
+          <span class="price">Poster — Rs 100</span>
+          <p>Shafaq Sufyan ke liye banaya gaya “Papa ki Ladli” sweet girl poster — bachi ki photo, pyara sa naam design aur Urdu shayari ke saath. Apne bachon ke naam aur photo ke saath aisa poster banwayein.</p>
+          <a class="btn btn-wa order-btn js-poster-order" href="#" target="_blank" rel="noopener" data-poster="Kids Name Poster">
+            <svg class="wa-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.1.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.3.3.1.5.1.6-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+            Aisa Poster Banwana Hai — Rs 100 Mein Order Karein
+          </a>
+        </div>
+      </article>
+      <article class="poster">
+        <div class="img-wrap">
+          <img loading="lazy" src="img-069175c8.jpg" alt="Friendship Bestie Card Poster — Zeeshan Mirza, Sufyan Butt aur Sufyan Mirza ki dosti wala card" loading="lazy">
+        </div>
+        <div class="body">
+          <h3>Friendship Bestie Card Poster</h3>
+          <span class="price">Poster — Rs 100</span>
+          <p>Zeeshan Mirza, Sufyan Butt aur Sufyan Mirza ke liye banaya gaya Friendship Bestie Card — doston ki photo, naam aur “Always Together Forever” status ke saath. Apni dosti ka aisa card poster banwayein.</p>
+          <a class="btn btn-wa order-btn js-poster-order" href="#" target="_blank" rel="noopener" data-poster="Friendship Bestie Card Poster">
+            <svg class="wa-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.1.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.3.3.1.5.1.6-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+            Aisa Poster Banwana Hai — Rs 100 Mein Order Karein
+          </a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" data-view="products">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="k">Products</p>
+      <h2>Products — seedha WhatsApp par khareedein</h2>
+      <p>Jo product pasand aaye, us par <strong>“WhatsApp Par Buy Karein”</strong> tap karein — ready-made order message ke saath seedha hamare WhatsApp par aa jayega. Payment aur delivery wahin confirm ho jayegi.</p>
+    </div>
+
+    <div class="prod-grid" id="productGrid"></div>
+    <div class="empty" id="productEmpty" hidden>
+      <strong>Abhi koi product nahi hai</strong>
+      Neeche wala form bhar kar pehla product add karein — woh foran yahan nazar aayega aur log usay WhatsApp par buy kar sakenge.
+    </div>
+
+    <div class="form-card" style="margin-top:26px">
+      <h3 style="font-size:1.2rem;margin-bottom:4px">➕ Naya Product Add Karein <span style="font-size:.85rem;color:var(--muted);font-weight:600">(Owner ke liye)</span></h3>
+      <p style="color:var(--muted);margin:0 0 18px;font-size:.94rem">Product ka naam, price, tafseel aur photo lagayein — add karte hi product upar list mein aa jayega aur us par WhatsApp Buy button lag jayega. <strong>Note:</strong> add kiya gaya product isi phone/browser mein nazar aata hai; sab customers ke liye permanent lagwana ho to product ki tafseel aur photo hamare WhatsApp (0347 2462342) par bhej dein, app mein shamil kar diya jayega.</p>
+      <form id="productForm" novalidate>
+        <div class="f-grid">
+          <div>
+            <label class="fl" for="pName">Product ka Naam <span class="req">*</span></label>
+            <input type="text" id="pName" placeholder="Masalan: Special Deal Poster" autocomplete="off">
+          </div>
+          <div>
+            <label class="fl" for="pPrice">Price (Rs.) <span class="req">*</span></label>
+            <input type="number" id="pPrice" min="0" inputmode="numeric" placeholder="Masalan: 1500">
+          </div>
+          <div class="full">
+            <label class="fl" for="pDesc">Tafseel / Description</label>
+            <textarea id="pDesc" placeholder="Product mein kya-kya shamil hai, size, offer — jo customer ko pata hona chahiye"></textarea>
+          </div>
+          <div class="full">
+            <label class="fl" for="pPhoto">Product ki Photo</label>
+            <input type="file" id="pPhoto" accept="image/*">
+            <p class="hint">Photo lagayein to product zyada bharose ke saath bikta hai. Baghair photo ke bhi add ho jayega.</p>
+            <div class="photo-preview" id="photoPreview"><img id="photoPreviewImg" alt="Product photo preview"></div>
+          </div>
+        </div>
+        <div class="err" id="productErr" role="alert"></div>
+        <div class="ok" id="productOk" role="status"></div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-dark">Product Add Karein</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section class="alt" id="order" data-view="order">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="k">Order Form</p>
+      <h2>Video / Poster ka order dein</h2>
+      <p>Form bharein aur “WhatsApp Par Order Bhejo” dabayein — aapka poora order ek ready message ki shakal mein hamare WhatsApp (0347 2462342) par chala jayega.</p>
+    </div>
+    <div class="form-card">
+      <form id="orderForm" novalidate>
+        <div class="f-grid">
+            <div class="full">
+            <label class="fl">Pehle Apna Package Chunein — Service</label>
+            <div class="chips" id="serviceChips">
+              <button type="button" class="chip" data-service="Promo Video" aria-pressed="true">Promo Video <small>(Rs 200–500)</small></button>
+              <button type="button" class="chip" data-service="Poster / Ad" aria-pressed="false">Poster / Ad <small>(Rs 100)</small></button>
+              <button type="button" class="chip" data-service="Video + Poster (Full Package)" aria-pressed="false">Dono — Full Package</button>
+            </div>
+          </div>
+          <div class="full">
+            <label class="fl">Video ki Lambai (Length) — Rate ke saath</label>
+            <div class="chips" id="lengthChips">
+              <button type="button" class="chip" data-length="20 Second" data-rate="200" aria-pressed="false">20 Second — Rs 200</button>
+              <button type="button" class="chip" data-length="30 Second" data-rate="300" aria-pressed="true">30 Second — Rs 300</button>
+              <button type="button" class="chip" data-length="45 Second" data-rate="400" aria-pressed="false">45 Second — Rs 400</button>
+              <button type="button" class="chip" data-length="1 Minute se Zyada" data-rate="500" aria-pressed="false">1 Minute se Zyada — Rs 500</button>
+            </div>
+            <p class="hint">Jo lambai chunein ge, usi ka rate neeche order summary aur WhatsApp message mein aa jayega. Poster ka rate alag se Rs 100 hai. (Sirf poster ke order par video ki lambai lagu nahi hoti.)</p>
+          </div>
+          <div>
+            <label class="fl" for="oName">Aapka Naam <span class="req">*</span></label>
+            <input type="text" id="oName" placeholder="Apna naam likhein" autocomplete="name">
+          </div>
+          <div>
+            <label class="fl" for="oPhone">Aapka WhatsApp Number <span class="req">*</span></label>
+            <input type="tel" id="oPhone" placeholder="03xx xxxxxxx" autocomplete="tel" inputmode="tel">
+          </div>
+          <div>
+            <label class="fl" for="oBiz">Dukaan / Business ka Naam <span class="req">*</span></label>
+            <input type="text" id="oBiz" placeholder="Masalan: Al-Madina Kirana Store">
+          </div>
+          <div>
+            <label class="fl" for="oType">Business ki Qisam</label>
+            <select id="oType">
+              <option>Kirana / General Store</option>
+              <option>Hotel / Restaurant / Dhaba</option>
+              <option>Kapray / Garments</option>
+              <option>Mobile Shop</option>
+              <option>Salon / Barber</option>
+              <option>Bakery / Mithaas</option>
+              <option>Clinic / Pharmacy</option>
+              <option>Workshop / Services</option>
+              <option>Koi Aur</option>
+            </select>
+          </div>
+          
+          <div>
+            <label class="fl" for="oPkg">Package</label>
+            <select id="oPkg">
+              <option>Abhi tay nahi — salah chahiye</option>
+              <option>Basic — Sirf Poster (Rs 100)</option>
+              <option>Standard — Promo Video (Rs 200–500)</option>
+              <option>Premium — Video + Poster + Caption</option>
+            </select>
+          </div>
+          <div>
+            <label class="fl" for="oCity">Sheher / Ilaqa</label>
+            <input type="text" id="oCity" placeholder="Masalan: Lahore">
+          </div>
+          <div class="full">
+            <label class="fl" for="oDetails">Order ki Tafseel</label>
+            <textarea id="oDetails" placeholder="Kya offer chal rahi hai? Video/poster mein kya likhna aur dikhana hai? Dukaan ka address? Jo bhi batana hai yahan likh dein."></textarea>
+          </div>
+          <div class="full">
+            <label class="fl">Aapka Order (Live Summary)</label>
+            <div class="summary" id="orderSummary"></div>
+          </div>
+        </div>
+        <div class="err" id="orderErr" role="alert"></div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-wa">
+            <svg class="wa-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.1.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.3.3.1.5.1.6-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+            WhatsApp Par Order Bhejo
+          </button>
+          <button type="button" class="btn btn-outline" id="copyOrderBtn">Order Copy Karein</button>
+        </div>
+        <p class="hint" id="copyNote" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section data-view="order">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="k">Tareeqa</p>
+      <h2>Order kese hota hai?</h2>
+    </div>
+    <div class="grid c3">
+      <div class="card"><div class="step-num">1</div><h3 style="margin:8px 0 6px">Order Bhejein</h3><p>Upar wala form bhar kar WhatsApp par bhejein — ya Products mein se koi cheez seedha buy kar lein.</p></div>
+      <div class="card"><div class="step-num">2</div><h3 style="margin:8px 0 6px">Tafseel Confirm</h3><p>WhatsApp par baat karke offer aur tafseel tay ho jayegi — rate pehle se saaf hai (Poster Rs 100, Video Rs 200–500). Photo ya dukaan ki maloomat wahin bhej dein.</p></div>
+      <div class="card"><div class="step-num">3</div><h3 style="margin:8px 0 6px">Kaam Ready</h3><p>Aapki video ya poster tayyar karke WhatsApp par hi bhej di jayegi — TikTok par lagane ke liye ready.</p></div>
+    </div>
+    <div style="margin-top:28px">
+      <h3 style="margin-bottom:12px">Har qisam ke business ke liye</h3>
+      <div class="biz-tags">
+        <span>Kirana Store</span><span>Hotel &amp; Dhaba</span><span>Kapray ki Dukaan</span><span>Mobile Shop</span>
+        <span>Salon</span><span>Bakery</span><span>Clinic</span><span>Workshop</span><span>School / Academy</span><span>Har Chhota Business</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="alt view-active" data-view="home">
+  <div class="wrap">
+    <div class="sec-head"><p class="k">Sawalaat</p><h2>Aam Sawal</h2></div>
+    <details><summary>Rate kitna hai?</summary><p>Rates fixed aur saaf hain: <strong>Poster — Rs 100</strong>. Video: <strong>20 Second Rs 200</strong>, <strong>30 Second Rs 300</strong>, <strong>45 Second Rs 400</strong>, <strong>1 Minute se Zyada Rs 500</strong>. Jo service aur lambai aap chunein ge, wohi rate order mein lagega.</p></details>
+    <details><summary>Payment kese hogi?</summary><p>Payment ka tareeqa (JazzCash / EasyPaisa / bank) order confirm karte waqt WhatsApp par tay ho jata hai.</p></details>
+    <details><summary>Video kitne din mein milegi?</summary><p>Delivery ka waqt order confirm karte waqt WhatsApp par bata diya jata hai — kaam ki tafseel par munhasir hota hai.</p></details>
+    <details><summary>Video kitni lambi ho sakti hai?</summary><p>Video 20 second se 1 minute se zyada tak ban sakti hai. Order form mein lambai ke saath rate bhi likha hai — 20 Second (Rs 200), 30 Second (Rs 300), 45 Second (Rs 400) ya 1 Minute se Zyada (Rs 500) — wohi lambai aur rate WhatsApp order mein shamil ho jayega.</p></details>
+    <details><summary>Product buy karun to delivery kese hogi?</summary><p>Product par “WhatsApp Par Buy Karein” dabayein — payment aur delivery ki poori tafseel WhatsApp par hi tay ho jayegi.</p></details>
+    <details><summary>Mujhe kya-kya bhejna hoga?</summary><p>Bas dukaan ka naam, offer ki tafseel aur agar hon to dukaan/products ki photos. Baaki script, voice-over aur design hamari zimmedari hai.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="nm">SUFYAN AI KING</p>
+    <p>AI Video &amp; Poster Services — Sufyan Butt</p>
+    <p>WhatsApp: <a href="https://wa.me/923472462342" target="_blank" rel="noopener">0347 2462342</a></p>
+    <p>TikTok: <a href="https://www.tiktok.com/@sufyan.ai62" target="_blank" rel="noopener">@sufyan.ai62 — Sufyan AI King</a></p>
+    <div class="footer-actions">
+      <a class="btn btn-tiktok" href="https://www.tiktok.com/@sufyan.ai62" target="_blank" rel="noopener" aria-label="TikTok par follow karein — @sufyan.ai62, Sufyan AI King">
+        <svg class="tiktok-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+        @sufyan.ai62 — Sufyan AI King
+      </a>
+      <button type="button" class="btn btn-share-hero js-share-btn">
+        <svg class="share-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+        App Share Karein
+      </button>
+      <a class="btn btn-wa js-share-wa" href="#" target="_blank" rel="noopener">
+        <svg class="wa-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.1.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.3.3.1.5.1.6-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+        WhatsApp Par Share Karein
+      </a>
+    </div>
+    <p style="font-size:.88rem">Order ke liye sab se tez tareeqa: upar wala form ya kisi product par Buy button.</p>
+    <p id="shareNote" role="status" style="font-size:.88rem;color:var(--gold2);min-height:1.2em"></p>
+  </div>
+</footer>
+
+<div class="sticky-bar">
+  <a class="btn btn-gold" href="#order">Order Karein</a>
+  <a class="btn btn-wa" href="https://wa.me/923472462342?text=Assalam-o-Alaikum!%20Mujhe%20apne%20business%20ke%20liye%20video%2Fposter%20banwana%20hai." target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<script>
+var WA_NUMBER = "923472462342";
+function waLink(text){ return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text); }
+function $(id){ return document.getElementById(id); }
+
+/* ---------- PRODUCTS ---------- */
+var products = [
+  { name:"Poster / Ad Design", price:100, desc:"Sirf Rs 100 mein professional poster — sale ya offer ke liye, business ka naam aur WhatsApp number ke saath. Print aur status, dono sizes.", photo:"" },
+  { name:"Promo Video — Business Ke Liye", price:null, priceLabel:"Rs 200 – Rs 500", desc:"Rates lambai ke hisaab se: 20 Second Rs 200 · 30 Second Rs 300 · 45 Second Rs 400 · 1 Minute se Zyada Rs 500. Vertical promo video, Urdu voice-over aur text ke saath. TikTok aur Reels ke liye ready — buy karte waqt apni lambai bata dein.", photo:"" }
+];
+var boxIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>';
+var trashIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2m-8 0l1 13h8l1-13"/></svg>';
+
+function productBuyText(p){
+  var lines = ["Assalam-o-Alaikum! SUFYAN AI KING se ye product buy karna hai:", "", "Product: " + p.name];
+  if(p.priceLabel){ lines.push("Price: " + p.priceLabel + " (lambai ke hisaab se)"); }
+  else if(p.price !== null && p.price !== ""){ lines.push("Price: Rs. " + Number(p.price).toLocaleString("en-PK")); }
+  if(p.desc){ lines.push("Tafseel: " + p.desc); }
+  lines.push("", "Mera naam: ", "Delivery / tafseel bata dein, shukriya!");
+  return lines.join("\n");
+}
+function renderProducts(){
+  var grid = $("productGrid"); grid.innerHTML = "";
+  $("productEmpty").hidden = products.length > 0;
+  products.forEach(function(p, i){
+    var card = document.createElement("article"); card.className = "prod";
+    var ph = document.createElement("div"); ph.className = "ph-wrap";
+    if(p.photo){ var im = document.createElement("img"); im.src = p.photo; im.alt = p.name; ph.appendChild(im); }
+    else { ph.innerHTML = boxIcon; }
+    var body = document.createElement("div"); body.className = "body";
+    var h = document.createElement("h3"); h.textContent = p.name;
+    var pr = document.createElement("div"); pr.className = "pr";
+    pr.textContent = p.priceLabel ? p.priceLabel : ((p.price !== null && p.price !== "") ? ("Rs. " + Number(p.price).toLocaleString("en-PK")) : "Price: WhatsApp par");
+    var d = document.createElement("p"); d.textContent = p.desc || "";
+    var row = document.createElement("div"); row.className = "row";
+    var buy = document.createElement("a"); buy.className = "btn btn-wa buy"; buy.target = "_blank"; buy.rel = "noopener";
+    buy.href = waLink(productBuyText(p)); buy.textContent = "WhatsApp Par Buy Karein";
+    var del = document.createElement("button"); del.type = "button"; del.className = "icon-btn";
+    del.setAttribute("aria-label", p.name + " hata dein"); del.innerHTML = trashIcon;
+    del.addEventListener("click", function(){ products.splice(i,1); renderProducts(); });
+    row.appendChild(buy); row.appendChild(del);
+    body.appendChild(h); body.appendChild(pr); if(p.desc) body.appendChild(d); body.appendChild(row);
+    card.appendChild(ph); card.appendChild(body); grid.appendChild(card);
+  });
+}
+var pendingPhoto = "";
+$("pPhoto").addEventListener("change", function(){
+  var f = this.files && this.files[0];
+  if(!f){ pendingPhoto = ""; $("photoPreview").className = "photo-preview"; return; }
+  var r = new FileReader();
+  r.onload = function(){ pendingPhoto = r.result; $("photoPreviewImg").src = pendingPhoto; $("photoPreview").className = "photo-preview show"; };
+  r.readAsDataURL(f);
+});
+$("productForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var name = $("pName").value.trim(), price = $("pPrice").value.trim(), desc = $("pDesc").value.trim();
+  var err = $("productErr"), ok = $("productOk");
+  err.className = "err"; ok.className = "ok";
+  if(!name || price === "" || isNaN(Number(price)) || Number(price) < 0){
+    err.textContent = "Product ka naam aur sahi price likhna zaroori hai."; err.className = "err show";
+    (name ? $("pPrice") : $("pName")).focus(); return;
+  }
+  products.unshift({ name:name, price:Number(price), desc:desc, photo:pendingPhoto });
+  renderProducts();
+  this.reset(); pendingPhoto = ""; $("photoPreview").className = "photo-preview";
+  ok.textContent = "“" + name + "” add ho gaya hai — upar list mein dekhein, isay ab WhatsApp par buy kiya ja sakta hai.";
+  ok.className = "ok show";
+  document.getElementById("products").scrollIntoView({behavior:"smooth"});
+});
+renderProducts();
+
+/* ---------- POSTERS ---------- */
+function posterOrderText(type){
+  return ["Assalam-o-Alaikum! SUFYAN AI KING se poster order karna hai:", "",
+    "Poster Type: " + type,
+    "Price: Rs 100", "",
+    "Mera naam: ",
+    "Poster mein kya likhna hai / kis ki photo lagani hai, tafseel ye hai:"].join("\n");
+}
+document.querySelectorAll(".js-poster-order").forEach(function(a){
+  a.href = waLink(posterOrderText(a.getAttribute("data-poster")));
+});
+
+/* ---------- PACKAGES ---------- */
+var selectedService = "Promo Video";
+document.querySelectorAll("#pkgGrid .pkg").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    document.querySelectorAll("#pkgGrid .pkg").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+    btn.setAttribute("aria-pressed","true");
+    $("oPkg").value = btn.getAttribute("data-pkg");
+    if(btn.getAttribute("data-pkg").indexOf("Basic") === 0) setService("Poster / Ad");
+    else if(btn.getAttribute("data-pkg").indexOf("Premium") === 0) setService("Video + Poster (Full Package)");
+    else setService("Promo Video");
+    updateSummary();
+    document.getElementById("order").scrollIntoView({behavior:"smooth"});
+  });
+});
+
+/* ---------- ORDER FORM ---------- */
+function setService(val){
+  selectedService = val;
+  document.querySelectorAll("#serviceChips .chip").forEach(function(c){
+    c.setAttribute("aria-pressed", c.getAttribute("data-service") === val ? "true" : "false");
+  });
+}
+document.querySelectorAll("#serviceChips .chip").forEach(function(c){
+  c.addEventListener("click", function(){ setService(c.getAttribute("data-service")); updateSummary(); });
+});
+var selectedLength = "30 Second";
+var selectedRate = 300;
+function setLength(val, rate){
+  selectedLength = val;
+  if(rate) selectedRate = Number(rate);
+  document.querySelectorAll("#lengthChips .chip").forEach(function(c){
+    var isSel = c.getAttribute("data-length") === val;
+    c.setAttribute("aria-pressed", isSel ? "true" : "false");
+    if(isSel && c.getAttribute("data-rate")) selectedRate = Number(c.getAttribute("data-rate"));
+  });
+}
+document.querySelectorAll("#lengthChips .chip").forEach(function(c){
+  c.addEventListener("click", function(){ setLength(c.getAttribute("data-length"), c.getAttribute("data-rate")); updateSummary(); });
+});
+function buildOrderText(){
+  var lines = ["*SUFYAN AI KING — Naya Order*", "",
+    "Naam: " + ($("oName").value.trim() || "—"),
+    "WhatsApp: " + ($("oPhone").value.trim() || "—"),
+    "Business: " + ($("oBiz").value.trim() || "—"),
+    "Business Type: " + $("oType").value,
+    "Service: " + selectedService];
+  if(selectedService === "Poster / Ad"){
+    lines.push("Rate: Rs 100 (Poster)");
+  } else if(selectedService === "Video + Poster (Full Package)"){
+    lines.push("Video ki Lambai: " + selectedLength);
+    lines.push("Video ka Rate: Rs " + selectedRate);
+    lines.push("Poster ka Rate: Rs 100");
+    lines.push("Total Rate: Rs " + (selectedRate + 100) + " (Video Rs " + selectedRate + " + Poster Rs 100)");
+  } else {
+    lines.push("Video ki Lambai: " + selectedLength);
+    lines.push("Rate: Rs " + selectedRate);
+  }
+  lines.push("Package: " + $("oPkg").value);
+  if($("oCity").value.trim()) lines.push("Sheher: " + $("oCity").value.trim());
+  if($("oDetails").value.trim()) lines.push("", "Tafseel:", $("oDetails").value.trim());
+  return lines.join("\n");
+}
+function updateSummary(){ $("orderSummary").textContent = buildOrderText(); }
+["oName","oPhone","oBiz","oType","oPkg","oCity","oDetails"].forEach(function(id){
+  $(id).addEventListener("input", updateSummary); $(id).addEventListener("change", updateSummary);
+});
+updateSummary();
+
+$("orderForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var err = $("orderErr"); err.className = "err";
+  var missing = [];
+  if(!$("oName").value.trim()) missing.push("apna naam");
+  if(!$("oPhone").value.trim()) missing.push("WhatsApp number");
+  if(!$("oBiz").value.trim()) missing.push("business ka naam");
+  if(missing.length){
+    err.textContent = "Order bhejne se pehle ye likhna zaroori hai: " + missing.join(", ") + ".";
+    err.className = "err show"; err.scrollIntoView({behavior:"smooth", block:"center"}); return;
+  }
+  var ordTotal = selectedService === "Poster / Ad" ? 100 : (selectedService === "Video + Poster (Full Package)" ? selectedRate + 100 : selectedRate);
+    try {
+      fetch("https://glfwxieuzosvmkzxuayb.supabase.co/rest/v1/orders", {
+        method: "POST",
+        headers: { "apikey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdsZnd4aWV1em9zdm1renh1YXliIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MTMwMjQsImV4cCI6MjExMTQ4OTAyNH0.XTh-ZvcF1pmr2keV64V48CZ3pH3erTwF2XPmk3IiTMc", "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdsZnd4aWV1em9zdm1renh1YXliIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MTMwMjQsImV4cCI6MjExMTQ4OTAyNH0.XTh-ZvcF1pmr2keV64V48CZ3pH3erTwF2XPmk3IiTMc", "Content-Type": "application/json", "Prefer": "return=minimal" },
+        body: JSON.stringify({ member_code: null, customer_name: $("oName").value.trim(), package_price: ordTotal, status: "new" }),
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) {}
+    window.open(waLink(buildOrderText()), "_blank");
+});
+/* ---------- MEMBER SIGNUP ---------- */
+function buildMemberText(){
+  var lines = ["NEW MEMBER SIGNUP — SUFYAN AI KING", ""];
+  lines.push("Naam: " + $("mName").value.trim());
+  lines.push("WhatsApp Number: " + $("mPhone").value.trim());
+  lines.push("Gmail: " + $("mGmail").value.trim());
+  lines.push("Easypaisa Account: " + $("mEasy").value.trim());
+  var city = $("mCity").value.trim(); if(city) lines.push("Sheher: " + city);
+  lines.push("");
+  lines.push("Main Rs 500 wali membership join karna chahta hoon. Fees bhejne ki tafseel bhej dein — payment confirm ho jaye to mera member code bana dein.");
+  return lines.join("\n");
+}
+$("memberForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var err = $("memberErr"); err.className = "err";
+  var missing = [];
+  if(!$("mName").value.trim()) missing.push("apna naam");
+  if(!$("mPhone").value.trim()) missing.push("WhatsApp number");
+  if(!$("mGmail").value.trim()) missing.push("Gmail address");
+  if(!$("mEasy").value.trim()) missing.push("Easypaisa account number");
+  if(missing.length){
+    err.textContent = "Signup se pehle ye likhna zaroori hai: " + missing.join(", ") + ".";
+    err.className = "err show"; err.scrollIntoView({behavior:"smooth", block:"center"}); return;
+  }
+  var btn = $("memberSubmitBtn");
+  btn.disabled = true; btn.textContent = "Signup ho raha hai...";
+  var payload = {
+    p_name: $("mName").value.trim(),
+    p_whatsapp: $("mPhone").value.trim(),
+    p_gmail: $("mGmail").value.trim(),
+    p_easypaisa: $("mEasy").value.trim(),
+    p_city: $("mCity").value.trim() || null
+  };
+  fetch("https://glfwxieuzosvmkzxuayb.supabase.co/rest/v1/rpc/signup_member", {
+    method: "POST",
+    headers: {
+      "apikey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdsZnd4aWV1em9zdm1renh1YXliIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MTMwMjQsImV4cCI6MjExMTQ4OTAyNH0.XTh-ZvcF1pmr2keV64V48CZ3pH3erTwF2XPmk3IiTMc",
+      "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdsZnd4aWV1em9zdm1renh1YXliIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MTMwMjQsImV4cCI6MjExMTQ4OTAyNH0.XTh-ZvcF1pmr2keV64V48CZ3pH3erTwF2XPmk3IiTMc",
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(payload)
+  }).then(function(r){
+    if(!r.ok) throw new Error("bad response");
+    return r.json();
+  }).then(function(code){
+    code = (typeof code === "string") ? code : "";
+    if(!code) throw new Error("no code");
+    var pageUrl = "member.html?code=" + encodeURIComponent(code);
+    $("msCode").textContent = code;
+    var link = $("msLink"); link.textContent = pageUrl; link.href = pageUrl;
+    var waMsg = "Assalam-o-Alaikum! Maine SUFYAN AI KING membership ke liye signup kar liya hai.\nNaam: " + payload.p_name + "\nMember Code: " + code + "\nMain Rs 500 fees Easypaisa se bhej raha hoon — confirm karke mera account Active kar dein.";
+    $("msWaBtn").href = waLink(waMsg);
+    $("memberForm").style.display = "none";
+    var box = $("memberSuccess"); box.style.display = "block";
+    box.scrollIntoView({behavior:"smooth", block:"center"});
+    setTimeout(function(){ location.href = pageUrl; }, 5000);
+  }).catch(function(){
+    btn.disabled = false; btn.textContent = "Signup Karein — Apna Code Payein";
+    window.open(waLink(buildMemberText()), "_blank");
+    err.textContent = "Internet ki wajah se online signup nahi ho saka — aapki tafseel WhatsApp par bhej di gayi hai, wahan se aapka code bana diya jayega.";
+    err.className = "err show";
+  });
+});
+/* ---------- SHARE ---------- */
+var SHARE_TEXT = "SUFYAN AI KING — AI Video & Poster Services\n\nApne business ke liye professional AI promo video aur poster banwayein:\n• Poster — Rs 100\n• Video 20 sec — Rs 200\n• Video 30 sec — Rs 300\n• Video 45 second — Rs 400\n• Video 1 minute se zyada — Rs 500\n\nOrder ke liye WhatsApp: 0347 2462342\nTikTok par follow karein: @sufyan.ai62 — Sufyan AI King\nhttps://www.tiktok.com/@sufyan.ai62";
+var SHARE_WA_URL = "https://wa.me/?text=" + encodeURIComponent(SHARE_TEXT);
+document.querySelectorAll(".js-share-wa").forEach(function(a){ a.href = SHARE_WA_URL; });
+function shareApp(){
+  var note = $("shareNote");
+  if(navigator.share){
+    navigator.share({ title: "SUFYAN AI KING Order App", text: SHARE_TEXT }).catch(function(err){
+      if(err && err.name === "AbortError") return;
+      window.open(SHARE_WA_URL, "_blank");
+    });
+  } else {
+    window.open(SHARE_WA_URL, "_blank");
+    if(note) note.textContent = "WhatsApp share khul gaya hai — dost select karke bhej dein.";
+  }
+}
+document.querySelectorAll(".js-share-btn").forEach(function(b){ b.addEventListener("click", shareApp); });
+
+$("copyOrderBtn").addEventListener("click", function(){
+  var text = buildOrderText(), note = $("copyNote");
+  function done(){ note.textContent = "Order copy ho gaya — ab WhatsApp par paste karke bhej dein."; }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else { fallback(); }
+  function fallback(){
+    var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta);
+    ta.select(); try{ document.execCommand("copy"); done(); }catch(e){ note.textContent = "Copy nahi ho saka — upar wali summary select karke copy kar lein."; }
+    document.body.removeChild(ta);
+  }
+});
+</script>
+
+
+
+<script>
+(function(){
+  function goOrder(){
+    try{ location.hash = 'order'; }catch(e){}
+    setTimeout(function(){ var f = document.getElementById('orderForm'); if(f){ try{ f.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){} } }, 80);
+  }
+  document.querySelectorAll('[data-rlength]').forEach(function(r){
+    r.addEventListener('click', function(){
+      var sc = document.querySelector('#serviceChips .chip[data-service="Promo Video"]'); if(sc) sc.click();
+      var lc = document.querySelector('#lengthChips .chip[data-length="' + r.getAttribute('data-rlength') + '"]'); if(lc) lc.click();
+      goOrder();
+    });
+  });
+  document.querySelectorAll('[data-rservice]').forEach(function(r){
+    r.addEventListener('click', function(){
+      var sc = document.querySelector('#serviceChips .chip[data-service="' + r.getAttribute('data-rservice') + '"]'); if(sc) sc.click();
+      goOrder();
+    });
+  });
+})();
+</script>
+</body>
+</html>
