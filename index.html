@@ -46,6 +46,15 @@ h1,h2,h3{line-height:1.12;margin:0}
 .sh-ic{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:inline-flex;align-items:center;justify-content:center;color:var(--ink);text-decoration:none;flex:none}
 .sh-ic.wa{color:#128c46}
 .sh-order{background:var(--ink);color:var(--bg);font-weight:800;padding:11px 18px;border-radius:999px;text-decoration:none;font-size:.95rem;white-space:nowrap}
+.sh-login{background:linear-gradient(180deg,#FFD700,#d4a017);color:#241a02;font-weight:800;padding:11px 16px;border-radius:999px;border:none;font-size:.95rem;white-space:nowrap;cursor:pointer;font-family:inherit}
+.sh-login:active{filter:brightness(.93)}
+@media(max-width:430px){.sh-login{padding:10px 12px;font-size:.88rem}}
+.lm-bg{display:none;position:fixed;inset:0;background:rgba(10,8,2,.72);z-index:200;align-items:flex-start;justify-content:center;overflow-y:auto;padding:20px 12px}
+.lm-card{background:var(--card);border:2px solid #d4a017;border-radius:18px;max-width:430px;width:100%;padding:22px;margin-top:24px;color:var(--ink)}
+.lm-card h3{margin:0 0 6px;font-size:1.25rem}
+.lm-card label{display:block;font-weight:700;font-size:.9rem;margin:14px 0 6px}
+.lm-card input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:var(--bg);color:var(--ink)}
+.lm-close{float:right;background:transparent;border:1px solid #d4a017;color:#b8860b;border-radius:8px;padding:5px 12px;font-weight:800;cursor:pointer;font-family:inherit}
 @media(max-width:430px){.sh-logo .sh-txt{font-size:1.05rem}.sh-order{padding:10px 13px;font-size:.88rem}}
 
 /* ---------- HERO (v3 card) ---------- */
@@ -295,11 +304,28 @@ html,body{overflow-x:hidden;overflow-x:clip}
   <a class="sh-logo" href="#" aria-label="SUFYAN AI KING — home"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.5 18h19l-1.6-9.2-4.9 3.7L12 5.6l-3 6.9-4.9-3.7L2.5 18zm-.4 2.2h19.8v1.6H2.1v-1.6z"/></svg><span class="sh-txt">SUFYAN <b>AI KING</b><small>AI VIDEO &amp; POSTER SERVICES</small></span></a>
   <div class="sh-actions">
     <details class="sh-menu"><summary aria-label="Menu kholein"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></summary><nav class="sh-panel"><a href="#top" onclick="this.closest('details').removeAttribute('open')">Home</a><a href="#membership" class="join" onclick="this.closest('details').removeAttribute('open')">👑 Member Banein — Joining</a><a href="#packages" onclick="this.closest('details').removeAttribute('open')">Packages aur Rates</a><a href="#work" onclick="this.closest('details').removeAttribute('open')">Sample Videos</a><a href="#posters" onclick="this.closest('details').removeAttribute('open')">Posters</a><a href="#products" onclick="this.closest('details').removeAttribute('open')">Products</a><a href="#order" onclick="this.closest('details').removeAttribute('open')">Order Karein</a></nav></details>
+    <button class="sh-login" id="loginBtn" type="button">🔐 Login</button>
     <a class="sh-ic wa" href="https://wa.me/923472462342" target="_blank" rel="noopener" aria-label="WhatsApp par rabta karein"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.03a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.12.82.83-3.04-.2-.31a8.08 8.08 0 0 1-1.24-4.28c0-4.47 3.64-8.11 8.16-8.11 4.47 0 8.11 3.64 8.11 8.11 0 4.48-3.64 8.12-8.11 8.12zm4.45-6.08c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.25-.63.79-.77.97-.14.18-.29.2-.53.08-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.69-.14-.24-.02-.38.11-.5.11-.11.24-.29.37-.43.12-.14.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.55-1.32-.75-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.22.25-.86.84-.86 2.05 0 1.21.88 2.37 1 2.53.12.16 1.73 2.64 4.19 3.7.58.25 1.04.4 1.4.52.59.19 1.12.16 1.54.1.47-.07 1.44-.59 1.76-1.15.32-.57.32-1.05.22-1.15-.1-.1-.22-.16-.47-.28z"/></svg></a>
     <a class="sh-ic tk" href="https://www.tiktok.com/@sufyan.ai62" target="_blank" rel="noopener" aria-label="TikTok — @sufyan.ai62"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></a>
     <a class="sh-order" href="#order">Order Karein</a>
   </div>
 </div></header>
+<div class="lm-bg" id="loginModal">
+  <div class="lm-card">
+    <button class="lm-close" id="lmClose" type="button">✕ Band</button>
+    <h3>🔐 Member Login</h3>
+    <p style="margin:0;color:var(--muted,#666);font-size:.93rem">Apni Gmail aur password se login karein — aap ki apni member page khul jayegi, jahan aap ka wallet aur kamai nazar aayegi.</p>
+    <label for="liGmail">Gmail</label>
+    <input type="email" id="liGmail" placeholder="aapki@gmail.com" autocomplete="email">
+    <label for="liPass">Password</label>
+    <input type="password" id="liPass" placeholder="Aapka password" autocomplete="current-password">
+    <div class="err" id="liMsg" role="alert"></div>
+    <button class="btn btn-gold" id="liBtn" type="button" style="width:100%;margin-top:14px">Login Karein</button>
+    <p style="margin:12px 0 0;font-size:.9rem">Abhi member nahi hain? <a href="#membership" id="liJoin" style="font-weight:800;color:#b8860b">Member Banein — Signup Karein</a></p>
+    <p style="margin:8px 0 0;color:var(--muted,#666);font-size:.85rem">Password bhool gaye? Admin se WhatsApp (0347 2462342) par naya lagwa lein.</p>
+  </div>
+</div>
+
 
   <div class="wrap" style="padding-top:12px"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><a class="btn btn-gold" href="#work" style="width:100%;font-size:1rem;padding:14px 8px">🎬 Videos Dekhein</a><a class="btn btn-gold" href="#packages" style="width:100%;font-size:1rem;padding:14px 8px">💰 Rates Dekhein</a></div></div> <div class="feat"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5c.5 2 3 4.5 5 5l1-1.5 2.5 1v2c-4 .5-9.5-4.5-10-9.5h2z" fill="currentColor" stroke="none" opacity=".9"/></svg></div><div><h3>Seedha WhatsApp Order</h3><p>Form bharein — order foran hamare WhatsApp par</p></div></div>
   <div class="feat"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.8v5.4c0 4.6-3 7.9-7 9.8-4-1.9-7-5.2-7-9.8V5.8z"/><path d="M9 11.6l2.1 2.1 3.9-4"/></svg></div><div><h3>Saaf Rates — Koi Chhupa Charge Nahi</h3><p>Poster Rs 100, video Rs 200 se Rs 500 tak — sab pehle se tay</p></div></div>
@@ -498,8 +524,8 @@ html,body{overflow-x:hidden;overflow-x:clip}
     </div>
     <div class="grid c3" style="margin-top:22px">
       <div class="card"><div class="step-num">1</div><h3 style="margin:8px 0 6px">Signup Form Bharein</h3><p>Neeche wala form bhar kar WhatsApp par bhej dein — naam, WhatsApp number, Gmail aur Easypaisa number lazmi hai.</p></div>
-      <div class="card"><div class="step-num">2</div><h3 style="margin:8px 0 6px">Fees Bhejein</h3><p>WhatsApp par aapko Rs 100 fees bhejne ki tafseel milegi. Payment confirm hote hi aap official member ban jayenge.</p></div>
-      <div class="card"><div class="step-num">3</div><h3 style="margin:8px 0 6px">Code + Apni Member Page</h3><p>Signup karte hi aapko apna khaas <strong>member code</strong> foran mil jayega aur aapki <strong>apni member page</strong> ban jayegi jisme sirf packages honge. Fees confirm hote hi account Active ho jayega — usi page se order karwayein, har order par commission ginna jayega.</p></div>
+      <div class="card"><div class="step-num">2</div><h3 style="margin:8px 0 6px">Fees Bhejein</h3><p>Rs 100 Easypaisa (03472462342) par bhej kar slip isi form mein lagayein. Payment confirm hote hi aap official member ban jayenge.</p></div>
+      <div class="card"><div class="step-num">3</div><h3 style="margin:8px 0 6px">Code + Apni Member Page</h3><p>Signup karte hi aapko apna khaas <strong>member code</strong> foran mil jayega aur aapki <strong>apni member page</strong> ban jayegi jisme sirf packages honge. Fees confirm hote hi account Active ho jayega — phir Login karke usi page par apna wallet aur kamai dekhein, aur withdraw bhi wahin se karein.</p></div>
     </div>
     <div class="form-card" id="signup" style="margin-top:22px">
       <form id="memberForm" novalidate>
@@ -528,18 +554,36 @@ html,body{overflow-x:hidden;overflow-x:clip}
             <label class="fl" for="mSponsor">Sponsor ka Member Code (agar kisi member ne aap ko join karwaya)</label>
             <input type="text" id="mSponsor" placeholder="Masalan: SAK-004 — sponsor ko commission milega. Agar koi nahi to khali chhor dein">
           </div>
+          <div>
+            <label class="fl" for="mPass">Apna Password Banayein <span class="req">*</span></label>
+            <input type="password" id="mPass" placeholder="Kam az kam 6 harf — isi se login hoga" autocomplete="new-password">
+          </div>
+          <div>
+            <label class="fl" for="mPass2">Password Dobara Likhein <span class="req">*</span></label>
+            <input type="password" id="mPass2" placeholder="Wahi password dobara" autocomplete="new-password">
+          </div>
+          <div class="full" style="background:#fdf6e0;border:1px dashed #b8860b;border-radius:12px;padding:14px">
+            <label class="fl" style="margin-top:0">Joining Fees Rs 100 — Easypaisa Par Bhejein</label>
+            <p style="margin:0 0 10px;font-size:.92rem">Easypaisa Number: <strong>03472462342</strong> (Muhammad Sufiyan Butt)<br>Fees bhej kar neeche apna naam aur number likhein aur <strong>payment ki slip (screenshot)</strong> lagayein — admin check karke aap ka account Active kar de ga.<br><strong>Pehle 10 members ke liye joining FREE hai</strong> — agar aap un mein se hain to slip wala khana khali chhor dein.</p>
+            <label class="fl" for="mSenderName">Fees Bhejne Wale Ka Naam (Easypaisa account wala)</label>
+            <input type="text" id="mSenderName" placeholder="Masalan: Muhammad Ali">
+            <label class="fl" for="mSenderNumber">Jis Number Se Fees Bheji</label>
+            <input type="tel" id="mSenderNumber" placeholder="03xx xxxxxxx" inputmode="tel">
+            <label class="fl" for="mSlip">Payment Slip / Screenshot Lagayein</label>
+            <input type="file" id="mSlip" accept="image/*">
+          </div>
         </div>
         <div class="err" id="memberErr" role="alert"></div>
         <div class="form-actions">
           <button type="submit" class="btn btn-wa" id="memberSubmitBtn">Signup Karein — Apna Code Payein</button>
         </div>
-        <p class="hint">Note: Signup karte hi aapka member code foran ban jayega. Membership fees sirf Rs 100 hai — pehle 10 members ke liye FREE offer ke saath. Fees Easypaisa se bhejne ke baad WhatsApp (0347 2462342) par bata dein — payment confirm hote hi aapka account Active ho jayega.</p>
+        <p class="hint">Note: Signup karte hi aapka member code foran ban jayega. Fees ki slip yahin form mein lagayein — payment confirm hote hi account Active ho jayega. Phir aap upar wale Login button se apni Gmail aur password se login karke apna wallet aur kamai dekh sakenge, aur withdraw bhi wahin se hoga.</p>
       </form>
       <div id="memberSuccess" style="display:none;margin-top:18px;background:#0f3520;border:1px solid #1faa55;border-radius:14px;padding:18px;color:#eafff2">
         <h3 style="margin:0 0 8px">Mubarak ho! Aapka signup ho gaya 🎉</h3>
         <p style="margin:0 0 6px">Aapka Member Code: <strong id="msCode" style="font-size:24px;letter-spacing:1px;color:#7be495"></strong></p>
         <p style="margin:0 0 10px">Aapki Member Page: <a id="msLink" href="#" target="_blank" rel="noopener" style="color:#7be495;font-weight:800"></a> — ye page chand seconds mein <strong>khud-ba-khud khul jayegi</strong>. Is link ko save kar lein, aapke saare orders isi page se honge.</p>
-        <p style="margin:0 0 12px">Ab Rs 100 fees Easypaisa se bhejein aur neeche wale button se WhatsApp par bata dein. Payment confirm hote hi aapka account <strong>Active</strong> ho jayega.</p>
+        <p style="margin:0 0 12px">Agar aap ne fees ki slip form mein laga di hai to bas intezar karein — payment check karke admin aap ka account <strong>Active</strong> kar de ga. Phir website ke upar wale <strong>Login</strong> button se apni Gmail + password se login karke apna wallet dekh sakenge. Slip nahi lagayi to neeche wale button se WhatsApp par bhej dein.</p>
         <a class="btn btn-wa" id="msWaBtn" href="#" target="_blank" rel="noopener">WhatsApp Par Fees Ki Detail Bhejein</a>
       </div>
     </div>
@@ -1006,11 +1050,13 @@ function buildMemberText(){
   lines.push("Gmail: " + $("mGmail").value.trim());
   lines.push("Easypaisa Account: " + $("mEasy").value.trim());
   var city = $("mCity").value.trim(); if(city) lines.push("Sheher: " + city);
+  var sn = $("mSenderName").value.trim(); if(sn) lines.push("Fees bhejne wala: " + sn);
+  var snum = $("mSenderNumber").value.trim(); if(snum) lines.push("Jis number se fees bheji: " + snum);
   lines.push("");
   lines.push("Main Rs 100 wali membership join karna chahta hoon. Fees bhejne ki tafseel bhej dein — payment confirm ho jaye to mera member code bana dein.");
   return lines.join("\n");
 }
-$("memberForm").addEventListener("submit", function(e){
+$("memberForm").addEventListener("submit", async function(e){
   e.preventDefault();
   var err = $("memberErr"); err.className = "err";
   var missing = [];
@@ -1018,50 +1064,110 @@ $("memberForm").addEventListener("submit", function(e){
   if(!$("mPhone").value.trim()) missing.push("WhatsApp number");
   if(!$("mGmail").value.trim()) missing.push("Gmail address");
   if(!$("mEasy").value.trim()) missing.push("Easypaisa account number");
+  var pass = $("mPass").value, pass2 = $("mPass2").value;
+  if(!pass || pass.length < 6) missing.push("password (kam az kam 6 harf)");
+  else if(pass !== pass2) missing.push("password dobara sahi likhein (dono aik jaise hon)");
   if(missing.length){
     err.textContent = "Signup se pehle ye likhna zaroori hai: " + missing.join(", ") + ".";
     err.className = "err show"; err.scrollIntoView({behavior:"smooth", block:"center"}); return;
   }
   var btn = $("memberSubmitBtn");
   btn.disabled = true; btn.textContent = "Signup ho raha hai...";
-  var payload = {
-    p_name: $("mName").value.trim(),
-    p_whatsapp: $("mPhone").value.trim(),
-    p_gmail: $("mGmail").value.trim(),
-    p_easypaisa: $("mEasy").value.trim(),
-    p_city: $("mCity").value.trim() || null,
-    p_referred_by: $("mSponsor").value.trim() || null
-  };
-  fetch("https://glfwxieuzosvmkzxuayb.supabase.co/rest/v1/rpc/signup_member", {
-    method: "POST",
-    headers: {
-      "apikey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdsZnd4aWV1em9zdm1renh1YXliIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MTMwMjQsImV4cCI6MjExMTQ4OTAyNH0.XTh-ZvcF1pmr2keV64V48CZ3pH3erTwF2XPmk3IiTMc",
-      "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdsZnd4aWV1em9zdm1renh1YXliIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MTMwMjQsImV4cCI6MjExMTQ4OTAyNH0.XTh-ZvcF1pmr2keV64V48CZ3pH3erTwF2XPmk3IiTMc",
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify(payload)
-  }).then(function(r){
+  var SB = "https://glfwxieuzosvmkzxuayb.supabase.co";
+  var ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdsZnd4aWV1em9zdm1renh1YXliIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MTMwMjQsImV4cCI6MjExMTQ4OTAyNH0.XTh-ZvcF1pmr2keV64V48CZ3pH3erTwF2XPmk3IiTMc";
+  try {
+    var hashBuf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(pass));
+    var passHash = Array.from(new Uint8Array(hashBuf)).map(function(b){ return b.toString(16).padStart(2,"0"); }).join("");
+    var slipPath = null;
+    var fileEl = $("mSlip");
+    if (fileEl && fileEl.files && fileEl.files[0]) {
+      var f = fileEl.files[0];
+      if (f.size > 6 * 1024 * 1024) throw new Error("slip bari hai");
+      var ext = (f.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+      var fname = "join-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8) + "." + ext;
+      var up = await fetch(SB + "/storage/v1/object/slips/" + fname, {
+        method: "POST",
+        headers: { "apikey": ANON, "Authorization": "Bearer " + ANON, "Content-Type": f.type || "image/jpeg" },
+        body: f
+      });
+      if (!up.ok) throw new Error("slip upload nahi hui");
+      slipPath = fname;
+    }
+    var payload = {
+      p_name: $("mName").value.trim(),
+      p_whatsapp: $("mPhone").value.trim(),
+      p_gmail: $("mGmail").value.trim(),
+      p_easypaisa: $("mEasy").value.trim(),
+      p_city: $("mCity").value.trim() || null,
+      p_referred_by: $("mSponsor").value.trim() || null,
+      p_pass_hash: passHash,
+      p_slip_path: slipPath,
+      p_sender_name: $("mSenderName").value.trim() || null,
+      p_sender_number: $("mSenderNumber").value.trim() || null
+    };
+    var r = await fetch(SB + "/rest/v1/rpc/signup_member", {
+      method: "POST",
+      headers: { "apikey": ANON, "Authorization": "Bearer " + ANON, "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
     if(!r.ok) throw new Error("bad response");
-    return r.json();
-  }).then(function(code){
+    var code = await r.json();
     code = (typeof code === "string") ? code : "";
     if(!code) throw new Error("no code");
     var pageUrl = "member.html?code=" + encodeURIComponent(code);
     $("msCode").textContent = code;
     var link = $("msLink"); link.textContent = pageUrl; link.href = pageUrl;
-    var waMsg = "Assalam-o-Alaikum! Maine SUFYAN AI KING membership ke liye signup kar liya hai.\nNaam: " + payload.p_name + "\nMember Code: " + code + "\nMain Rs 100 fees Easypaisa se bhej raha hoon — confirm karke mera account Active kar dein.";
+    var waMsg = "Assalam-o-Alaikum! Maine SUFYAN AI KING membership ke liye signup kar liya hai.\nNaam: " + payload.p_name + "\nMember Code: " + code + "\n" + (slipPath ? "Maine Rs 100 fees Easypaisa se bhej kar slip website par laga di hai — check karke mera account Active kar dein." : "Main Rs 100 fees Easypaisa se bhej raha hoon — confirm karke mera account Active kar dein.");
     $("msWaBtn").href = waLink(waMsg);
     $("memberForm").style.display = "none";
     var box = $("memberSuccess"); box.style.display = "block";
     box.scrollIntoView({behavior:"smooth", block:"center"});
     setTimeout(function(){ location.href = pageUrl; }, 5000);
-  }).catch(function(){
+  } catch(ex) {
     btn.disabled = false; btn.textContent = "Signup Karein — Apna Code Payein";
     window.open(waLink(buildMemberText()), "_blank");
     err.textContent = "Internet ki wajah se online signup nahi ho saka — aapki tafseel WhatsApp par bhej di gayi hai, wahan se aapka code bana diya jayega.";
     err.className = "err show";
-  });
+  }
 });
+/* ---------- MEMBER LOGIN ---------- */
+(function(){
+  var SB = "https://glfwxieuzosvmkzxuayb.supabase.co";
+  var ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdsZnd4aWV1em9zdm1renh1YXliIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MTMwMjQsImV4cCI6MjExMTQ4OTAyNH0.XTh-ZvcF1pmr2keV64V48CZ3pH3erTwF2XPmk3IiTMc";
+  var btn = $("loginBtn"), modal = $("loginModal");
+  if(!btn || !modal) return;
+  function sessCode(){ try { return localStorage.getItem("sak_login_code") || ""; } catch(e){ return ""; } }
+  function paint(){ var c = sessCode(); btn.textContent = c ? ("\uD83D\uDC64 " + c) : "\uD83D\uDD10 Login"; }
+  paint();
+  btn.addEventListener("click", function(){
+    var c = sessCode();
+    if (c) { location.href = "member.html?code=" + encodeURIComponent(c); return; }
+    modal.style.display = "flex";
+  });
+  $("lmClose").addEventListener("click", function(){ modal.style.display = "none"; });
+  modal.addEventListener("click", function(e){ if (e.target.id === "loginModal") modal.style.display = "none"; });
+  var join = $("liJoin");
+  if (join) join.addEventListener("click", function(){ modal.style.display = "none"; });
+  $("liBtn").addEventListener("click", async function(){
+    var g = $("liGmail").value.trim(), p = $("liPass").value;
+    var msg = $("liMsg"); msg.className = "err";
+    if(!g || !p){ msg.textContent = "Gmail aur password dono likhein."; msg.className = "err show"; return; }
+    var b = $("liBtn"); b.disabled = true; b.textContent = "Login ho raha hai...";
+    try {
+      var hb = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(p));
+      var hash = Array.from(new Uint8Array(hb)).map(function(x){ return x.toString(16).padStart(2,"0"); }).join("");
+      var r = await fetch(SB + "/rest/v1/rpc/member_login", { method:"POST", headers:{ "apikey": ANON, "Authorization": "Bearer " + ANON, "Content-Type": "application/json" }, body: JSON.stringify({ p_gmail: g, p_pass_hash: hash }) });
+      var d = await r.json();
+      if(!d || !d.ok) throw new Error((d && d.error) || "Login nahi ho saka");
+      try { localStorage.setItem("sak_login_code", d.code); localStorage.setItem("sak_login_hash", hash); } catch(e){}
+      location.href = "member.html?code=" + encodeURIComponent(d.code);
+    } catch(ex) {
+      b.disabled = false; b.textContent = "Login Karein";
+      msg.textContent = ex.message || "Login nahi ho saka — dobara koshish karein.";
+      msg.className = "err show";
+    }
+  });
+})();
 /* ---------- SHARE ---------- */
 var SHARE_TEXT = "SUFYAN AI KING — AI Video & Poster Services\n\nApne business ke liye professional AI promo video aur poster banwayein:\n• Poster — Rs 100\n• Video 20 sec — Rs 200\n• Video 30 sec — Rs 300\n• Video 45 second — Rs 400\n• Video 1 minute se zyada — Rs 500\n\nWebsite par sample videos dekhein aur order karein:\nhttps://sufyanbut.github.io/\n\nOrder ke liye WhatsApp: 0347 2462342\nTikTok par follow karein: @sufyan.ai62 — Sufyan AI King\nhttps://www.tiktok.com/@sufyan.ai62";
 var SHARE_WA_URL = "https://wa.me/?text=" + encodeURIComponent(SHARE_TEXT);

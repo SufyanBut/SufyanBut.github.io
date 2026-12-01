@@ -37,6 +37,8 @@
       .chip.active { background:#e2f7e9; color:#0d6b34; }
       .chip.pending { background:#fdf3d7; color:#8a6508; }
       .chip.blocked { background:#fdecea; color:#8f1d12; }
+      .chip.paid { background:#e2f7e9; color:#0d6b34; }
+      .chip.rejected { background:#fdecea; color:#8f1d12; }
       .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
       @media (max-width:620px){ .stats{ grid-template-columns:1fr; } }
       .stat { background:var(--surface-2); border:1px dashed var(--gold); border-radius:14px; padding:14px 16px; }
@@ -91,6 +93,15 @@
           </table>
         </div>
 
+        <h2>🏧 Withdraw Requests</h2>
+        <div class="card tablewrap">
+          <table>
+            <thead><tr><th>Tareekh</th><th>Member</th><th>Raqam (Rs)</th><th>Account</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="wdBody"><tr><td colspan="6">Loading...</td></tr></tbody>
+          </table>
+          <p class="hint">Note: Member apne wallet se withdraw request bhejta hai (kam az kam Rs 50). Us ke Easypaisa par paisa bhej kar "Paid ✓ Approve" daba dein. Reject karne se raqam member ke wallet mein wapas available ho jati hai.</p>
+        </div>
+
         <h2>Orders (Commission Record)</h2>
         <div class="card tablewrap">
           <table>
@@ -112,12 +123,13 @@
       function chip(st){ return '<span class="chip ' + esc(st) + '">' + esc(st) + "</span>"; }
       function memberLink(code){ return location.origin + "/member.html?code=" + code; }
       function waNumber(raw){ var w = String(raw || "").replace(/\D/g, ""); if (w.charAt(0) === "0") w = "92" + w.slice(1); return w; }
-      function waMsg(m){ var link = memberLink(m.code); return "Assalam o Alaikum " + m.name + "! Aap SUFYAN AI KING ke member ban gaye hain. Aap ka code: " + m.code + "\nAap ka apna link: " + link + "\nIs link ko save kar lein. Isi page par aap ke packages hain — customer order kare to isi page se karwayein, aap ka commission record ho jayega (Rs 300 wale package par Rs 50, Rs 500 wale par Rs 100). Apni earning dekhne ke liye page ke neeche 'Mera Dashboard' mein apna code aur apni Gmail likhein."; }
+      function waMsg(m){ var link = memberLink(m.code); return "Assalam o Alaikum " + m.name + "! Aap SUFYAN AI KING ke member ban gaye hain. Aap ka code: " + m.code + "\nAap ka apna link: " + link + "\nIs link ko save kar lein. Isi page par aap ke packages hain — customer order kare to isi page se karwayein, aap ka commission record ho jayega (Rs 300 wale package par Rs 50, Rs 500 wale par Rs 100). Apni kamai aur wallet dekhne ke liye website ke upar wale Login button se apni Gmail aur us password se login karein jo signup par banaya tha — withdraw bhi wahi se ho jata hai."; }
 
       async function loadDash(){
         var mres = await sb.from("members").select("*").order("member_seq", { ascending: true });
         var ores = await sb.from("orders").select("*").order("created_at", { ascending: false }).limit(100);
-        var members = mres.data || [], orders = ores.data || [];
+        var wres = await sb.from("withdrawals").select("*").order("created_at", { ascending: false }).limit(50);
+        var members = mres.data || [], orders = ores.data || [], wds = wres.data || [];
         var nameByCode = {}, sponsorByCode = {};
         members.forEach(function(x){ nameByCode[x.code] = x.name; if (x.referred_by) sponsorByCode[x.code] = x.referred_by; });
         document.getElementById("stMembers").textContent = members.length;
@@ -134,7 +146,10 @@
           actions += '<button class="btn ghost small" data-copy="' + esc(link) + '">🔗 Link Copy</button>';
           var wn = waNumber(m.whatsapp);
           if (wn.length >= 10) actions += '<a class="btn small" style="background:var(--wa);color:#fff;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/' + wn + '?text=' + encodeURIComponent(waMsg(m)) + '">WhatsApp par Link bhejein</a>';
-          return "<tr><td><strong>" + esc(m.code) + "</strong></td><td>" + esc(m.name) + '<div class="hint" style="white-space:normal;word-break:break-all;max-width:230px">' + esc(link) + "</div>" + (m.referred_by ? '<div class="hint" style="white-space:normal">Sponsor: ' + esc(m.referred_by) + (nameByCode[m.referred_by] ? " (" + esc(nameByCode[m.referred_by]) + ")" : "") + "</div>" : "") + "</td><td>" + esc(m.whatsapp) + "</td><td>" + esc(m.gmail) + "</td><td>" + esc(m.easypaisa) + "</td><td>" + esc(m.city || "") + "</td><td>" + chip(m.status) + '</td><td><div class="row-actions" style="flex-wrap:wrap">' + actions + "</div></td></tr>";
+          if (m.slip_path) actions += '<button class="btn ghost small" data-slip="' + esc(m.slip_path) + '">🧾 Slip Dekhein</button>';
+          actions += '<button class="btn ghost small" data-pass="' + esc(m.code) + '">🔑 Password</button>';
+          actions += '<div class="hint" style="flex-basis:100%">' + (m.pass_hash ? "Password: set hai \u2713" : "Password: abhi nahi laga") + "</div>";
+          return "<tr><td><strong>" + esc(m.code) + "</strong></td><td>" + esc(m.name) + '<div class="hint" style="white-space:normal;word-break:break-all;max-width:230px">' + esc(link) + "</div>" + (m.referred_by ? '<div class="hint" style="white-space:normal">Sponsor: ' + esc(m.referred_by) + (nameByCode[m.referred_by] ? " (" + esc(nameByCode[m.referred_by]) + ")" : "") + "</div>" : "") + (m.sender_name ? '<div class="hint" style="white-space:normal">Fees bheji: ' + esc(m.sender_name) + (m.sender_number ? " (" + esc(m.sender_number) + ")" : "") + "</div>" : "") + "</td><td>" + esc(m.whatsapp) + "</td><td>" + esc(m.gmail) + "</td><td>" + esc(m.easypaisa) + "</td><td>" + esc(m.city || "") + "</td><td>" + chip(m.status) + '</td><td><div class="row-actions" style="flex-wrap:wrap">' + actions + "</div></td></tr>";
         }).join("") || '<tr><td colspan="8">Abhi koi member nahi.</td></tr>';
 
         mb.querySelectorAll("button[data-act]").forEach(function(btn){
@@ -154,6 +169,31 @@
           });
         });
 
+        mb.querySelectorAll("button[data-slip]").forEach(function(btn){
+          btn.addEventListener("click", async function(){
+            btn.disabled = true; var old = btn.textContent; btn.textContent = "...";
+            var res = await sb.storage.from("slips").createSignedUrl(btn.getAttribute("data-slip"), 3600);
+            btn.disabled = false; btn.textContent = old;
+            if (res.data && res.data.signedUrl) window.open(res.data.signedUrl, "_blank");
+            else alert("Slip khul nahi saki — dobara koshish karein.");
+          });
+        });
+        mb.querySelectorAll("button[data-pass]").forEach(function(btn){
+          btn.addEventListener("click", async function(){
+            var code = btn.getAttribute("data-pass");
+            var np = prompt(code + " ke liye naya password likhein (kam az kam 6 harf) — ye password member ko bata dein, wo is se login kare ga:");
+            if (!np) return;
+            if (np.length < 6) { alert("Password kam az kam 6 harf ka ho."); return; }
+            if (!confirm(code + " ka password set kar dein?")) return;
+            var hb = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(np));
+            var hash = Array.from(new Uint8Array(hb)).map(function(x){ return x.toString(16).padStart(2,"0"); }).join("");
+            var res = await sb.from("members").update({ pass_hash: hash }).eq("code", code);
+            if (res.error) { alert("Password set nahi hua — dobara koshish karein."); return; }
+            alert("Ho gaya \u2713 " + code + " ka password set hai: " + np + "\nYe password member ko bata dein.");
+            loadDash();
+          });
+        });
+
         var ob = document.getElementById("ordersBody");
         ob.innerHTML = orders.map(function(o){
           var d = o.created_at ? new Date(o.created_at).toLocaleDateString("en-GB") : "";
@@ -165,6 +205,22 @@
           btn.addEventListener("click", async function(){
             btn.disabled = true; btn.textContent = "...";
             await sb.from("orders").update({ status: "paid" }).eq("id", btn.getAttribute("data-paid"));
+            loadDash();
+          });
+        });
+        var wb = document.getElementById("wdBody");
+        wb.innerHTML = wds.map(function(w){
+          var d = w.created_at ? new Date(w.created_at).toLocaleDateString("en-GB") : "";
+          var acts = "";
+          if (w.status === "pending") {
+            acts = '<button class="btn approve small" data-wd="paid" data-id="' + esc(w.id) + '">Paid \u2713 Approve</button><button class="btn block small" data-wd="rejected" data-id="' + esc(w.id) + '">Reject \u2717</button>';
+          }
+          return "<tr><td>" + d + "</td><td><strong>" + esc(w.member_code) + "</strong>" + (nameByCode[w.member_code] ? '<div class="hint" style="white-space:normal">' + esc(nameByCode[w.member_code]) + "</div>" : "") + "</td><td><strong>Rs " + esc(w.amount) + "</strong></td><td>" + esc(w.account || "") + '<div class="hint">Easypaisa</div></td><td>' + chip(w.status) + '</td><td><div class="row-actions" style="flex-wrap:wrap">' + acts + "</div></td></tr>";
+        }).join("") || '<tr><td colspan="6">Abhi koi withdraw request nahi.</td></tr>';
+        wb.querySelectorAll("button[data-wd]").forEach(function(btn){
+          btn.addEventListener("click", async function(){
+            btn.disabled = true; btn.textContent = "...";
+            await sb.from("withdrawals").update({ status: btn.getAttribute("data-wd"), decided_at: new Date().toISOString() }).eq("id", btn.getAttribute("data-id"));
             loadDash();
           });
         });

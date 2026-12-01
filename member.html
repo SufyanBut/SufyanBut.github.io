@@ -282,17 +282,20 @@ details.sh-menu{background:transparent;border:none;padding:0;margin:0;border-rad
         ⚠️ <strong>Ye member code nahi mila ya account band hai.</strong> Tafseel ke liye WhatsApp (0347 2462342) par rabta karein.
       </div>
 
-      <!-- Meri Earning — top card -->
-      <h2 class="sec" style="margin-top:30px">💰 Meri Earning</h2>
-      <div class="dash" id="earnCard">
-        <div id="earnForm">
-          <p style="margin:0;color:var(--muted);font-size:.93rem">Apni earning aur jo packages aap ne lagaye hain, wo yahan sab se upar nazar ayenge. Ek dafa apna signup wala Gmail likhein — agli dafa khud khul jayega.</p>
-          <label for="eGmail">Gmail (jo signup mein di thi)</label>
-          <input id="eGmail" type="email" placeholder="aapki@gmail.com" autocomplete="email">
-          <button class="dbtn" id="eBtn" type="button">Meri Earning Dekhein</button>
-          <div class="dmsg" id="eMsg"></div>
+      <!-- Mera Wallet — login ke baad -->
+      <h2 class="sec" style="margin-top:30px">💰 Mera Wallet</h2>
+      <div class="dash" id="walletCard">
+        <div id="wLogin">
+          <p style="margin:0;color:var(--muted);font-size:.93rem">Ye section sirf is page ke member ke liye hai. Apni kamai dekhne aur withdraw karne ke liye apni Gmail aur password se login karein.</p>
+          <label for="wGmail">Gmail (jo signup mein di thi)</label>
+          <input id="wGmail" type="email" placeholder="aapki@gmail.com" autocomplete="email">
+          <label for="wPass">Password</label>
+          <input id="wPass" type="password" placeholder="Aapka password" autocomplete="current-password">
+          <button class="dbtn" id="wLoginBtn" type="button">Login Karein</button>
+          <div class="dmsg" id="wLoginMsg"></div>
+          <p style="margin:12px 0 0;color:var(--muted);font-size:.88rem">Password nahi hai ya bhool gaye hain? Admin se WhatsApp (0347 2462342) par lagwa lein.</p>
         </div>
-        <div id="earnResult" style="display:none"></div>
+        <div id="wMain" style="display:none"></div>
       </div>
 
       <!-- Packages -->
@@ -369,16 +372,6 @@ details.sh-menu{background:transparent;border:none;padding:0;margin:0;border-rad
       </div>
 
       
-<h2 class="sec">Mera Dashboard — Mere Orders &amp; Meri Earning</h2>
-<div class="dash">
-  <p style="margin:0;color:var(--muted);font-size:.93rem">Apna member code aur wahi Gmail likhein jo signup mein di thi — aap ke orders aur commission ki tafseel yahin aa jayegi.</p>
-  <label for="dCode">Member Code</label>
-  <input id="dCode" type="text" placeholder="SAK-004" autocomplete="off">
-  <label for="dGmail">Gmail</label>
-  <input id="dGmail" type="email" placeholder="aapki@gmail.com" autocomplete="email">
-  <button class="dbtn" id="dBtn" type="button">Mere Orders Dekhein</button>
-  <div class="dmsg" id="dResult"></div>
-</div>
 <footer>
         <p>SUFYAN AI KING — AI Video &amp; Poster Services</p>
         <p>Member: <strong id="mNameFoot">—</strong> · <span class="code-chip js-code">—</span></p>
@@ -474,98 +467,102 @@ details.sh-menu{background:transparent;border:none;padding:0;margin:0;border-rad
           })
           .catch(function () { if (!built) applyInfo("", "active"); });
       
-        // ---- Member dashboard: apne orders + earning (code + Gmail lazmi match) ----
+        // ---- Mera Wallet: Gmail + password login, kamai + withdraw ----
         (function () {
-          var codeEl = document.getElementById("dCode");
-          var gmailEl = document.getElementById("dGmail");
-          var btn = document.getElementById("dBtn");
-          var out = document.getElementById("dResult");
-          if (!btn) return;
-          if (typeof MEMBER_CODE !== "undefined" && MEMBER_CODE) codeEl.value = MEMBER_CODE;
+          var loginBox = document.getElementById("wLogin");
+          var mainBox = document.getElementById("wMain");
+          if (!loginBox || !mainBox || !MEMBER_CODE) return;
+          var LKEY = "sak_login_code", HKEY = "sak_login_hash";
           function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-          btn.addEventListener("click", function () {
-            var code = codeEl.value.trim(), gmail = gmailEl.value.trim();
-            if (!code || !gmail) { out.innerHTML = "Pehle apna member code aur Gmail likhein."; return; }
-            out.textContent = "Check ho raha hai…";
-            fetch(SB + "/rest/v1/rpc/member_dashboard", {
+          function rpc(name, body) {
+            return fetch(SB + "/rest/v1/rpc/" + name, {
               method: "POST",
               headers: { "apikey": ANON, "Authorization": "Bearer " + ANON, "Content-Type": "application/json" },
-              body: JSON.stringify({ p_code: code, p_gmail: gmail })
-            }).then(function (r) { return r.json(); }).then(function (d) {
-              if (!d || !d.ok) { out.innerHTML = "<strong>Record nahi mila.</strong> Code aur Gmail check karke dobara koshish karein — Gmail wahi ho jo signup mein di thi."; return; }
-              var stLabel = { "new": "Naya — payment baqi", "paid": "Paid ✓", "done": "Complete ✓" };
-              var h = "<p style='margin:0'>Assalam-o-Alaikum <strong>" + esc(d.name) + "</strong> (" + esc(d.code) + ")</p>";
-              h += "<div class='earn'><div class='box'><div class='amt'>Rs " + (d.total_paid || 0) + "</div><div>Meri Earning (paid)</div></div>";
-              h += "<div class='box'><div class='amt'>Rs " + (d.total_pending || 0) + "</div><div>Pending Commission</div></div></div>";
-              var ords = d.orders || [];
-              if (!ords.length) { h += "<p style='margin:14px 0 0'>Abhi tak aap ke code se koi order record nahi hua. Jab koi customer aap ke code se order karega, woh yahan nazar aayega.</p>"; }
-              else {
-                h += "<div style='margin-top:10px'>";
-                ords.forEach(function (o) {
-                  var dt = ""; try { dt = new Date(o.date).toLocaleDateString("en-GB"); } catch (e) {}
-                  h += "<div class='ord'><strong>" + esc(o.customer || "Customer") + "</strong> — Package Rs " + (o.price || 0) + " · Commission <strong>Rs " + (o.commission || 0) + "</strong><br><span class='st'>" + esc(stLabel[o.status] || o.status || "") + "</span>" + (dt ? " · " + dt : "") + "</div>";
-                });
-                h += "</div>";
-              }
-              out.innerHTML = h;
-            }).catch(function () { out.textContent = "Internet ka masla lagta hai — dobara koshish karein."; });
-          });
-        })();
-
-        // ---- Top earning card: Gmail ek dafa likho, phir khud khulta hai ----
-        (function () {
-          var formBox = document.getElementById("earnForm");
-          var resBox = document.getElementById("earnResult");
-          if (!formBox || !resBox || !MEMBER_CODE) return;
-          var KEY = "sak_gmail_" + MEMBER_CODE;
-          var gmailEl = document.getElementById("eGmail");
-          var msgEl = document.getElementById("eMsg");
-          var btn = document.getElementById("eBtn");
-          function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-          function render(d) {
-            var stLabel = { "new": "Naya — payment baqi", "paid": "Paid ✓", "done": "Complete ✓" };
-            var ords = d.orders || [];
-            var h = "<div class='earn'><div class='box'><div class='amt'>Rs " + (d.total_paid || 0) + "</div><div>Meri Earning (paid)</div></div>";
-            h += "<div class='box'><div class='amt'>Rs " + (d.total_pending || 0) + "</div><div>Pending Commission</div></div>";
-            h += "<div class='box'><div class='amt'>" + ords.length + "</div><div>Kul Orders</div></div></div>";
-            if (!ords.length) {
-              h += "<p style='margin:14px 0 0'>Abhi tak aap ke code se koi order nahi hua. Jab koi customer aap ke page se order karega, us ka package yahan nazar aayega.</p>";
-            } else {
-              h += "<p style='margin:16px 0 4px'><strong>Jo Packages Lagaye:</strong></p>";
-              ords.forEach(function (o) {
-                var dt = ""; try { dt = new Date(o.date).toLocaleDateString("en-GB"); } catch (e) {}
-                h += "<div class='ord'>Package <strong>Rs " + (o.price || 0) + "</strong> · Commission <strong>Rs " + (o.commission || 0) + "</strong><br><span class='st'>" + esc(stLabel[o.status] || o.status || "") + "</span>" + (dt ? " · " + dt : "") + "</div>";
+              body: JSON.stringify(body)
+            }).then(function (r) { return r.json(); });
+          }
+          function sha256(text) {
+            return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function (buf) {
+              return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+            });
+          }
+          function sess() { try { return { code: localStorage.getItem(LKEY) || "", hash: localStorage.getItem(HKEY) || "" }; } catch (e) { return { code: "", hash: "" }; } }
+          function clearSess() { try { localStorage.removeItem(LKEY); localStorage.removeItem(HKEY); } catch (e) {} }
+          function dt(x) { try { return new Date(x).toLocaleDateString("en-GB"); } catch (e) { return ""; } }
+          function renderWallet(d) {
+            var stLabel = { "new": "Naya — payment baqi", "paid": "Paid \u2713", "done": "Complete \u2713" };
+            var wdLabel = { "pending": "\u23F3 Pending", "paid": "\u2705 Paid", "rejected": "\u274C Rejected" };
+            var h = "<p style='margin:0'>Assalam-o-Alaikum <strong>" + esc(d.name) + "</strong> (" + esc(d.code) + ")</p>";
+            h += "<div class='earn'><div class='box'><div class='amt'>Rs " + (d.available || 0) + "</div><div>Available Balance (withdraw ke liye)</div></div>";
+            h += "<div class='box'><div class='amt'>Rs " + (d.total_earning || 0) + "</div><div>Kul Kamai</div></div>";
+            h += "<div class='box'><div class='amt'>Rs " + (d.withdrawn || 0) + "</div><div>Withdraw Ho Chuka</div></div></div>";
+            h += "<p style='margin:10px 0 0;color:var(--muted);font-size:.9rem'>Apni sales se: <strong>Rs " + (d.own_earning || 0) + "</strong> · Team commission: <strong>Rs " + (d.team_earning || 0) + "</strong>" + ((d.pending_hold || 0) > 0 ? " · Withdraw pending: <strong>Rs " + d.pending_hold + "</strong>" : "") + "</p>";
+            h += "<div style='margin-top:16px;border-top:1px dashed var(--line);padding-top:14px'><strong>\uD83C\uDFE7 Withdraw Karein</strong>";
+            h += "<p style='margin:6px 0;color:var(--muted);font-size:.9rem'>Kam az kam <strong>Rs 50</strong>. Paisa aap ke Easypaisa <strong>" + esc(d.easypaisa || "") + "</strong> par aayega — admin approve karke bhej de ga.</p>";
+            h += "<label for='wdAmt'>Raqam (Rs)</label><input id='wdAmt' type='number' min='50' step='1' placeholder='Masalan: 200' inputmode='numeric'>";
+            h += "<button class='dbtn' id='wdBtn' type='button'>Withdraw Request Bhejein</button><div class='dmsg' id='wdMsg'></div></div>";
+            var wds = d.withdrawals || [];
+            if (wds.length) {
+              h += "<p style='margin:16px 0 4px'><strong>Mere Withdrawals:</strong></p>";
+              wds.forEach(function (w) {
+                h += "<div class='ord'>Withdraw <strong>Rs " + (w.amount || 0) + "</strong><br><span class='st'>" + esc(wdLabel[w.status] || w.status || "") + "</span>" + (w.created_at ? " · " + dt(w.created_at) : "") + "</div>";
               });
             }
-            h += "<p style='margin:14px 0 0'><a href='#' id='eReset' style='color:var(--gold-deep);font-weight:700'>Gmail badlein</a></p>";
-            resBox.innerHTML = h;
-            formBox.style.display = "none";
-            resBox.style.display = "block";
-            var r = document.getElementById("eReset");
-            if (r) r.addEventListener("click", function (ev) { ev.preventDefault(); try { localStorage.removeItem(KEY); } catch (e) {} resBox.style.display = "none"; resBox.innerHTML = ""; formBox.style.display = "block"; });
-            var dg = document.getElementById("dGmail");
-            if (dg && !dg.value) { try { dg.value = localStorage.getItem(KEY) || ""; } catch (e) {} }
+            var ords = d.orders || [];
+            h += "<p style='margin:16px 0 4px'><strong>Mere Orders:</strong></p>";
+            if (!ords.length) {
+              h += "<p style='margin:0'>Abhi tak aap ke code se koi order record nahi hua. Jab koi customer aap ke page se order karega, wo yahan nazar aayega.</p>";
+            } else {
+              ords.forEach(function (o) {
+                h += "<div class='ord'><strong>" + esc(o.customer_name || "Customer") + "</strong> — Package Rs " + (o.package_price || 0) + " · Commission <strong>Rs " + (o.commission || 0) + "</strong><br><span class='st'>" + esc(stLabel[o.status] || o.status || "") + "</span>" + (o.created_at ? " · " + dt(o.created_at) : "") + "</div>";
+              });
+            }
+            h += "<p style='margin:14px 0 0'><a href='#' id='wLogout' style='color:var(--gold-deep);font-weight:700'>Logout karein</a></p>";
+            mainBox.innerHTML = h;
+            loginBox.style.display = "none";
+            mainBox.style.display = "block";
+            document.getElementById("wdBtn").addEventListener("click", function () {
+              var amt = parseInt(document.getElementById("wdAmt").value, 10);
+              var msg = document.getElementById("wdMsg");
+              if (!amt || amt < 50) { msg.textContent = "Sahi raqam likhein — kam az kam Rs 50."; return; }
+              msg.textContent = "Request ja rahi hai…";
+              var s = sess();
+              rpc("request_withdraw", { p_code: s.code, p_pass_hash: s.hash, p_amount: amt }).then(function (r) {
+                if (!r || !r.ok) { msg.textContent = (r && r.error) || "Request nahi gayi — dobara koshish karein."; return; }
+                msg.textContent = "\u2705 Withdraw request bhej di gayi hai — admin approve karke paisa bhej de ga.";
+                loadWallet();
+              }).catch(function () { msg.textContent = "Internet ka masla lagta hai — dobara koshish karein."; });
+            });
+            document.getElementById("wLogout").addEventListener("click", function (ev) { ev.preventDefault(); clearSess(); location.reload(); });
           }
-          function load(gmail) {
-            msgEl.textContent = "Check ho raha hai…";
-            fetch(SB + "/rest/v1/rpc/member_dashboard", {
-              method: "POST",
-              headers: { "apikey": ANON, "Authorization": "Bearer " + ANON, "Content-Type": "application/json" },
-              body: JSON.stringify({ p_code: MEMBER_CODE, p_gmail: gmail })
-            }).then(function (r) { return r.json(); }).then(function (d) {
-              if (!d || !d.ok) { msgEl.innerHTML = "<strong>Record nahi mila.</strong> Gmail wahi likhein jo signup mein di thi."; return; }
-              try { localStorage.setItem(KEY, gmail); } catch (e) {}
-              render(d);
-            }).catch(function () { msgEl.textContent = "Internet ka masla lagta hai — dobara koshish karein."; });
+          function loadWallet() {
+            var s = sess();
+            if (s.code !== MEMBER_CODE || !s.hash) return;
+            rpc("member_wallet", { p_code: s.code, p_pass_hash: s.hash }).then(function (d) {
+              if (!d || !d.ok) { clearSess(); loginBox.style.display = "block"; mainBox.style.display = "none"; return; }
+              renderWallet(d);
+            }).catch(function () {});
           }
-          btn.addEventListener("click", function () {
-            var g = gmailEl.value.trim();
-            if (!g) { msgEl.textContent = "Pehle apna Gmail likhein."; return; }
-            load(g);
+          document.getElementById("wLoginBtn").addEventListener("click", function () {
+            var g = document.getElementById("wGmail").value.trim();
+            var p = document.getElementById("wPass").value;
+            var msg = document.getElementById("wLoginMsg");
+            if (!g || !p) { msg.textContent = "Gmail aur password dono likhein."; return; }
+            msg.textContent = "Login ho raha hai…";
+            sha256(p).then(function (hash) {
+              rpc("member_login", { p_gmail: g, p_pass_hash: hash }).then(function (r) {
+                if (!r || !r.ok) { msg.textContent = (r && r.error) || "Login nahi ho saka."; return; }
+                if (r.code !== MEMBER_CODE) {
+                  msg.innerHTML = "Ye login <strong>" + esc(r.code) + "</strong> ka hai — aap ki apni page yahan hai: <a href='member.html?code=" + esc(r.code) + "'>Apni Page Kholein</a>";
+                  return;
+                }
+                try { localStorage.setItem(LKEY, r.code); localStorage.setItem(HKEY, hash); } catch (e) {}
+                msg.textContent = "";
+                loadWallet();
+              }).catch(function () { msg.textContent = "Internet ka masla lagta hai — dobara koshish karein."; });
+            });
           });
-          var saved = "";
-          try { saved = localStorage.getItem(KEY) || ""; } catch (e) {}
-          if (saved) { gmailEl.value = saved; load(saved); }
+          loadWallet();
         })();
 })();
     </script>
