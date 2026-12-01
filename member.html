@@ -282,6 +282,19 @@ details.sh-menu{background:transparent;border:none;padding:0;margin:0;border-rad
         ⚠️ <strong>Ye member code nahi mila ya account band hai.</strong> Tafseel ke liye WhatsApp (0347 2462342) par rabta karein.
       </div>
 
+      <!-- Meri Earning — top card -->
+      <h2 class="sec" style="margin-top:30px">💰 Meri Earning</h2>
+      <div class="dash" id="earnCard">
+        <div id="earnForm">
+          <p style="margin:0;color:var(--muted);font-size:.93rem">Apni earning aur jo packages aap ne lagaye hain, wo yahan sab se upar nazar ayenge. Ek dafa apna signup wala Gmail likhein — agli dafa khud khul jayega.</p>
+          <label for="eGmail">Gmail (jo signup mein di thi)</label>
+          <input id="eGmail" type="email" placeholder="aapki@gmail.com" autocomplete="email">
+          <button class="dbtn" id="eBtn" type="button">Meri Earning Dekhein</button>
+          <div class="dmsg" id="eMsg"></div>
+        </div>
+        <div id="earnResult" style="display:none"></div>
+      </div>
+
       <!-- Packages -->
       <h2 class="sec">Hamare Packages</h2>
       <p class="sec-sub">Jo package pasand aaye, us ke neeche wale button se seedha WhatsApp par order karein. Member code <strong class="js-code">—</strong> message mein khud likha jayega.</p>
@@ -350,9 +363,9 @@ details.sh-menu{background:transparent;border:none;padding:0;margin:0;border-rad
       </div>
 
       <div class="commission">
-        💰 <strong>Member Commission:</strong> Is page (code <span class="js-code">—</span>) se aane wale orders par member ko
-        Rs 300 wale package par <strong>Rs 50</strong> aur Rs 500 wale package par <strong>Rs 100</strong>
-        commission milega — customer ki payment confirm hone ke baad.
+        💰 <strong>Member Commission:</strong> Is page (code <span class="js-code">—</span>) se aane wale har order par member ko commission milta hai —
+        Poster Rs 100 par <strong>Rs 10</strong> · Video Rs 200 par <strong>Rs 25</strong> · Rs 300 par <strong>Rs 50</strong> ·
+        Rs 400 par <strong>Rs 75</strong> · Rs 500 par <strong>Rs 100</strong> — customer ki payment confirm hone ke baad.
       </div>
 
       
@@ -497,6 +510,62 @@ details.sh-menu{background:transparent;border:none;padding:0;margin:0;border-rad
               out.innerHTML = h;
             }).catch(function () { out.textContent = "Internet ka masla lagta hai — dobara koshish karein."; });
           });
+        })();
+
+        // ---- Top earning card: Gmail ek dafa likho, phir khud khulta hai ----
+        (function () {
+          var formBox = document.getElementById("earnForm");
+          var resBox = document.getElementById("earnResult");
+          if (!formBox || !resBox || !MEMBER_CODE) return;
+          var KEY = "sak_gmail_" + MEMBER_CODE;
+          var gmailEl = document.getElementById("eGmail");
+          var msgEl = document.getElementById("eMsg");
+          var btn = document.getElementById("eBtn");
+          function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+          function render(d) {
+            var stLabel = { "new": "Naya — payment baqi", "paid": "Paid ✓", "done": "Complete ✓" };
+            var ords = d.orders || [];
+            var h = "<div class='earn'><div class='box'><div class='amt'>Rs " + (d.total_paid || 0) + "</div><div>Meri Earning (paid)</div></div>";
+            h += "<div class='box'><div class='amt'>Rs " + (d.total_pending || 0) + "</div><div>Pending Commission</div></div>";
+            h += "<div class='box'><div class='amt'>" + ords.length + "</div><div>Kul Orders</div></div></div>";
+            if (!ords.length) {
+              h += "<p style='margin:14px 0 0'>Abhi tak aap ke code se koi order nahi hua. Jab koi customer aap ke page se order karega, us ka package yahan nazar aayega.</p>";
+            } else {
+              h += "<p style='margin:16px 0 4px'><strong>Jo Packages Lagaye:</strong></p>";
+              ords.forEach(function (o) {
+                var dt = ""; try { dt = new Date(o.date).toLocaleDateString("en-GB"); } catch (e) {}
+                h += "<div class='ord'>Package <strong>Rs " + (o.price || 0) + "</strong> · Commission <strong>Rs " + (o.commission || 0) + "</strong><br><span class='st'>" + esc(stLabel[o.status] || o.status || "") + "</span>" + (dt ? " · " + dt : "") + "</div>";
+              });
+            }
+            h += "<p style='margin:14px 0 0'><a href='#' id='eReset' style='color:var(--gold-deep);font-weight:700'>Gmail badlein</a></p>";
+            resBox.innerHTML = h;
+            formBox.style.display = "none";
+            resBox.style.display = "block";
+            var r = document.getElementById("eReset");
+            if (r) r.addEventListener("click", function (ev) { ev.preventDefault(); try { localStorage.removeItem(KEY); } catch (e) {} resBox.style.display = "none"; resBox.innerHTML = ""; formBox.style.display = "block"; });
+            var dg = document.getElementById("dGmail");
+            if (dg && !dg.value) { try { dg.value = localStorage.getItem(KEY) || ""; } catch (e) {} }
+          }
+          function load(gmail) {
+            msgEl.textContent = "Check ho raha hai…";
+            fetch(SB + "/rest/v1/rpc/member_dashboard", {
+              method: "POST",
+              headers: { "apikey": ANON, "Authorization": "Bearer " + ANON, "Content-Type": "application/json" },
+              body: JSON.stringify({ p_code: MEMBER_CODE, p_gmail: gmail })
+            }).then(function (r) { return r.json(); }).then(function (d) {
+              if (!d || !d.ok) { msgEl.innerHTML = "<strong>Record nahi mila.</strong> Gmail wahi likhein jo signup mein di thi."; return; }
+              try { localStorage.setItem(KEY, gmail); } catch (e) {}
+              render(d);
+            }).catch(function () { msgEl.textContent = "Internet ka masla lagta hai — dobara koshish karein."; });
+          }
+          btn.addEventListener("click", function () {
+            var g = gmailEl.value.trim();
+            if (!g) { msgEl.textContent = "Pehle apna Gmail likhein."; return; }
+            load(g);
+          });
+          var saved = "";
+          try { saved = localStorage.getItem(KEY) || ""; } catch (e) {}
+          if (saved) { gmailEl.value = saved; load(saved); }
         })();
 })();
     </script>
