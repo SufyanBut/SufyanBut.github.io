@@ -198,7 +198,7 @@
         ob.innerHTML = orders.map(function(o){
           var d = o.created_at ? new Date(o.created_at).toLocaleDateString("en-GB") : "";
           var paidBtn = o.status === "new" ? ' <button class="btn approve small" data-paid="' + esc(o.id) + '">Paid ✓</button>' : "";
-          return "<tr><td>" + d + "</td><td>" + esc(o.member_code || "") + "</td><td>" + esc(o.customer_name || "") + "</td><td>" + esc(o.package_price) + "</td><td>" + esc(o.commission) + "" + "</td><td>" + chip(o.status) + paidBtn + "</td></tr>";
+          return "<tr><td>" + d + "</td><td><strong>" + esc(o.member_code || "") + "</strong>" + (nameByCode[o.member_code] ? '<div class="hint" style="white-space:normal">' + esc(nameByCode[o.member_code]) + "</div>" : "") + "</td><td>" + esc(o.customer_name || "") + "</td><td>" + esc(o.package_price) + "</td><td>" + esc(o.commission) + "" + "</td><td>" + chip(o.status) + paidBtn + "</td></tr>";
         }).join("") || '<tr><td colspan="6">Abhi koi order record nahi.</td></tr>';
 
         ob.querySelectorAll("button[data-paid]").forEach(function(btn){
