@@ -310,11 +310,15 @@ function waMsg(entryId){
   var e=db.entries.find(function(x){return x.id===entryId;});if(!e)return;
   var c=cust(e.cid);if(!c)return;
   var t=totals(c.id);
+  var balLine=t.baaki>0?('*'+rs(t.baaki)+'* (baaki lena hai)')
+    :(t.baaki<0?('*'+rs(Math.abs(t.baaki))+'* (paid in advance)')
+    :'*Rs 0* (hisaab barabar)');
+  var sign='\n\nThanks for your business \u{1F64F}\n\nRegards\nSufyan Butt\n_Butt Gass Agency_\n+923472462342\nsufyanbutt179@gmail.com';
   var msg;
   if(e.type==='order'){
-    msg='Assalam-o-Alaikum '+c.name+', Butt Gass Agency se aap ka order likh liya gaya hai: '+rs(e.amount)+(e.note?' ('+e.note+')':'')+' — '+fmtDate(e.date)+'.\nAap ka total baaki balance: '+rs(t.baaki)+'\nShukriya.';
+    msg='Assalam-o-Alaikum '+c.name+',\n\n*'+rs(e.amount)+' Order* \u{1F6D2}'+(e.note?'\nTafseel: '+e.note:'')+'\nTareekh: '+fmtDate(e.date)+'\n\nNet Balance:\n'+balLine+sign;
   }else{
-    msg='Assalam-o-Alaikum '+c.name+', aap ke '+rs(e.amount)+' mil gaye hain, shukriya. — Butt Gass Agency, '+fmtDate(e.date)+'.\nAb aap ka baaki balance: '+rs(t.baaki);
+    msg='Assalam-o-Alaikum '+c.name+',\n\n*'+rs(e.amount)+' Received* \u2705'+(e.note?'\nTafseel: '+e.note:'')+'\nTareekh: '+fmtDate(e.date)+'\n\nNet Balance:\n'+balLine+sign;
   }
   var num=waNumber(c.phone);
   var url=num?('https://wa.me/'+num+'?text='+encodeURIComponent(msg))
