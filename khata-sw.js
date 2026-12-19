@@ -1,4 +1,4 @@
-var CACHE = 'butt-gass-khata-v13';
+var CACHE = 'butt-gass-khata-v14';
 var FILES = ['khata.html', 'khata-manifest.json', 'khata-icon-192.png', 'khata-icon-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
