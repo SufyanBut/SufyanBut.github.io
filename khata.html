@@ -207,7 +207,7 @@ function show(id){
 function renderHome(){
   var t=totals(null);
   document.getElementById('tSale').textContent=rs(t.sale);
-  document.getElementById('tBaaki').textContent=rs(t.baaki);
+  document.getElementById('tBaaki').textContent=rs(Math.max(0,t.baaki));
   document.getElementById('tPaid').textContent=rs(t.paid);
   var q=(document.getElementById('search').value||'').toLowerCase();
   var list=db.customers.filter(function(c){return c.name.toLowerCase().indexOf(q)>-1;});
@@ -230,7 +230,7 @@ function openDetail(id){
   document.getElementById('dPhone').textContent=c.phone||'';
   var t=totals(id);
   document.getElementById('dSale').textContent=rs(t.sale);
-  document.getElementById('dBaaki').textContent=rs(t.baaki);
+  document.getElementById('dBaaki').textContent=rs(Math.max(0,t.baaki));
   document.getElementById('dPaid').textContent=rs(t.paid);
   var list=db.entries.filter(function(e){return e.cid===id;})
     .sort(function(a,b){return (b.date+b.id).localeCompare(a.date+a.id);});
