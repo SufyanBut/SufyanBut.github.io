@@ -58,12 +58,19 @@ nav button.on{color:#0b6e4f}
 .cancel{width:100%;background:none;border:none;padding:12px;font-size:15px;color:#5b6b62;cursor:pointer}
 .toolbtn{width:100%;background:#fff;border:1px solid #dde4df;border-radius:12px;padding:15px;font-size:16px;font-weight:600;text-align:left;margin-bottom:10px;cursor:pointer}
 h2.sec{font-size:17px;margin:6px 0 12px}
+.calcbtn{float:right;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:10px;padding:9px 13px;font-size:15px;font-weight:700;cursor:pointer}
+#calcDisp{background:#17211c;color:#fff;border-radius:12px;padding:16px;font-size:28px;font-weight:700;text-align:right;min-height:66px;word-break:break-all;margin-bottom:12px}
+.calcgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.calcgrid button{border:none;border-radius:12px;padding:17px 0;font-size:20px;font-weight:700;background:#eef2f0;color:#17211c;cursor:pointer}
+.calcgrid button.op{background:#dcefe5;color:#0b6e4f}
+.calcgrid button.eq{background:#0b6e4f;color:#fff}
+.calcgrid button.clr{background:#fdecea;color:#c0392b}
 </style>
 </head>
 <body>
 
 <div id="home" class="screen on">
-  <header><h1>Butt Gass Agency</h1><p>Mera Khata — udhaar aur received ka hisaab</p></header>
+  <header><button class="calcbtn" onclick="openCalc()">&#129518; Calculator</button><h1>Butt Gass Agency</h1><p>Mera Khata — udhaar aur received ka hisaab</p></header>
   <div class="totals">
     <div class="card"><small>Total Sale</small><b class="dark" id="tSale">Rs 0</b></div>
     <div class="card"><small>Baaki Lena</small><b class="red" id="tBaaki">Rs 0</b></div>
@@ -133,6 +140,26 @@ h2.sec{font-size:17px;margin:6px 0 12px}
   <label>Tareekh</label><input id="eDate" type="date">
   <button class="save" onclick="saveEntry()">Save karein</button>
   <button class="cancel" onclick="closeModal('mEntry')">Cancel</button>
+</div></div>
+
+<div class="modal" id="mCalc"><div class="sheet">
+  <h2>Calculator</h2>
+  <div id="calcDisp">0</div>
+  <div class="calcgrid">
+    <button class="clr" onclick="calcKey('C')">C</button>
+    <button class="op" onclick="calcKey('back')">&#9003;</button>
+    <button class="op" onclick="calcKey('%')">%</button>
+    <button class="op" onclick="calcKey('/')">&#247;</button>
+    <button onclick="calcKey('7')">7</button><button onclick="calcKey('8')">8</button><button onclick="calcKey('9')">9</button>
+    <button class="op" onclick="calcKey('*')">&#215;</button>
+    <button onclick="calcKey('4')">4</button><button onclick="calcKey('5')">5</button><button onclick="calcKey('6')">6</button>
+    <button class="op" onclick="calcKey('-')">-</button>
+    <button onclick="calcKey('1')">1</button><button onclick="calcKey('2')">2</button><button onclick="calcKey('3')">3</button>
+    <button class="op" onclick="calcKey('+')">+</button>
+    <button onclick="calcKey('00')">00</button><button onclick="calcKey('0')">0</button><button onclick="calcKey('.')">.</button>
+    <button class="eq" onclick="calcKey('=')">=</button>
+  </div>
+  <button class="cancel" onclick="closeModal('mCalc')">Band karein</button>
 </div></div>
 
 <script>
@@ -348,6 +375,29 @@ function importBackup(ev){
   };
   r.readAsText(f);
   ev.target.value='';
+}
+var calcExpr='';
+function openCalc(){calcExpr='';calcShow();openModal('mCalc');}
+function calcShow(){
+  var d=calcExpr.replace(/\*/g,'\u00D7').replace(/\//g,'\u00F7');
+  document.getElementById('calcDisp').textContent=d||'0';
+}
+function calcKey(k){
+  if(k==='C'){calcExpr='';}
+  else if(k==='back'){calcExpr=calcExpr.slice(0,-1);}
+  else if(k==='='){
+    if(!calcExpr)return;
+    try{
+      var v=Function('"use strict";return('+calcExpr.replace(/%/g,'/100')+')')();
+      if(typeof v!=='number'||!isFinite(v))throw new Error('bad');
+      calcExpr=String(Math.round(v*100)/100);
+    }catch(e){calcExpr='';document.getElementById('calcDisp').textContent='Galti';return;}
+  }
+  else{
+    if(calcExpr.length>=40)return;
+    calcExpr+=k;
+  }
+  calcShow();
 }
 renderHome();
 if('serviceWorker' in navigator){
