@@ -119,6 +119,7 @@ h2.sec{font-size:17px;margin:6px 0 12px}
 
 <div class="modal" id="mCust"><div class="sheet">
   <h2>Naya Grahak</h2>
+  <button class="toolbtn" style="text-align:center;font-weight:700;color:#0b6e4f" onclick="pickContact()">&#128199; Contact se chunein (naam + number khud aa jayega)</button>
   <label>Naam</label><input id="cName" placeholder="Grahak ka naam">
   <label>WhatsApp number</label><input id="cPhone" type="tel" placeholder="03XX-XXXXXXX">
   <button class="save" onclick="saveCustomer()">Save karein</button>
@@ -227,6 +228,19 @@ function renderEntries(){
 }
 function openModal(id){document.getElementById(id).classList.add('on');}
 function closeModal(id){document.getElementById(id).classList.remove('on');}
+async function pickContact(){
+  if(!('contacts' in navigator)||!navigator.contacts.select){
+    alert('Is phone/browser mein contact wala option nahi hai. Naam aur number khud likh dein.');
+    return;
+  }
+  try{
+    var picked=await navigator.contacts.select(['name','tel'],{multiple:false});
+    if(!picked||!picked.length)return;
+    var c=picked[0];
+    if(c.name&&c.name.length)document.getElementById('cName').value=c.name[0];
+    if(c.tel&&c.tel.length)document.getElementById('cPhone').value=c.tel[0].replace(/[\s-]/g,'');
+  }catch(e){}
+}
 function saveCustomer(){
   var name=document.getElementById('cName').value.trim();
   var phone=document.getElementById('cPhone').value.trim();
