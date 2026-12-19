@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Butt Gass Agency — Khata</title>
+<meta name="theme-color" content="#0b6e4f">
+<link rel="manifest" href="khata-manifest.json">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+body{background:#f2f4f3;color:#17211c;padding-bottom:84px}
+header{background:#0b6e4f;color:#fff;padding:16px}
+header h1{font-size:21px}
+header p{font-size:13px;opacity:.9;margin-top:2px}
+.totals{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:12px}
+.card{background:#fff;border-radius:12px;padding:12px 8px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.card small{display:block;font-size:11px;color:#5b6b62;font-weight:600;text-transform:uppercase}
+.card b{display:block;font-size:18px;margin-top:4px}
+.red{color:#c0392b}.green{color:#0b6e4f}.dark{color:#17211c}
+.wrap{padding:0 12px}
+input,textarea{width:100%;padding:12px;border:1px solid #ccd5cf;border-radius:10px;font-size:16px;background:#fff;margin-bottom:10px}
+.search{margin-bottom:12px}
+.cust{background:#fff;border-radius:12px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 1px 3px rgba(0,0,0,.08);cursor:pointer}
+.cust h3{font-size:17px}
+.cust p{font-size:13px;color:#5b6b62;margin-top:2px}
+.bal{text-align:right}
+.bal b{font-size:17px}
+.bal small{display:block;font-size:11px;color:#5b6b62}
+.empty{text-align:center;color:#5b6b62;padding:36px 16px;font-size:15px;line-height:1.6}
+.fab{position:fixed;right:16px;bottom:92px;background:#0b6e4f;color:#fff;border:none;border-radius:28px;padding:15px 20px;font-size:16px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #dde4df;display:flex}
+nav button{flex:1;background:none;border:none;padding:12px 4px 14px;font-size:14px;font-weight:600;color:#5b6b62;cursor:pointer}
+nav button.on{color:#0b6e4f}
+.screen{display:none}.screen.on{display:block}
+.back{background:none;border:none;color:#fff;font-size:16px;font-weight:700;cursor:pointer;padding:0 0 8px}
+.entry{background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.entry .row{display:flex;justify-content:space-between;align-items:center}
+.entry h4{font-size:15px}
+.entry p{font-size:13px;color:#5b6b62;margin-top:3px}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:6px;vertical-align:middle}
+.tag.order{background:#fdecea;color:#c0392b}
+.tag.paid{background:#e5f4ec;color:#0b6e4f}
+.btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn{border:none;border-radius:10px;padding:11px 14px;font-size:14px;font-weight:700;cursor:pointer}
+.btn.wa{background:#25d366;color:#fff}
+.btn.recv{background:#0b6e4f;color:#fff}
+.btn.ghost{background:#eef2f0;color:#17211c}
+.btn.danger{background:#fdecea;color:#c0392b}
+.bigbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+.bigbtns button{border:none;border-radius:12px;padding:16px;font-size:16px;font-weight:800;color:#fff;cursor:pointer}
+#btnOrder{background:#c0392b}#btnRecv{background:#0b6e4f}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:10;align-items:flex-end}
+.modal.on{display:flex}
+.sheet{background:#fff;width:100%;border-radius:18px 18px 0 0;padding:20px 16px 28px;max-height:92vh;overflow:auto}
+.sheet h2{font-size:19px;margin-bottom:14px}
+.sheet label{font-size:13px;font-weight:600;color:#5b6b62;display:block;margin-bottom:5px}
+.save{width:100%;background:#0b6e4f;color:#fff;border:none;border-radius:12px;padding:15px;font-size:17px;font-weight:800;cursor:pointer}
+.cancel{width:100%;background:none;border:none;padding:12px;font-size:15px;color:#5b6b62;cursor:pointer}
+.toolbtn{width:100%;background:#fff;border:1px solid #dde4df;border-radius:12px;padding:15px;font-size:16px;font-weight:600;text-align:left;margin-bottom:10px;cursor:pointer}
+h2.sec{font-size:17px;margin:6px 0 12px}
+</style>
+</head>
+<body>
+
+<div id="home" class="screen on">
+  <header><h1>Butt Gass Agency</h1><p>Mera Khata — udhaar aur received ka hisaab</p></header>
+  <div class="totals">
+    <div class="card"><small>Total Sale</small><b class="dark" id="tSale">Rs 0</b></div>
+    <div class="card"><small>Baaki Lena</small><b class="red" id="tBaaki">Rs 0</b></div>
+    <div class="card"><small>Paid / Received</small><b class="green" id="tPaid">Rs 0</b></div>
+  </div>
+  <div class="wrap">
+    <input class="search" id="search" placeholder="Grahak ka naam search karein..." oninput="renderHome()">
+    <div id="custList"></div>
+  </div>
+  <button class="fab" onclick="openModal('mCust')">+ Naya Grahak</button>
+</div>
+
+<div id="detail" class="screen">
+  <header>
+    <button class="back" onclick="show('home')">&#8592; Wapas</button>
+    <h1 id="dName"></h1><p id="dPhone"></p>
+  </header>
+  <div class="totals">
+    <div class="card"><small>Total Order</small><b class="dark" id="dSale">Rs 0</b></div>
+    <div class="card"><small>Baaki</small><b class="red" id="dBaaki">Rs 0</b></div>
+    <div class="card"><small>Received</small><b class="green" id="dPaid">Rs 0</b></div>
+  </div>
+  <div class="bigbtns">
+    <button id="btnOrder" onclick="openEntry('order')">+ ORDER DIYA</button>
+    <button id="btnRecv" onclick="openEntry('received')">+ PAISAY MILE</button>
+  </div>
+  <div class="wrap" id="entryList"></div>
+</div>
+
+<div id="entries" class="screen">
+  <header><h1>Saari Entries</h1><p>Order aur received, tareekh ke hisaab se</p></header>
+  <div class="wrap" style="padding-top:12px" id="allEntries"></div>
+</div>
+
+<div id="tools" class="screen">
+  <header><h1>Backup / Settings</h1><p>Data isi phone mein save hota hai, offline bhi chalta hai</p></header>
+  <div class="wrap" style="padding-top:14px">
+    <button class="toolbtn" onclick="exportBackup()">&#11015; Backup file save karein</button>
+    <button class="toolbtn" onclick="document.getElementById('impFile').click()">&#11014; Backup wapas lagayein (Restore)</button>
+    <input type="file" id="impFile" accept=".json,application/json" style="display:none" onchange="importBackup(event)">
+    <p style="font-size:14px;color:#5b6b62;line-height:1.7;margin-top:8px">
+      <b>Offline:</b> pehli dafa internet se kholne ke baad ye page baghair internet ke bhi khulega. Browser ke menu se <b>"Add to Home screen"</b> kar lein, app ki tarah icon ban jayega.<br><br>
+      <b>Khayal rakhein:</b> hisaab isi phone mein save hai. Haftay mein ek dafa backup file save karke apne WhatsApp par khud ko bhej dein, taake phone badle to hisaab wapas aa jaye.
+    </p>
+  </div>
+</div>
+
+<nav>
+  <button id="nav-home" class="on" onclick="show('home')">Grahak</button>
+  <button id="nav-entries" onclick="show('entries')">Entries</button>
+  <button id="nav-tools" onclick="show('tools')">Backup</button>
+</nav>
+
+<div class="modal" id="mCust"><div class="sheet">
+  <h2>Naya Grahak</h2>
+  <label>Naam</label><input id="cName" placeholder="Grahak ka naam">
+  <label>WhatsApp number</label><input id="cPhone" type="tel" placeholder="03XX-XXXXXXX">
+  <button class="save" onclick="saveCustomer()">Save karein</button>
+  <button class="cancel" onclick="closeModal('mCust')">Cancel</button>
+</div></div>
+
+<div class="modal" id="mEntry"><div class="sheet">
+  <h2 id="eTitle">Order</h2>
+  <label>Amount (Rs)</label><input id="eAmt" type="number" inputmode="numeric" placeholder="0">
+  <label>Tafseel (optional)</label><input id="eNote" placeholder="Masalan: 1 cylinder / Salamder">
+  <label>Tareekh</label><input id="eDate" type="date">
+  <button class="save" onclick="saveEntry()">Save karein</button>
+  <button class="cancel" onclick="closeModal('mEntry')">Cancel</button>
+</div></div>
+
+<script>
+var KEY='buttGassKhataV1';
+var db=load();
+var curId=null, entryType='order', editEntryId=null;
+
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&d.customers)return d;}catch(e){}return{customers:[],entries:[]};}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function rs(n){return 'Rs '+Number(n||0).toLocaleString('en-PK');}
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function cust(id){return db.customers.find(function(c){return c.id===id;});}
+function totals(cid){
+  var sale=0,paid=0;
+  db.entries.forEach(function(e){
+    if(cid&&e.cid!==cid)return;
+    if(e.type==='order')sale+=e.amount;else paid+=e.amount;
+  });
+  return{sale:sale,paid:paid,baaki:sale-paid};
+}
+function fmtDate(d){
+  if(!d)return'';
+  var p=d.split('-');if(p.length!==3)return d;
+  var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return Number(p[2])+' '+m[Number(p[1])-1]+' '+p[0];
+}
+function show(id){
+  ['home','detail','entries','tools'].forEach(function(s){
+    document.getElementById(s).classList.toggle('on',s===id);
+  });
+  ['home','entries','tools'].forEach(function(s){
+    document.getElementById('nav-'+s).classList.toggle('on',s===id||(id==='detail'&&s==='home'));
+  });
+  window.scrollTo(0,0);
+  if(id==='home')renderHome();
+  if(id==='entries')renderEntries();
+}
+function renderHome(){
+  var t=totals(null);
+  document.getElementById('tSale').textContent=rs(t.sale);
+  document.getElementById('tBaaki').textContent=rs(t.baaki);
+  document.getElementById('tPaid').textContent=rs(t.paid);
+  var q=(document.getElementById('search').value||'').toLowerCase();
+  var list=db.customers.filter(function(c){return c.name.toLowerCase().indexOf(q)>-1;});
+  var el=document.getElementById('custList');
+  if(!list.length){
+    el.innerHTML='<div class="empty">Abhi koi grahak nahi hai.<br>Neeche <b>+ Naya Grahak</b> dabakar pehla grahak add karein.</div>';
+    return;
+  }
+  el.innerHTML=list.map(function(c){
+    var ct=totals(c.id);
+    var col=ct.baaki>0?'red':(ct.baaki<0?'green':'dark');
+    var lbl=ct.baaki>0?'baaki lena hai':(ct.baaki<0?'zyada diye hue':'hisaab barabar');
+    return '<div class="cust" onclick="openDetail(\''+c.id+'\')"><div><h3>'+esc(c.name)+'</h3><p>'+esc(c.phone||'')+'</p></div>'+
+      '<div class="bal"><b class="'+col+'">'+rs(Math.abs(ct.baaki))+'</b><small>'+lbl+'</small></div></div>';
+  }).join('');
+}
+function openDetail(id){
+  curId=id;var c=cust(id);if(!c)return;
+  document.getElementById('dName').textContent=c.name;
+  document.getElementById('dPhone').textContent=c.phone||'';
+  var t=totals(id);
+  document.getElementById('dSale').textContent=rs(t.sale);
+  document.getElementById('dBaaki').textContent=rs(t.baaki);
+  document.getElementById('dPaid').textContent=rs(t.paid);
+  var list=db.entries.filter(function(e){return e.cid===id;})
+    .sort(function(a,b){return (b.date+b.id).localeCompare(a.date+a.id);});
+  var el=document.getElementById('entryList');
+  if(!list.length){el.innerHTML='<div class="empty">Abhi koi entry nahi.<br>Upar ORDER DIYA ya PAISAY MILE dabayein.</div>';}
+  else el.innerHTML=list.map(function(e){return entryHtml(e,false);}).join('');
+  show('detail');
+}
+function entryHtml(e,showName){
+  var c=cust(e.cid);
+  var isOrder=e.type==='order';
+  var title=(showName&&c?esc(c.name)+' — ':'')+(isOrder?'Order diya':'Paisay mile');
+  var tag=isOrder?'<span class="tag order">ORDER</span>':'<span class="tag paid">RECEIVED</span>';
+  var btns='<div class="btns">';
+  btns+='<button class="btn wa" onclick="waMsg(\''+e.id+'\')">WhatsApp msg bhejein</button>';
+  if(isOrder)btns+='<button class="btn recv" onclick="markReceived(\''+e.id+'\')">Received karein</button>';
+  btns+='<button class="btn ghost" onclick="editEntry(\''+e.id+'\')">Edit</button>';
+  btns+='<button class="btn danger" onclick="delEntry(\''+e.id+'\')">Delete</button></div>';
+  return '<div class="entry"><div class="row"><h4>'+title+tag+'</h4>'+
+    '<b class="'+(isOrder?'red':'green')+'">'+(isOrder?'+':'-')+' '+rs(e.amount)+'</b></div>'+
+    '<p>'+fmtDate(e.date)+(e.note?' &middot; '+esc(e.note):'')+'</p>'+btns+'</div>';
+}
+function renderEntries(){
+  var list=db.entries.slice().sort(function(a,b){return (b.date+b.id).localeCompare(a.date+a.id);});
+  var el=document.getElementById('allEntries');
+  if(!list.length){el.innerHTML='<div class="empty">Abhi koi entry nahi hai.</div>';return;}
+  el.innerHTML=list.map(function(e){return entryHtml(e,true);}).join('');
+}
+function openModal(id){document.getElementById(id).classList.add('on');}
+function closeModal(id){document.getElementById(id).classList.remove('on');}
+function saveCustomer(){
+  var name=document.getElementById('cName').value.trim();
+  var phone=document.getElementById('cPhone').value.trim();
+  if(!name){alert('Grahak ka naam likhein');return;}
+  db.customers.push({id:uid(),name:name,phone:phone});
+  save();
+  document.getElementById('cName').value='';document.getElementById('cPhone').value='';
+  closeModal('mCust');renderHome();
+}
+function openEntry(type){
+  entryType=type;editEntryId=null;
+  document.getElementById('eTitle').textContent=type==='order'?'Order diya (udhaar)':'Paisay mile (received)';
+  document.getElementById('eAmt').value='';
+  document.getElementById('eNote').value='';
+  document.getElementById('eDate').value=new Date().toISOString().slice(0,10);
+  openModal('mEntry');
+}
+function editEntry(id){
+  var e=db.entries.find(function(x){return x.id===id;});if(!e)return;
+  entryType=e.type;editEntryId=id;curId=e.cid;
+  document.getElementById('eTitle').textContent='Entry edit karein';
+  document.getElementById('eAmt').value=e.amount;
+  document.getElementById('eNote').value=e.note||'';
+  document.getElementById('eDate').value=e.date;
+  openModal('mEntry');
+}
+function saveEntry(){
+  var amt=Number(document.getElementById('eAmt').value);
+  if(!amt||amt<=0){alert('Amount likhein');return;}
+  var note=document.getElementById('eNote').value.trim();
+  var date=document.getElementById('eDate').value||new Date().toISOString().slice(0,10);
+  if(editEntryId){
+    var e=db.entries.find(function(x){return x.id===editEntryId;});
+    if(e){e.amount=amt;e.note=note;e.date=date;}
+  }else{
+    db.entries.push({id:uid(),cid:curId,type:entryType,amount:amt,note:note,date:date});
+  }
+  save();closeModal('mEntry');
+  if(curId)openDetail(curId);else renderHome();
+}
+function markReceived(id){
+  var e=db.entries.find(function(x){return x.id===id;});if(!e)return;
+  var c=cust(e.cid);
+  var amt=prompt('Kitne paisay mile? (Order '+rs(e.amount)+' ka tha)',e.amount);
+  if(amt===null)return;
+  amt=Number(amt);
+  if(!amt||amt<=0){alert('Sahi amount likhein');return;}
+  var ne={id:uid(),cid:e.cid,type:'received',amount:amt,note:e.note?('Order ke paisay: '+e.note):'Order ke paisay',date:new Date().toISOString().slice(0,10)};
+  db.entries.push(ne);save();
+  openDetail(e.cid);
+  if(confirm('Received save ho gaya. Grahak ko WhatsApp par received ka message bhejein?'))waMsg(ne.id);
+}
+function delEntry(id){
+  if(!confirm('Ye entry delete kar dein?'))return;
+  db.entries=db.entries.filter(function(e){return e.id!==id;});
+  save();
+  if(document.getElementById('detail').classList.contains('on')&&curId)openDetail(curId);
+  else if(document.getElementById('entries').classList.contains('on'))renderEntries();
+  renderHome();
+}
+function waNumber(phone){
+  var n=String(phone||'').replace(/\D/g,'');
+  if(n.indexOf('0')===0)n='92'+n.slice(1);
+  return n;
+}
+function waMsg(entryId){
+  var e=db.entries.find(function(x){return x.id===entryId;});if(!e)return;
+  var c=cust(e.cid);if(!c)return;
+  var t=totals(c.id);
+  var msg;
+  if(e.type==='order'){
+    msg='Assalam-o-Alaikum '+c.name+', Butt Gass Agency se aap ka order likh liya gaya hai: '+rs(e.amount)+(e.note?' ('+e.note+')':'')+' — '+fmtDate(e.date)+'.\nAap ka total baaki balance: '+rs(t.baaki)+'\nShukriya.';
+  }else{
+    msg='Assalam-o-Alaikum '+c.name+', aap ke '+rs(e.amount)+' mil gaye hain, shukriya. — Butt Gass Agency, '+fmtDate(e.date)+'.\nAb aap ka baaki balance: '+rs(t.baaki);
+  }
+  var num=waNumber(c.phone);
+  var url=num?('https://wa.me/'+num+'?text='+encodeURIComponent(msg))
+             :('https://wa.me/?text='+encodeURIComponent(msg));
+  window.open(url,'_blank');
+}
+function exportBackup(){
+  var blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='butt-gass-khata-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+}
+function importBackup(ev){
+  var f=ev.target.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){
+    try{
+      var d=JSON.parse(r.result);
+      if(!d||!Array.isArray(d.customers)||!Array.isArray(d.entries))throw new Error('bad');
+      if(!confirm('Backup lagane se mojooda hisaab badal jayega. Pakka?'))return;
+      db=d;save();renderHome();show('home');
+      alert('Backup lag gaya, hisaab wapas aa gaya.');
+    }catch(e){alert('Ye backup file sahi nahi hai.');}
+  };
+  r.readAsText(f);
+  ev.target.value='';
+}
+renderHome();
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('khata-sw.js').catch(function(){});
+}
+</script>
+</body>
+</html>
