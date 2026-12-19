@@ -356,12 +356,12 @@ function markReceived(id){
   var ne;
   if(amt>=e.amount){
     e.type='received';e.amount=amt;
-    e.note=e.note?('Order ke paisay: '+e.note):'Order ke paisay';
+    e.note=e.note?('Gas ke paisay: '+e.note):'Gas ke paisay';
     e.date=new Date().toISOString().slice(0,10);
     ne=e;
   }else{
     e.amount=e.amount-amt;
-    ne={id:uid(),cid:e.cid,type:'received',amount:amt,note:e.note?('Order ke paisay: '+e.note):'Order ke paisay',date:new Date().toISOString().slice(0,10)};
+    ne={id:uid(),cid:e.cid,type:'received',amount:amt,note:e.note?('Gas ke paisay: '+e.note):'Gas ke paisay',date:new Date().toISOString().slice(0,10)};
     db.entries.push(ne);
   }
   save();
