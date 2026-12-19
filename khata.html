@@ -206,7 +206,7 @@ function show(id){
 }
 function renderHome(){
   var t=totals(null);
-  document.getElementById('tSale').textContent=rs(t.sale);
+  document.getElementById('tSale').textContent=rs(t.sale+t.paid);
   document.getElementById('tBaaki').textContent=rs(Math.max(0,t.baaki));
   document.getElementById('tPaid').textContent=rs(t.paid);
   var q=(document.getElementById('search').value||'').toLowerCase();
@@ -353,8 +353,18 @@ function markReceived(id){
   if(amt===null)return;
   amt=Number(amt);
   if(!amt||amt<=0){alert('Sahi amount likhein');return;}
-  var ne={id:uid(),cid:e.cid,type:'received',amount:amt,note:e.note?('Order ke paisay: '+e.note):'Order ke paisay',date:new Date().toISOString().slice(0,10)};
-  db.entries.push(ne);save();
+  var ne;
+  if(amt>=e.amount){
+    e.type='received';e.amount=amt;
+    e.note=e.note?('Order ke paisay: '+e.note):'Order ke paisay';
+    e.date=new Date().toISOString().slice(0,10);
+    ne=e;
+  }else{
+    e.amount=e.amount-amt;
+    ne={id:uid(),cid:e.cid,type:'received',amount:amt,note:e.note?('Order ke paisay: '+e.note):'Order ke paisay',date:new Date().toISOString().slice(0,10)};
+    db.entries.push(ne);
+  }
+  save();
   openDetail(e.cid);
   if(confirm('Received save ho gaya. Grahak ko WhatsApp par received ka message bhejein?'))waMsg(ne.id);
 }
