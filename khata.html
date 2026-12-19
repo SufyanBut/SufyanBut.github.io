@@ -207,7 +207,9 @@ function show(id){
 function renderHome(){
   var t=totals(null);
   document.getElementById('tSale').textContent=rs(t.sale+t.paid);
-  document.getElementById('tBaaki').textContent=rs(Math.max(0,t.baaki));
+  var baakiTotal=0;
+  db.customers.forEach(function(c){var cb=totals(c.id).baaki;if(cb>0)baakiTotal+=cb;});
+  document.getElementById('tBaaki').textContent=rs(baakiTotal);
   document.getElementById('tPaid').textContent=rs(t.paid);
   var q=(document.getElementById('search').value||'').toLowerCase();
   var list=db.customers.filter(function(c){return c.name.toLowerCase().indexOf(q)>-1;});
