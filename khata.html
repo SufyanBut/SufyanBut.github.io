@@ -80,13 +80,17 @@ h2.sec{font-size:17px;margin:6px 0 12px}
     <input class="search" id="search" placeholder="Grahak ka naam search karein..." oninput="renderHome()">
     <div id="custList"></div>
   </div>
-  <button class="fab" onclick="openModal('mCust')">+ Naya Grahak</button>
+  <button class="fab" onclick="openNewCustomer()">+ Naya Grahak</button>
 </div>
 
 <div id="detail" class="screen">
   <header>
     <button class="back" onclick="show('home')">&#8592; Wapas</button>
     <h1 id="dName"></h1><p id="dPhone"></p>
+    <div class="btns">
+      <button class="btn ghost" onclick="editCustomer()">Naam / Number Edit</button>
+      <button class="btn danger" onclick="deleteCustomer()">Grahak Delete</button>
+    </div>
   </header>
   <div class="totals">
     <div class="card"><small>Total Order</small><b class="dark" id="dSale">Rs 0</b></div>
@@ -125,7 +129,7 @@ h2.sec{font-size:17px;margin:6px 0 12px}
 </nav>
 
 <div class="modal" id="mCust"><div class="sheet">
-  <h2>Naya Grahak</h2>
+  <h2 id="custTitle">Naya Grahak</h2>
   <button class="toolbtn" style="text-align:center;font-weight:700;color:#0b6e4f" onclick="pickContact()">&#128199; Contact se chunein (naam + number khud aa jayega)</button>
   <label>Naam</label><input id="cName" placeholder="Grahak ka naam">
   <label>WhatsApp number</label><input id="cPhone" type="tel" placeholder="03XX-XXXXXXX">
@@ -165,7 +169,7 @@ h2.sec{font-size:17px;margin:6px 0 12px}
 <script>
 var KEY='buttGassKhataV1';
 var db=load();
-var curId=null, entryType='order', editEntryId=null;
+var curId=null, entryType='order', editEntryId=null, editCustId=null;
 
 function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&d.customers)return d;}catch(e){}return{customers:[],entries:[]};}
 function save(){localStorage.setItem(KEY,JSON.stringify(db));}
@@ -268,10 +272,42 @@ async function pickContact(){
     if(c.tel&&c.tel.length)document.getElementById('cPhone').value=c.tel[0].replace(/[\s-]/g,'');
   }catch(e){}
 }
+function openNewCustomer(){
+  editCustId=null;
+  document.getElementById('custTitle').textContent='Naya Grahak';
+  document.getElementById('cName').value='';document.getElementById('cPhone').value='';
+  openModal('mCust');
+}
+function editCustomer(){
+  var c=cust(curId);if(!c)return;
+  editCustId=c.id;
+  document.getElementById('custTitle').textContent='Grahak Edit karein';
+  document.getElementById('cName').value=c.name||'';
+  document.getElementById('cPhone').value=c.phone||'';
+  openModal('mCust');
+}
+function deleteCustomer(){
+  var c=cust(curId);if(!c)return;
+  var t=totals(c.id);
+  var warn=t.baaki!==0?('\n\nKhayal rakhein: is grahak ka baaki '+rs(Math.abs(t.baaki))+' hai. Delete karne se us ki saari entries bhi delete ho jayengi aur wapas nahi aayengi.'):'\n\nUs ki saari entries bhi delete ho jayengi.';
+  if(!confirm(c.name+' ko delete kar dein?'+warn))return;
+  db.entries=db.entries.filter(function(e){return e.cid!==c.id;});
+  db.customers=db.customers.filter(function(x){return x.id!==c.id;});
+  save();curId=null;show('home');
+}
 function saveCustomer(){
   var name=document.getElementById('cName').value.trim();
   var phone=document.getElementById('cPhone').value.trim();
   if(!name){alert('Grahak ka naam likhein');return;}
+  if(editCustId){
+    var c=cust(editCustId);
+    if(c){c.name=name;c.phone=phone;}
+    save();
+    document.getElementById('cName').value='';document.getElementById('cPhone').value='';
+    editCustId=null;closeModal('mCust');
+    if(curId)openDetail(curId);else renderHome();
+    return;
+  }
   db.customers.push({id:uid(),name:name,phone:phone});
   save();
   document.getElementById('cName').value='';document.getElementById('cPhone').value='';
