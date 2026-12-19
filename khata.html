@@ -173,19 +173,20 @@ var KEY='buttGassKhataV1';
 var db=load();
 var curId=null, entryType='order', editEntryId=null, editCustId=null;
 
-function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&d.customers)return d;}catch(e){}return{customers:[],entries:[]};}
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&d.customers){d.entries.forEach(function(e){if(e.type==='received'&&e.note&&e.note.indexOf('Gas ke paisay')===0)e.fromOrder=true;});return d;}}catch(e){}return{customers:[],entries:[]};}
 function save(){localStorage.setItem(KEY,JSON.stringify(db));}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
 function rs(n){return 'Rs '+Number(n||0).toLocaleString('en-PK');}
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function cust(id){return db.customers.find(function(c){return c.id===id;});}
 function totals(cid){
-  var sale=0,paid=0;
+  var sale=0,paid=0,directPaid=0;
   db.entries.forEach(function(e){
     if(cid&&e.cid!==cid)return;
-    if(e.type==='order')sale+=e.amount;else paid+=e.amount;
+    if(e.type==='order')sale+=e.amount;
+    else{paid+=e.amount;if(!e.fromOrder)directPaid+=e.amount;}
   });
-  return{sale:sale,paid:paid,baaki:sale-paid};
+  return{sale:sale,paid:paid,baaki:sale-directPaid};
 }
 function fmtDate(d){
   if(!d)return'';
@@ -357,13 +358,13 @@ function markReceived(id){
   if(!amt||amt<=0){alert('Sahi amount likhein');return;}
   var ne;
   if(amt>=e.amount){
-    e.type='received';e.amount=amt;
+    e.type='received';e.fromOrder=true;e.amount=amt;
     e.note=e.note?('Gas ke paisay: '+e.note):'Gas ke paisay';
     e.date=new Date().toISOString().slice(0,10);
     ne=e;
   }else{
     e.amount=e.amount-amt;
-    ne={id:uid(),cid:e.cid,type:'received',amount:amt,note:e.note?('Gas ke paisay: '+e.note):'Gas ke paisay',date:new Date().toISOString().slice(0,10)};
+    ne={id:uid(),cid:e.cid,type:'received',fromOrder:true,amount:amt,note:e.note?('Gas ke paisay: '+e.note):'Gas ke paisay',date:new Date().toISOString().slice(0,10)};
     db.entries.push(ne);
   }
   save();
