@@ -128,7 +128,7 @@ h2.sec{font-size:17px;margin:6px 0 12px}
   <header><h1>Mere Notes</h1><p>Personal date, gas ka rate, jo marzi likhein — server par mehfooz</p></header>
   <div class="wrap" style="padding-top:14px">
     <input id="noteTitle" placeholder="Title" style="width:100%;padding:12px;border:1px solid #c9d4cd;border-radius:10px;font-size:18px;font-weight:700;box-sizing:border-box;margin-bottom:8px">
-    <textarea id="noteText" rows="4" placeholder="Note something down..." style="width:100%;padding:12px;border:1px solid #c9d4cd;border-radius:10px;font-size:16px;box-sizing:border-box"></textarea>
+    <textarea id="noteText" rows="4" placeholder="Har naam alag line mein likhein&#10;maslan:&#10;Ali&#10;Naveed&#10;Tasawar" style="width:100%;padding:12px;border:1px solid #c9d4cd;border-radius:10px;font-size:16px;box-sizing:border-box"></textarea>
     <button class="toolbtn" style="text-align:center;font-weight:700;color:#0b6e4f" onclick="addNote()">&#10003; Note Save Karein</button>
     <div id="noteList" style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px"></div>
   </div>
@@ -232,11 +232,27 @@ function renderNotes(){
   var el=document.getElementById('noteList');
   if(!db.notes.length){el.innerHTML='<div class="empty" style="grid-column:1/-1">Abhi koi note nahi hai.</div>';return;}
   el.innerHTML=db.notes.slice().reverse().map(function(n){
-    return '<div onclick="editNote(\''+n.id+'\')" style="background:#fff;border:1px solid #dde4df;border-radius:14px;padding:14px;cursor:pointer;min-height:110px">'+
-    '<h3 style="margin:0 0 6px;font-size:17px">'+esc(n.title||'Note')+'</h3>'+
-    '<p style="margin:0;color:#5b6b62;font-size:14px;white-space:pre-wrap">'+esc(n.text||'')+'</p>'+
-    '<p style="margin:10px 0 0"><span style="background:#eef2f0;border-radius:8px;padding:3px 8px;font-size:12px;color:#5b6b62">'+fmtDate(n.date)+' · '+daysAgo(n.date)+'</span></p></div>';
+    var lines=(n.text||'').split('\n').filter(function(x){return x.trim();});
+    var checks=n.checks||[];
+    var list=lines.map(function(line,i){
+      var done=checks[i];
+      return '<div style="display:flex;align-items:center;gap:8px;margin:6px 0">'+
+      '<span onclick="toggleCheck(\''+n.id+'\','+i+')" style="width:24px;height:24px;flex:none;border:2px solid '+(done?'#0b6e4f':'#9db3a8')+';border-radius:50%;background:'+(done?'#0b6e4f':'#fff')+';color:#fff;text-align:center;line-height:22px;font-size:15px;cursor:pointer">'+(done?'&#10003;':'')+'</span>'+
+      '<span style="font-size:15px;'+(done?'color:#8aa396;text-decoration:line-through':'')+'">'+esc(line)+'</span></div>';
+    }).join('');
+    return '<div style="background:#fff;border:1px solid #dde4df;border-radius:14px;padding:14px;min-height:110px">'+
+    '<h3 style="margin:0 0 6px;font-size:17px">'+esc(n.title||'Note')+'</h3>'+list+
+    '<p style="margin:10px 0 0"><span style="background:#eef2f0;border-radius:8px;padding:3px 8px;font-size:12px;color:#5b6b62">'+fmtDate(n.date)+' · '+daysAgo(n.date)+'</span></p>'+
+    '<div style="display:flex;gap:8px;margin-top:10px">'+
+    '<button onclick="editNote(\''+n.id+'\')" style="flex:1;border:1px solid #0b6e4f;background:#fff;color:#0b6e4f;border-radius:9px;padding:8px;font-weight:700;cursor:pointer">&#9998; Edit</button>'+
+    '<button onclick="delNote(\''+n.id+'\')" style="flex:1;border:1px solid #c62828;background:#fff;color:#c62828;border-radius:9px;padding:8px;font-weight:700;cursor:pointer">&#128465; Delete</button></div></div>';
   }).join('');
+}
+function toggleCheck(id,i){
+  (db.notes||[]).forEach(function(n){
+    if(n.id===id){if(!n.checks)n.checks=[];n.checks[i]=!n.checks[i];}
+  });
+  save();renderNotes();
 }
 function addNote(){
   var title=document.getElementById('noteTitle').value.trim();
@@ -247,7 +263,7 @@ function addNote(){
     db.notes.forEach(function(n){if(n.id===editNoteId){n.title=title;n.text=t;n.date=new Date().toISOString().slice(0,10);}});
     editNoteId=null;
   }else{
-    db.notes.push({id:uid(),title:title,text:t,date:new Date().toISOString().slice(0,10)});
+    db.notes.push({id:uid(),title:title,text:t,checks:[],date:new Date().toISOString().slice(0,10)});
   }
   document.getElementById('noteTitle').value='';
   document.getElementById('noteText').value='';
@@ -260,13 +276,12 @@ function editNote(id){
   document.getElementById('noteTitle').value=n.title||'';
   document.getElementById('noteText').value=n.text||'';
   window.scrollTo(0,0);
-  if(confirm('Note upar khul gaya hai, badal kar Save dabayein.\n\nDelete karna hai to OK dabayein, warna Cancel.')){
-    db.notes=db.notes.filter(function(x){return x.id!==id;});
-    editNoteId=null;
-    document.getElementById('noteTitle').value='';
-    document.getElementById('noteText').value='';
-    save();renderNotes();
-  }
+}
+function delNote(id){
+  if(!confirm('Ye note delete kar dein?'))return;
+  db.notes=(db.notes||[]).filter(function(n){return n.id!==id;});
+  if(editNoteId===id){editNoteId=null;document.getElementById('noteTitle').value='';document.getElementById('noteText').value='';}
+  save();renderNotes();
 }
 function show(id){
   ['home','detail','entries','notes','tools'].forEach(function(s){
