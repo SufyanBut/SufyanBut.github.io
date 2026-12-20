@@ -1,4 +1,4 @@
-var CACHE = 'butt-gass-khata-v30';
+var CACHE = 'butt-gass-khata-v31';
 var FILES = ['khata.html', 'khata-manifest.json', 'khata-icon-192.png', 'khata-icon-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
@@ -13,6 +13,7 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(e.request.url);
   // Supabase / API calls: network only, never cache hisaab data here.
   if (url.origin !== self.location.origin) return;
+  if (!/khata/.test(url.pathname)) return;
   e.respondWith(
     caches.match(e.request, { ignoreSearch: true }).then(function (hit) {
       var network = fetch(e.request).then(function (res) {
