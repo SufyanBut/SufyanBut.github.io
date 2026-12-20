@@ -112,14 +112,14 @@ h2.sec{font-size:17px;margin:6px 0 12px}
 </div>
 
 <div id="tools" class="screen">
-  <header><h1>Backup / Settings</h1><p>Data isi phone mein save hota hai, offline bhi chalta hai</p></header>
+  <header><h1>Backup / Settings</h1><p>Data server par mehfooz hai, Gmail login se wapas aa jata hai</p></header>
   <div class="wrap" style="padding-top:14px">
     <button class="toolbtn" onclick="exportBackup()">&#11015; Backup file save karein</button>
     <button class="toolbtn" onclick="document.getElementById('impFile').click()">&#11014; Backup wapas lagayein (Restore)</button>
     <input type="file" id="impFile" accept=".json,application/json" style="display:none" onchange="importBackup(event)">
     <p style="font-size:14px;color:#5b6b62;line-height:1.7;margin-top:8px">
       <b>Offline:</b> pehli dafa internet se kholne ke baad ye page baghair internet ke bhi khulega. Browser ke menu se <b>"Add to Home screen"</b> kar lein, app ki tarah icon ban jayega.<br><br>
-      <b>Khayal rakhein:</b> hisaab isi phone mein save hai. Haftay mein ek dafa backup file save karke apne WhatsApp par khud ko bhej dein, taake phone badle to hisaab wapas aa jaye.
+      <b>Data mehfooz hai:</b> hisaab server par save hai. Chrome history/site data delete ho, app delete ho ya phone badal jaye — bas apni Gmail aur password se login karein, saara hisaab wapas aa jayega. Backup file phir bhi kabhi kabhi save kar lena achi aadat hai.
     </p>
   </div>
 </div>
@@ -215,6 +215,7 @@ function fmtDate(d){
   var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   return Number(p[2])+' '+m[Number(p[1])-1]+' '+p[0];
 }
+function daysAgo(d){if(!d)return'';var t=new Date();t.setHours(0,0,0,0);var p=d.split('-');var dt=new Date(Number(p[0]),Number(p[1])-1,Number(p[2]));var n=Math.round((t-dt)/86400000);if(n<=0)return'Today';if(n===1)return'1 day ago';return n+' days ago';}
 function show(id){
   ['home','detail','entries','tools'].forEach(function(s){
     document.getElementById(s).classList.toggle('on',s===id);
