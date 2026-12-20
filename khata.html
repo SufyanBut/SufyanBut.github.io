@@ -72,7 +72,7 @@ h2.sec{font-size:17px;margin:6px 0 12px}
 <body>
 
 <div id="home" class="screen on">
-  <header><button class="calcbtn" onclick="openCalc()">&#129518; Calculator</button><h1>Sufyan Gass Agency</h1><p>Mera Khata — udhaar aur received ka hisaab</p></header>
+  <header><button class="calcbtn" onclick="openCalc()">&#129518; Calculator</button><button class="calcbtn" style="margin-right:8px" onclick="show('notes')">&#128221; Notes</button><h1>Sufyan Gass Agency</h1><p>Mera Khata — udhaar aur received ka hisaab</p></header>
   <div class="totals">
     <div class="card"><small>Total Sale</small><b class="dark" id="tSale">Rs 0</b></div>
     <div class="card"><small>Baaki Lena</small><b class="red" id="tBaaki">Rs 0</b></div>
@@ -125,18 +125,18 @@ h2.sec{font-size:17px;margin:6px 0 12px}
 </div>
 
 <div id="notes" class="screen">
-  <header><h1>Mere Notes</h1><p>Personal date, gas ka rate, jo marzi likhein</p></header>
+  <header><h1>Mere Notes</h1><p>Personal date, gas ka rate, jo marzi likhein — server par mehfooz</p></header>
   <div class="wrap" style="padding-top:14px">
-    <textarea id="noteText" rows="3" placeholder="Note likhein... maslan: Aaj gas ka rate Rs ___ hai" style="width:100%;padding:12px;border:1px solid #c9d4cd;border-radius:10px;font-size:16px;box-sizing:border-box"></textarea>
-    <button class="toolbtn" style="text-align:center;font-weight:700;color:#0b6e4f" onclick="addNote()">+ Note Save Karein</button>
-    <div id="noteList" style="margin-top:10px"></div>
+    <input id="noteTitle" placeholder="Title" style="width:100%;padding:12px;border:1px solid #c9d4cd;border-radius:10px;font-size:18px;font-weight:700;box-sizing:border-box;margin-bottom:8px">
+    <textarea id="noteText" rows="4" placeholder="Note something down..." style="width:100%;padding:12px;border:1px solid #c9d4cd;border-radius:10px;font-size:16px;box-sizing:border-box"></textarea>
+    <button class="toolbtn" style="text-align:center;font-weight:700;color:#0b6e4f" onclick="addNote()">&#10003; Note Save Karein</button>
+    <div id="noteList" style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px"></div>
   </div>
 </div>
 
 <nav>
   <button id="nav-home" class="on" onclick="show('home')">Grahak</button>
   <button id="nav-entries" onclick="show('entries')">Entries</button>
-  <button id="nav-notes" onclick="show('notes')">Notes</button>
   <button id="nav-tools" onclick="show('tools')">Backup</button>
 </nav>
 
@@ -226,33 +226,53 @@ function fmtDate(d){
   return Number(p[2])+' '+m[Number(p[1])-1]+' '+p[0];
 }
 function daysAgo(d){if(!d)return'';var t=new Date();t.setHours(0,0,0,0);var p=d.split('-');var dt=new Date(Number(p[0]),Number(p[1])-1,Number(p[2]));var n=Math.round((t-dt)/86400000);if(n<=0)return'Today';if(n===1)return'1 day ago';return n+' days ago';}
+var editNoteId=null;
 function renderNotes(){
   if(!db.notes)db.notes=[];
   var el=document.getElementById('noteList');
-  if(!db.notes.length){el.innerHTML='<div class="empty">Abhi koi note nahi hai.</div>';return;}
+  if(!db.notes.length){el.innerHTML='<div class="empty" style="grid-column:1/-1">Abhi koi note nahi hai.</div>';return;}
   el.innerHTML=db.notes.slice().reverse().map(function(n){
-    return '<div class="cust"><div><h3 style="white-space:pre-wrap">'+esc(n.text)+'</h3><p>'+fmtDate(n.date)+' · '+daysAgo(n.date)+'</p></div>'+
-    '<button onclick="delNote(\''+n.id+'\')" style="background:none;border:none;color:#c62828;font-size:18px;cursor:pointer">&#128465;</button></div>';
+    return '<div onclick="editNote(\''+n.id+'\')" style="background:#fff;border:1px solid #dde4df;border-radius:14px;padding:14px;cursor:pointer;min-height:110px">'+
+    '<h3 style="margin:0 0 6px;font-size:17px">'+esc(n.title||'Note')+'</h3>'+
+    '<p style="margin:0;color:#5b6b62;font-size:14px;white-space:pre-wrap">'+esc(n.text||'')+'</p>'+
+    '<p style="margin:10px 0 0"><span style="background:#eef2f0;border-radius:8px;padding:3px 8px;font-size:12px;color:#5b6b62">'+fmtDate(n.date)+' · '+daysAgo(n.date)+'</span></p></div>';
   }).join('');
 }
 function addNote(){
+  var title=document.getElementById('noteTitle').value.trim();
   var t=document.getElementById('noteText').value.trim();
-  if(!t){alert('Pehle note likhein.');return;}
+  if(!title&&!t){alert('Pehle note likhein.');return;}
   if(!db.notes)db.notes=[];
-  db.notes.push({id:uid(),text:t,date:new Date().toISOString().slice(0,10)});
+  if(editNoteId){
+    db.notes.forEach(function(n){if(n.id===editNoteId){n.title=title;n.text=t;n.date=new Date().toISOString().slice(0,10);}});
+    editNoteId=null;
+  }else{
+    db.notes.push({id:uid(),title:title,text:t,date:new Date().toISOString().slice(0,10)});
+  }
+  document.getElementById('noteTitle').value='';
   document.getElementById('noteText').value='';
   save();renderNotes();
 }
-function delNote(id){
-  if(!confirm('Ye note delete kar dein?'))return;
-  db.notes=(db.notes||[]).filter(function(n){return n.id!==id;});
-  save();renderNotes();
+function editNote(id){
+  var n=(db.notes||[]).filter(function(x){return x.id===id;})[0];
+  if(!n)return;
+  editNoteId=id;
+  document.getElementById('noteTitle').value=n.title||'';
+  document.getElementById('noteText').value=n.text||'';
+  window.scrollTo(0,0);
+  if(confirm('Note upar khul gaya hai, badal kar Save dabayein.\n\nDelete karna hai to OK dabayein, warna Cancel.')){
+    db.notes=db.notes.filter(function(x){return x.id!==id;});
+    editNoteId=null;
+    document.getElementById('noteTitle').value='';
+    document.getElementById('noteText').value='';
+    save();renderNotes();
+  }
 }
 function show(id){
   ['home','detail','entries','notes','tools'].forEach(function(s){
     document.getElementById(s).classList.toggle('on',s===id);
   });
-  ['home','entries','notes','tools'].forEach(function(s){
+  ['home','entries','tools'].forEach(function(s){
     document.getElementById('nav-'+s).classList.toggle('on',s===id||(id==='detail'&&s==='home'));
   });
   window.scrollTo(0,0);
