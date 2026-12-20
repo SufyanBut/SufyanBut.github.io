@@ -250,7 +250,7 @@ function renderNotes(){
   el.innerHTML=db.notes.slice().reverse().map(function(n){
     var lines=(n.text||'').split('\n').filter(function(x){return x.trim();});
     var checks=n.checks||[];
-    var list=(n.type==='check'||(n.checks&&n.checks.some(function(x){return x;})))?lines.map(function(line,i){
+    var previewLines=lines.slice(0,4);var list=(n.type==='check'||(n.checks&&n.checks.some(function(x){return x;})))?previewLines.map(function(line,i){
       var done=checks[i];
       return '<div style="display:flex;align-items:center;gap:8px;margin:6px 0">'+
       '<span onclick="event.stopPropagation();toggleCheck(\''+n.id+'\','+i+')" style="width:24px;height:24px;flex:none;border:2px solid '+(done?'#0b6e4f':'#9db3a8')+';border-radius:50%;background:'+(done?'#0b6e4f':'#fff')+';color:#fff;text-align:center;line-height:22px;font-size:15px;cursor:pointer">'+(done?'&#10003;':'')+'</span>'+
@@ -258,7 +258,7 @@ function renderNotes(){
     }).join(''):'<p style="margin:0;color:#5b6b62;font-size:15px;white-space:pre-wrap">'+esc(n.text||'')+'</p>';
     return '<div onclick="openNote(\''+n.id+'\')" style="background:#fff;border:1px solid #dde4df;border-radius:14px;padding:14px;min-height:110px;cursor:pointer">'+
     '<h3 style="margin:0 0 6px;font-size:17px">'+esc(n.title||'Note')+'</h3>'+list+
-    '<p style="margin:10px 0 0"><span style="background:#eef2f0;border-radius:8px;padding:3px 8px;font-size:12px;color:#5b6b62">'+fmtDate(n.date)+' · '+daysAgo(n.date)+'</span></p>'+
+    (lines.length>4?'<p style="color:#8aa396;margin:4px 0 0">… aur '+(lines.length-4)+'</p>':'')+'<p style="margin:10px 0 0"><span style="background:#eef2f0;border-radius:8px;padding:3px 8px;font-size:12px;color:#5b6b62">'+fmtDate(n.date)+' · '+daysAgo(n.date)+'</span></p>'+
     '<div style="display:flex;gap:8px;margin-top:10px">'+
     '<button onclick="event.stopPropagation();editNote(\''+n.id+'\')" style="flex:1;border:1px solid #0b6e4f;background:#fff;color:#0b6e4f;border-radius:9px;padding:8px;font-weight:700;cursor:pointer">&#9998; Edit</button>'+
     '<button onclick="event.stopPropagation();delNote(\''+n.id+'\')" style="flex:1;border:1px solid #c62828;background:#fff;color:#c62828;border-radius:9px;padding:8px;font-weight:700;cursor:pointer">&#128465; Delete</button></div></div>';
