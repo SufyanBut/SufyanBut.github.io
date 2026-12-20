@@ -1,4 +1,4 @@
-var CACHE = 'butt-gass-khata-v29';
+var CACHE = 'butt-gass-khata-v30';
 var FILES = ['khata.html', 'khata-manifest.json', 'khata-icon-192.png', 'khata-icon-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
@@ -10,15 +10,21 @@ self.addEventListener('activate', function (e) {
 });
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET') return;
+  var url = new URL(e.request.url);
+  // Supabase / API calls: network only, never cache hisaab data here.
+  if (url.origin !== self.location.origin) return;
   e.respondWith(
-    fetch(e.request).then(function (res) {
-      var copy = res.clone();
-      caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
-      return res;
-    }).catch(function () {
-      return caches.match(e.request).then(function (hit) {
-        return hit || caches.match('khata.html');
-      });
+    caches.match(e.request, { ignoreSearch: true }).then(function (hit) {
+      var network = fetch(e.request).then(function (res) {
+        var copy = res.clone();
+        caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
+        return res;
+      }).catch(function () { return hit || caches.match('khata.html'); });
+      // ?v= wala fresh link hamesha network se nayi copy laye.
+      if (url.searchParams.has('v')) return network;
+      // Warna cache first: khata foran khule, slow net ka wait na karna pare.
+      // Nayi copy background mein aa kar agli dafa ke liye save ho jati hai.
+      return hit || network;
     })
   );
 });
