@@ -128,11 +128,26 @@ h2.sec{font-size:17px;margin:6px 0 12px}
   <header><h1>Mere Notes</h1><p>Personal date, gas ka rate, jo marzi likhein — server par mehfooz</p></header>
   <div class="wrap" style="padding-top:14px">
     <input id="noteTitle" placeholder="Title" style="width:100%;padding:12px;border:1px solid #c9d4cd;border-radius:10px;font-size:18px;font-weight:700;box-sizing:border-box;margin-bottom:8px">
+    <div style="display:flex;gap:8px;margin-bottom:8px">
+      <button id="typeSimple" onclick="setNoteType('simple')" style="flex:1;padding:10px;border-radius:10px;border:2px solid #0b6e4f;background:#0b6e4f;color:#fff;font-weight:700;cursor:pointer">Simple Note</button>
+      <button id="typeCheck" onclick="setNoteType('check')" style="flex:1;padding:10px;border-radius:10px;border:2px solid #0b6e4f;background:#fff;color:#0b6e4f;font-weight:700;cursor:pointer">Dabba Wala (Hazri)</button>
+    </div>
     <textarea id="noteText" rows="4" placeholder="Har naam alag line mein likhein&#10;maslan:&#10;Ali&#10;Naveed&#10;Tasawar" style="width:100%;padding:12px;border:1px solid #c9d4cd;border-radius:10px;font-size:16px;box-sizing:border-box"></textarea>
     <button class="toolbtn" style="text-align:center;font-weight:700;color:#0b6e4f" onclick="addNote()">&#10003; Note Save Karein</button>
     <div id="noteList" style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px"></div>
   </div>
 </div>
+
+<div class="modal" id="mNote"><div class="sheet" style="max-height:88vh;overflow:auto">
+  <h2 id="vnTitle">Note</h2>
+  <p id="vnDate" style="color:#5b6b62;font-size:13px"></p>
+  <div id="vnBody" style="margin:12px 0"></div>
+  <div style="display:flex;gap:8px">
+    <button class="toolbtn" style="flex:1;text-align:center;font-weight:700;color:#0b6e4f" onclick="editFromView()">&#9998; Edit</button>
+    <button class="toolbtn" style="flex:1;text-align:center;font-weight:700;color:#c62828" onclick="delFromView()">&#128465; Delete</button>
+    <button class="toolbtn" style="flex:1;text-align:center;font-weight:700" onclick="closeModal('mNote')">Band Karein</button>
+  </div>
+</div></div>
 
 <nav>
   <button id="nav-home" class="on" onclick="show('home')">Grahak</button>
@@ -226,7 +241,8 @@ function fmtDate(d){
   return Number(p[2])+' '+m[Number(p[1])-1]+' '+p[0];
 }
 function daysAgo(d){if(!d)return'';var t=new Date();t.setHours(0,0,0,0);var p=d.split('-');var dt=new Date(Number(p[0]),Number(p[1])-1,Number(p[2]));var n=Math.round((t-dt)/86400000);if(n<=0)return'Today';if(n===1)return'1 day ago';return n+' days ago';}
-var editNoteId=null;
+var editNoteId=null;var noteType='simple';
+function setNoteType(t){noteType=t;var s=document.getElementById('typeSimple'),c=document.getElementById('typeCheck');s.style.background=t==='simple'?'#0b6e4f':'#fff';s.style.color=t==='simple'?'#fff':'#0b6e4f';c.style.background=t==='check'?'#0b6e4f':'#fff';c.style.color=t==='check'?'#fff':'#0b6e4f';}
 function renderNotes(){
   if(!db.notes)db.notes=[];
   var el=document.getElementById('noteList');
@@ -234,18 +250,18 @@ function renderNotes(){
   el.innerHTML=db.notes.slice().reverse().map(function(n){
     var lines=(n.text||'').split('\n').filter(function(x){return x.trim();});
     var checks=n.checks||[];
-    var list=lines.map(function(line,i){
+    var list=(n.type==='check'||(n.checks&&n.checks.some(function(x){return x;})))?lines.map(function(line,i){
       var done=checks[i];
       return '<div style="display:flex;align-items:center;gap:8px;margin:6px 0">'+
-      '<span onclick="toggleCheck(\''+n.id+'\','+i+')" style="width:24px;height:24px;flex:none;border:2px solid '+(done?'#0b6e4f':'#9db3a8')+';border-radius:50%;background:'+(done?'#0b6e4f':'#fff')+';color:#fff;text-align:center;line-height:22px;font-size:15px;cursor:pointer">'+(done?'&#10003;':'')+'</span>'+
+      '<span onclick="event.stopPropagation();toggleCheck(\''+n.id+'\','+i+')" style="width:24px;height:24px;flex:none;border:2px solid '+(done?'#0b6e4f':'#9db3a8')+';border-radius:50%;background:'+(done?'#0b6e4f':'#fff')+';color:#fff;text-align:center;line-height:22px;font-size:15px;cursor:pointer">'+(done?'&#10003;':'')+'</span>'+
       '<span style="font-size:15px;'+(done?'color:#8aa396;text-decoration:line-through':'')+'">'+esc(line)+'</span></div>';
-    }).join('');
-    return '<div style="background:#fff;border:1px solid #dde4df;border-radius:14px;padding:14px;min-height:110px">'+
+    }).join(''):'<p style="margin:0;color:#5b6b62;font-size:15px;white-space:pre-wrap">'+esc(n.text||'')+'</p>';
+    return '<div onclick="openNote(\''+n.id+'\')" style="background:#fff;border:1px solid #dde4df;border-radius:14px;padding:14px;min-height:110px;cursor:pointer">'+
     '<h3 style="margin:0 0 6px;font-size:17px">'+esc(n.title||'Note')+'</h3>'+list+
     '<p style="margin:10px 0 0"><span style="background:#eef2f0;border-radius:8px;padding:3px 8px;font-size:12px;color:#5b6b62">'+fmtDate(n.date)+' · '+daysAgo(n.date)+'</span></p>'+
     '<div style="display:flex;gap:8px;margin-top:10px">'+
-    '<button onclick="editNote(\''+n.id+'\')" style="flex:1;border:1px solid #0b6e4f;background:#fff;color:#0b6e4f;border-radius:9px;padding:8px;font-weight:700;cursor:pointer">&#9998; Edit</button>'+
-    '<button onclick="delNote(\''+n.id+'\')" style="flex:1;border:1px solid #c62828;background:#fff;color:#c62828;border-radius:9px;padding:8px;font-weight:700;cursor:pointer">&#128465; Delete</button></div></div>';
+    '<button onclick="event.stopPropagation();editNote(\''+n.id+'\')" style="flex:1;border:1px solid #0b6e4f;background:#fff;color:#0b6e4f;border-radius:9px;padding:8px;font-weight:700;cursor:pointer">&#9998; Edit</button>'+
+    '<button onclick="event.stopPropagation();delNote(\''+n.id+'\')" style="flex:1;border:1px solid #c62828;background:#fff;color:#c62828;border-radius:9px;padding:8px;font-weight:700;cursor:pointer">&#128465; Delete</button></div></div>';
   }).join('');
 }
 function toggleCheck(id,i){
@@ -260,10 +276,10 @@ function addNote(){
   if(!title&&!t){alert('Pehle note likhein.');return;}
   if(!db.notes)db.notes=[];
   if(editNoteId){
-    db.notes.forEach(function(n){if(n.id===editNoteId){n.title=title;n.text=t;n.date=new Date().toISOString().slice(0,10);}});
+    db.notes.forEach(function(n){if(n.id===editNoteId){n.title=title;n.text=t;n.type=noteType;n.date=new Date().toISOString().slice(0,10);}});
     editNoteId=null;
   }else{
-    db.notes.push({id:uid(),title:title,text:t,checks:[],date:new Date().toISOString().slice(0,10)});
+    db.notes.push({id:uid(),title:title,text:t,type:noteType,checks:[],date:new Date().toISOString().slice(0,10)});
   }
   document.getElementById('noteTitle').value='';
   document.getElementById('noteText').value='';
@@ -275,6 +291,7 @@ function editNote(id){
   editNoteId=id;
   document.getElementById('noteTitle').value=n.title||'';
   document.getElementById('noteText').value=n.text||'';
+  setNoteType(n.type==='check'?'check':'simple');
   window.scrollTo(0,0);
 }
 function delNote(id){
@@ -283,6 +300,29 @@ function delNote(id){
   if(editNoteId===id){editNoteId=null;document.getElementById('noteTitle').value='';document.getElementById('noteText').value='';}
   save();renderNotes();
 }
+var viewNoteId=null;
+function openNote(id){
+  var n=(db.notes||[]).filter(function(x){return x.id===id;})[0];
+  if(!n)return;
+  viewNoteId=id;
+  document.getElementById('vnTitle').textContent=n.title||'Note';
+  document.getElementById('vnDate').textContent=fmtDate(n.date)+' · '+daysAgo(n.date);
+  var isCheck=n.type==='check'||(n.checks&&n.checks.some(function(x){return x;}));
+  if(isCheck){
+    var lines=(n.text||'').split('\n').filter(function(x){return x.trim();});
+    document.getElementById('vnBody').innerHTML=lines.map(function(line,i){
+      var done=n.checks&&n.checks[i];
+      return '<div style="display:flex;align-items:center;gap:10px;margin:10px 0">'+
+      '<span onclick="toggleCheck(\''+n.id+'\','+i+');openNote(\''+n.id+'\')" style="width:28px;height:28px;flex:none;border:2px solid '+(done?'#0b6e4f':'#9db3a8')+';border-radius:50%;background:'+(done?'#0b6e4f':'#fff')+';color:#fff;text-align:center;line-height:26px;font-size:17px;cursor:pointer">'+(done?'&#10003;':'')+'</span>'+
+      '<span style="font-size:17px;'+(done?'color:#8aa396;text-decoration:line-through':'')+'">'+esc(line)+'</span></div>';
+    }).join('');
+  }else{
+    document.getElementById('vnBody').innerHTML='<p style="white-space:pre-wrap;font-size:17px;line-height:1.6">'+esc(n.text||'')+'</p>';
+  }
+  document.getElementById('mNote').classList.add('on');
+}
+function editFromView(){closeModal('mNote');if(viewNoteId)editNote(viewNoteId);}
+function delFromView(){closeModal('mNote');if(viewNoteId)delNote(viewNoteId);}
 function show(id){
   ['home','detail','entries','notes','tools'].forEach(function(s){
     document.getElementById(s).classList.toggle('on',s===id);
