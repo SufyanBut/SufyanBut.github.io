@@ -243,8 +243,11 @@ function renderHome(){
   el.innerHTML=list.map(function(c){
     var ct=totals(c.id);
     var col=ct.baaki>0?'red':(ct.baaki<0?'green':'dark');
-    var lbl=ct.baaki>0?'baaki lena hai':(ct.baaki<0?'zyada diye hue':'hisaab barabar');
-    return '<div class="cust" onclick="openDetail(\''+c.id+'\')"><div><h3>'+esc(c.name)+'</h3><p>'+esc(c.phone||'')+'</p></div>'+
+    var lastRec=null,lastOrd=null;
+    db.entries.forEach(function(e){if(e.cid!==c.id)return;if(e.type==='received'&&(!lastRec||e.date>=lastRec.date))lastRec=e;if(e.type==='order'&&(!lastOrd||e.date>=lastOrd.date))lastOrd=e;});
+    var lbl=ct.baaki>0?('baaki lena hai'+(lastOrd?' · '+fmtDate(lastOrd.date):'')):(lastRec?'Payment received · '+fmtDate(lastRec.date):'hisaab barabar');
+    var lastAny=lastOrd&&lastRec?(lastOrd.date>=lastRec.date?lastOrd:lastRec):(lastOrd||lastRec);
+    return '<div class="cust" onclick="openDetail(\''+c.id+'\')"><div><h3>'+esc(c.name)+'</h3><p>'+(lastAny?fmtDate(lastAny.date):'')+'</p></div>'+
       '<div class="bal"><b class="'+col+'">'+rs(Math.abs(ct.baaki))+'</b><small>'+lbl+'</small></div></div>';
   }).join('');
 }
