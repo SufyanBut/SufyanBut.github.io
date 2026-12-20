@@ -168,13 +168,34 @@ h2.sec{font-size:17px;margin:6px 0 12px}
   <button class="cancel" onclick="closeModal('mCalc')">Band karein</button>
 </div></div>
 
+<div id="loginBox" style="position:fixed;inset:0;background:#0b6e4f;z-index:99;display:none;align-items:center;justify-content:center;padding:20px">
+<div style="background:#fff;border-radius:18px;padding:24px;width:100%;max-width:380px;text-align:center">
+<h2 style="margin:0 0 6px;color:#0b6e4f">Sufyan Gass Agency</h2>
+<p style="margin:0 0 18px;color:#555">Ek baar login karein, phir khud khulega</p>
+<input id="loginEmail" type="email" value="Sufyanbutt179@gmail.com" style="width:100%;box-sizing:border-box;padding:14px;border:1px solid #ccc;border-radius:12px;margin-bottom:10px;font-size:16px">
+<input id="loginPass" type="password" placeholder="Password likhein" style="width:100%;box-sizing:border-box;padding:14px;border:1px solid #ccc;border-radius:12px;margin-bottom:12px;font-size:16px">
+<button onclick="doLogin()" style="width:100%;padding:15px;border:0;border-radius:12px;background:#0b6e4f;color:#fff;font-size:17px;font-weight:700">Login karein</button>
+<button onclick="doSignup()" style="width:100%;padding:13px;border:0;border-radius:12px;background:#e8f3ee;color:#0b6e4f;font-size:15px;font-weight:700;margin-top:10px">Pehli baar hai? Password banayein</button>
+<p id="loginMsg" style="color:#c0392b;min-height:20px;margin:12px 0 0"></p>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 var KEY='buttGassKhataV1';
 var db=load();
 var curId=null, entryType='order', editEntryId=null, editCustId=null;
 
 function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&d.customers){d.entries.forEach(function(e){if(e.type==='received'&&e.note&&e.note.indexOf('Gas ke paisay')===0)e.fromOrder=true;});return d;}}catch(e){}return{customers:[],entries:[]};}
-function save(){localStorage.setItem(KEY,JSON.stringify(db));}
+
+var SB=window.supabase.createClient('https://ihvljayrubdrmimqhons.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlodmxqYXlydWJkcm1pbXFob25zIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwMjg0MTUsImV4cCI6MjExMTYwNDQxNX0.qzlRtK8qrX74GKqgEpKJVxa8y3rGP3j5d0xuGF1etG0');
+var sbUser=null, syncTimer=null;
+function save(){localStorage.setItem(KEY,JSON.stringify(db));if(sbUser){clearTimeout(syncTimer);syncTimer=setTimeout(syncUp,400);}}
+function syncUp(){if(!sbUser)return;SB.from('khata_data').upsert({owner:sbUser.id,data:db,updated_at:new Date().toISOString()}).then(function(r){if(r.error)console.log(r.error);});}
+function loginMsg(t){document.getElementById('loginMsg').textContent=t;}
+function doLogin(){var e=document.getElementById('loginEmail').value.trim(),p=document.getElementById('loginPass').value;if(!p){loginMsg('Password likhein');return;}loginMsg('Login ho raha hai...');SB.auth.signInWithPassword({email:e,password:p}).then(function(r){if(r.error){loginMsg('Login nahi hua: '+r.error.message);}else{sbUser=r.data.user;afterLogin();}});}
+function doSignup(){var e=document.getElementById('loginEmail').value.trim(),p=document.getElementById('loginPass').value;if(p.length<6){loginMsg('Password kam se kam 6 harf ka rakhein');return;}loginMsg('Password ban raha hai...');SB.auth.signUp({email:e,password:p}).then(function(r){if(r.error){loginMsg('Nahi bana: '+r.error.message);}else if(r.data.session){sbUser=r.data.user;afterLogin();}else{loginMsg('Gmail par tasdeeq wala email gaya hai, us par click karke phir Login karein');}});}
+function afterLogin(){document.getElementById('loginBox').style.display='none';SB.from('khata_data').select('data').eq('owner',sbUser.id).maybeSingle().then(function(r){if(r.data&&r.data.data&&r.data.data.customers&&r.data.data.customers.length){db=r.data.data;localStorage.setItem(KEY,JSON.stringify(db));}else{syncUp();}renderHome();show('home');});}
+function initAuth(){SB.auth.getSession().then(function(r){if(r.data.session){sbUser=r.data.session.user;afterLogin();}else{document.getElementById('loginBox').style.display='flex';}});}
+
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
 function rs(n){return 'Rs '+Number(n||0).toLocaleString('en-PK');}
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -450,7 +471,7 @@ function calcKey(k){
   }
   calcShow();
 }
-renderHome();
+renderHome();initAuth();
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('khata-sw.js').catch(function(){});
 }
