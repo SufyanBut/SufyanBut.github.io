@@ -254,8 +254,8 @@ html,body{overflow-x:hidden;overflow-x:clip}
 <script>
 /* ---------- VIEW SWITCHER (v4.1) ---------- */
 (function(){
-  var ROUTES = { top:"home", membership:"home", services:"home", packages:"home",
-                 work:"home", posters:"posters", products:"products", order:"order" };
+  var ROUTES = { top:"home", membership:"membership", services:"home", packages:"rates",
+                 work:"videos", posters:"posters", products:"products", order:"order", digital:"digital" };
   function showView(name, scrollId){
     document.querySelectorAll("[data-view]").forEach(function(el){
       var on = el.getAttribute("data-view") === name;
@@ -327,8 +327,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
 </div>
 
 
-  <div class="wrap" style="padding-top:12px"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><a class="btn btn-gold" href="#work" style="width:100%;font-size:1rem;padding:14px 8px">🎬 Videos Dekhein</a><a class="btn btn-gold" href="#packages" style="width:100%;font-size:1rem;padding:14px 8px">💰 Rates Dekhein</a></div></div> <div class="feat"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5c.5 2 3 4.5 5 5l1-1.5 2.5 1v2c-4 .5-9.5-4.5-10-9.5h2z" fill="currentColor" stroke="none" opacity=".9"/></svg></div><div><h3>Seedha WhatsApp Order</h3><p>Form bharein — order foran hamare WhatsApp par</p></div></div>
-  <div class="feat"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.8v5.4c0 4.6-3 7.9-7 9.8-4-1.9-7-5.2-7-9.8V5.8z"/><path d="M9 11.6l2.1 2.1 3.9-4"/></svg></div><div><h3>Saaf Rates — Koi Chhupa Charge Nahi</h3><p>Poster Rs 100, video Rs 200 se Rs 500 tak — sab pehle se tay</p></div></div>
+    <div class="feat"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.8v5.4c0 4.6-3 7.9-7 9.8-4-1.9-7-5.2-7-9.8V5.8z"/><path d="M9 11.6l2.1 2.1 3.9-4"/></svg></div><div><h3>Saaf Rates — Koi Chhupa Charge Nahi</h3><p>Poster Rs 100, video Rs 200 se Rs 500 tak — sab pehle se tay</p></div></div>
 </div></div>
 
 
@@ -341,7 +340,13 @@ html,body{overflow-x:hidden;overflow-x:clip}
       <p class="brand">Sufyan AI King</p>
       <h1 class="display">Apne Business Ki <em>Video &amp; Poster</em> — Order Karein, Customer Badhayein</h1>
       <p class="lead">Dukaan, hotel, salon ya koi bhi business — professional AI promo video aur poster banwayein aur seedha WhatsApp par order dein. Bas ek chhota sa order form bharein — baaki kaam hamara.</p>
-      <div class="hero-cta">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0">
+<a class="btn btn-gold" href="#digital">💌 Digital Card Price</a>
+<a class="btn btn-gold" href="#digital">🌹 Digital Card Sample</a>
+<a class="btn btn-gold" href="#work">🎬 Video Sample</a>
+<a class="btn btn-gold" href="#posters">🖼️ Poster</a>
+<a class="btn btn-gold" href="#packages">💰 Rates</a>
+<a class="btn btn-gold" href="#membership">👑 Member Banein</a></div><div class="hero-cta">
         <a class="btn btn-wa" href="#order">
           <svg class="wa-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.1.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.3.3.1.5.1.6-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
           Abhi Order Karein
@@ -366,7 +371,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
     </div>
   </div>
 </header>
-<section id="work" data-view="home">
+<section id="work" data-view="videos">
   <div class="wrap">
     <div class="sec-head">
       <p class="k">Hamara Kaam</p>
@@ -462,7 +467,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
     </div>
   </div>
 </section>
-<section class="alt" id="packages" data-view="home">
+<section class="alt" id="packages" data-view="rates">
   <div class="wrap">
     <div class="sec-head">
       <p class="k">Packages</p>
@@ -494,7 +499,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
 <div class="wrap"><div class="features view-active" data-view="home">
   <div class="feat"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h3.5L21 13.5V16h-7z"/><circle cx="7" cy="18" r="1.7"/><circle cx="17" cy="18" r="1.7"/><path d="M8.7 18h6.6"/></svg></div><div><h3>Tez Delivery</h3><p>Order confirm hote hi video aur poster waqt par tayyar</p></div></div>
 <!-- MEMBERSHIP / JOINING -->
-<section id="membership" class="view-active" data-view="home">
+<section id="membership" data-view="membership">
   <div class="wrap">
     <div class="sec-head">
       <p class="k">Membership</p>
@@ -609,6 +614,16 @@ html,body{overflow-x:hidden;overflow-x:clip}
 
 
 <!-- POSTERS -->
+<section id="digital" data-view="digital"><div class="wrap">
+<div class="sec-head"><p class="k">Digital Shaadi Card</p><h2>💌 Digital Shaadi Invitation</h2></div>
+<p>Mehndi, Nikah, Barat, Walima — sab ek link mein. WhatsApp par bhej dein, card chhapwane ka kharcha bachayein.</p>
+<div class="grid c3">
+<div class="pkg"><h3>Simple Design</h3><p class="price">Rs 1,999</p><p>Ek design, saaray function, countdown, location</p></div>
+<div class="pkg"><h3>Pro Design</h3><p class="price">Rs 3,500</p><p>Heavy professional design, envelope open, saaray function</p></div>
+</div>
+<p style="margin-top:16px"><a class="btn btn-wa" href="https://wa.me/923472462342?text=Assalam-o-Alaikum!%20Mujhe%20Digital%20Shaadi%20Card%20chahiye">WhatsApp par Order Karein</a></p>
+<p>Sample dekhna hai to WhatsApp par likhein: <b>Digital Card Sample</b></p>
+</div></section>
 <section class="alt" id="posters" data-view="posters">
   <div class="wrap">
     <div class="sec-head">
