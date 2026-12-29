@@ -297,7 +297,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
 
 <link rel="icon" href="sufyan-icon-192.png" /><link rel="apple-touch-icon" href="sufyan-icon-180.png" /><link rel="manifest" href="sufyan-manifest.json" /><meta name="theme-color" content="#0a1428" /></head>
 <body>
-<div class="offer-strip" aria-label="Offer"><span class="track">💼 Ghar baithe online kaam karein! &nbsp;•&nbsp; Joining fees sirf Rs 100! &nbsp;•&nbsp; Rs 300 wale package par Rs 50 commission &nbsp;•&nbsp; Rs 500 wale package par Rs 100 commission  &nbsp;•&nbsp;</span></div>
+<div class="offer-strip" aria-label="Offer"><span class="track">💼 Ghar baithe online kaam karein! &nbsp;•&nbsp; Joining fees sirf Rs 200! &nbsp;•&nbsp; Rs 300 wale package par Rs 50 commission &nbsp;•&nbsp; Rs 500 wale package par Rs 100 commission  &nbsp;•&nbsp;</span></div>
 
 <!-- SITE HEADER (design v3) -->
 <header class="site-header"><div class="sh-inner">
@@ -484,9 +484,9 @@ html,body{overflow-x:hidden;overflow-x:clip}
     <div class="grid c2">
       <div class="card">
         <h3>Membership Joining</h3>
-        <p class="price-big" style="margin-top:10px">Rs 100</p>
+        <p class="price-big" style="margin-top:10px">Rs 200</p>
         <p style="margin-top:8px">Ek martaba ki membership fees — join karte hi aap hamare official member ban jate hain, aur customers lane par aapko commission milna shuru ho jata hai.</p>
-        <div class="rate-note"><strong>Joining fees sirf Rs 100</strong> hai — Easypaisa par fees bhej kar slip lagayein, admin check karke aap ka account Active kar de ga.</div>
+        <div class="rate-note"><strong>Joining fees sirf Rs 200</strong> hai — Easypaisa par fees bhej kar slip lagayein, admin check karke aap ka account Active kar de ga.</div>
         <a class="btn btn-wa" style="margin-top:14px" href="#signup">Signup Form Bharein</a>
       </div>
       <div class="card">
@@ -508,7 +508,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
     </div>
     <div class="grid c3" style="margin-top:22px">
       <div class="card"><div class="step-num">1</div><h3 style="margin:8px 0 6px">Signup Form Bharein</h3><p>Neeche wala form bhar kar WhatsApp par bhej dein — naam, WhatsApp number, Gmail aur Easypaisa number lazmi hai.</p></div>
-      <div class="card"><div class="step-num">2</div><h3 style="margin:8px 0 6px">Fees Bhejein</h3><p>Rs 100 Easypaisa (03472462342) par bhej kar slip isi form mein lagayein. Payment confirm hote hi aap official member ban jayenge.</p></div>
+      <div class="card"><div class="step-num">2</div><h3 style="margin:8px 0 6px">Fees Bhejein</h3><p>Rs 200 Easypaisa (03472462342) par bhej kar slip isi form mein lagayein. Payment confirm hote hi aap official member ban jayenge.</p></div>
       <div class="card"><div class="step-num">3</div><h3 style="margin:8px 0 6px">Code + Apni Member Page</h3><p>Signup karte hi aapko apna khaas <strong>member code</strong> foran mil jayega aur aapki <strong>apni member page</strong> ban jayegi jisme sirf packages honge. Fees confirm hote hi account Active ho jayega — phir Login karke usi page par apna wallet aur kamai dekhein, aur withdraw bhi wahin se karein.</p></div>
     </div>
     <div class="form-card" id="signup" style="margin-top:22px">
@@ -547,7 +547,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
             <input type="password" id="mPass2" placeholder="Wahi password dobara" autocomplete="new-password">
           </div>
           <div class="full" style="background:#fdf6e0;border:1px dashed #b8860b;border-radius:12px;padding:14px">
-            <label class="fl" style="margin-top:0">Joining Fees Rs 100 — Easypaisa Par Bhejein</label>
+            <label class="fl" style="margin-top:0">Joining Fees Rs 200 — Easypaisa Par Bhejein</label>
             <p style="margin:0 0 10px;font-size:.92rem">Easypaisa Number: <strong>03472462342</strong> (Muhammad Sufiyan Butt)<br>Fees bhej kar neeche apna naam aur number likhein aur <strong>payment ki slip (screenshot)</strong> lagayein — admin check karke aap ka account Active kar de ga.</p>
             <label class="fl" for="mSenderName">Fees Bhejne Wale Ka Naam (Easypaisa account wala)</label>
             <input type="text" id="mSenderName" placeholder="Masalan: Muhammad Ali">
@@ -1043,7 +1043,7 @@ function buildMemberText(){
   var sn = $("mSenderName").value.trim(); if(sn) lines.push("Fees bhejne wala: " + sn);
   var snum = $("mSenderNumber").value.trim(); if(snum) lines.push("Jis number se fees bheji: " + snum);
   lines.push("");
-  lines.push("Main Rs 100 wali membership join karna chahta hoon. Fees bhejne ki tafseel bhej dein — payment confirm ho jaye to mera member code bana dein.");
+  lines.push("Main Rs 200 wali membership join karna chahta hoon. Fees bhejne ki tafseel bhej dein — payment confirm ho jaye to mera member code bana dein.");
   return lines.join("\n");
 }
 $("memberForm").addEventListener("submit", async function(e){
@@ -1107,7 +1107,7 @@ $("memberForm").addEventListener("submit", async function(e){
     var pageUrl = "member.html?code=" + encodeURIComponent(code);
     $("msCode").textContent = code;
     var link = $("msLink"); link.textContent = pageUrl; link.href = pageUrl;
-    var waMsg = "Assalam-o-Alaikum! Maine SUFYAN AI KING membership ke liye signup kar liya hai.\nNaam: " + payload.p_name + "\nMember Code: " + code + "\n" + (slipPath ? "Maine Rs 100 fees Easypaisa se bhej kar slip website par laga di hai — check karke mera account Active kar dein." : "Main Rs 100 fees Easypaisa se bhej raha hoon — confirm karke mera account Active kar dein.");
+    var waMsg = "Assalam-o-Alaikum! Maine SUFYAN AI KING membership ke liye signup kar liya hai.\nNaam: " + payload.p_name + "\nMember Code: " + code + "\n" + (slipPath ? "Maine Rs 200 fees Easypaisa se bhej kar slip website par laga di hai — check karke mera account Active kar dein." : "Main Rs 200 fees Easypaisa se bhej raha hoon — confirm karke mera account Active kar dein.");
     $("msWaBtn").href = waLink(waMsg);
     $("memberForm").style.display = "none";
     var box = $("memberSuccess"); box.style.display = "block";
